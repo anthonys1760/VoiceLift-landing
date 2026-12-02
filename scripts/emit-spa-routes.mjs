@@ -83,6 +83,7 @@ function sitemapXml(posts) {
   const newest = posts.reduce((latest, post) => (post.date > latest ? post.date : latest), posts[0].date)
   const urls = [
     { loc: `${origin}/`, lastmod: newest, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${origin}/#motra`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/#features`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },
     { loc: `${origin}/#how-it-works`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },
     { loc: `${origin}/#pricing`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },

@@ -76,7 +76,7 @@ const FAQS = [
   },
   {
     q: "Is my data private?",
-    a: "Your workouts are yours. End-to-end encrypted, never sold, never shared. We make money from subscriptions, not data.",
+    a: "Your workouts are yours. Workout logs stay private and are never sold. We make money from subscriptions, not data.",
   },
   {
     q: "Do I need internet to log?",
@@ -101,6 +101,21 @@ const FAQS = [
   {
     q: "Do I have to use my voice? What if I'm in a loud gym or don't want to speak?",
     a: "Voice is the default, but typing always works. Tap the keyboard icon on any log screen and type your set exactly as you'd say it—the AI processes it the same way. Loud gym, headphones in, crowded space—whatever the situation, you're covered.",
+  },
+];
+
+const MOTRA_POINTS = [
+  {
+    title: "Hands-free on iPhone",
+    desc: "Hands-free voice logging on iPhone — no $199+/yr WHOOP band or membership required.",
+  },
+  {
+    title: "Bring your Motra history",
+    desc: "Bring your Motra workout history via CSV export (You → Settings → Export Workout Data in Motra) before Motra stops renewals Jan 1, 2027 and leaves the App Store Mar 31, 2027.",
+  },
+  {
+    title: "Built for real lifters",
+    desc: "Built for real lifters (including machines and isolation work where wrist auto-detection misses) — just speak the lift, weight, reps, and sets.",
   },
 ];
 
@@ -225,6 +240,17 @@ const CSS = [
   ".problem-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }",
   ".problem-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }",
   ".waitlist-counter { text-align: center; padding: 60px 40px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 60px; }",
+  "#motra { scroll-margin-top: 96px; }",
+  ".motra-panel { background: linear-gradient(135deg, rgba(232,255,71,0.05) 0%, transparent 100%); border: 1px solid rgba(232,255,71,0.25); border-radius: 12px; padding: 48px 40px; }",
+  ".motra-panel .eyebrow { justify-content: flex-start; }",
+  ".motra-headline { font-family: var(--font-display); font-size: clamp(28px, 6vw, 48px); font-weight: 600; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }",
+  ".motra-proof { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 40px; max-width: 700px; }",
+  ".motra-points { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }",
+  ".motra-point { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; }",
+  ".motra-point-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }",
+  ".motra-point-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }",
+  ".motra-form-heading { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }",
+  ".motra-form { display: flex; gap: 12px; max-width: 600px; }",
   ".counter-number { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); color: var(--lime); line-height: 1; }",
   ".counter-text { font-size: 16px; color: var(--muted); margin-top: 12px; }",
   ".pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }",
@@ -271,7 +297,7 @@ const CSS = [
   ".mobile-menu a:hover { color: var(--text); }",
   ".mobile-menu-cta { background: var(--lime); color: var(--black); font-weight: 600; margin: 12px; padding: 12px 16px; border: none; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; width: calc(100% - 24px); }",
   ".mobile-menu-cta:hover { opacity: 0.88; }",
-  "@media (max-width: 640px) { nav { padding: 8px 10px; } .logo-img { height: 80px; } .logo-text { display: none; } .hamburger { display: block; } .nav-links { display: none; } .nav-cta { display: none; } .hero { padding: 120px 20px 60px; } section { padding: 70px 20px; } .waitlist-form, .cta-form { flex-direction: column; } .step-num { font-size: 48px; width: 60px; } .step-row--upcoming { margin-left: 0; padding-left: 16px; } footer { flex-direction: column; gap: 12px; text-align: center; } .feature-card { border-right: none; border-bottom: 1px solid var(--border); } .feature-card:last-child { border-bottom: none; } .price-card.highlight { transform: scale(1); } .hero h1 { font-size: clamp(32px, 8vw, 48px); } .hero .subtitle { font-size: clamp(14px, 2.5vw, 16px); } .hero-phones { flex-direction: column; gap: 20px; } .phone-frame { max-width: 100%; } .problem-grid { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .testimonial-grid { grid-template-columns: 1fr; } .roadmap-grid { grid-template-columns: 1fr; } .pricing-grid { grid-template-columns: 1fr; } }",
+  "@media (max-width: 640px) { nav { padding: 8px 10px; } .logo-img { height: 80px; } .logo-text { display: none; } .hamburger { display: block; } .nav-links { display: none; } .nav-cta { display: none; } .hero { padding: 120px 20px 60px; } section { padding: 70px 20px; } .waitlist-form, .cta-form, .motra-form { flex-direction: column; } .motra-panel { padding: 32px 20px; } .step-num { font-size: 48px; width: 60px; } .step-row--upcoming { margin-left: 0; padding-left: 16px; } footer { flex-direction: column; gap: 12px; text-align: center; } .feature-card { border-right: none; border-bottom: 1px solid var(--border); } .feature-card:last-child { border-bottom: none; } .price-card.highlight { transform: scale(1); } .hero h1 { font-size: clamp(32px, 8vw, 48px); } .hero .subtitle { font-size: clamp(14px, 2.5vw, 16px); } .hero-phones { flex-direction: column; gap: 20px; } .phone-frame { max-width: 100%; } .problem-grid { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .testimonial-grid { grid-template-columns: 1fr; } .roadmap-grid { grid-template-columns: 1fr; } .pricing-grid { grid-template-columns: 1fr; } }",
 ].join("\n");
 
 export default function Home() {
@@ -279,9 +305,14 @@ export default function Home() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [motraEmail, setMotraEmail] = useState("");
+  const [motraSubmitted, setMotraSubmitted] = useState(false);
+  const [motraError, setMotraError] = useState("");
+  const [motraLoading, setMotraLoading] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const [heroRef, heroIn] = useInView(0.1);
+  const [motraRef, motraIn] = useInView(0.1);
   const [probRef, probIn] = useInView(0.1);
   const [featRef, featIn] = useInView(0.1);
   const [showcaseRef, showcaseIn] = useInView(0.1);
@@ -311,41 +342,78 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    if (!email) return;
+  useEffect(() => {
+    if (window.location.hash !== "#motra") return;
+    const el = document.getElementById("motra");
+    if (!el) return;
+    const id = window.requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
 
-    setLoading(true);
-    setError("");
+  async function submitWaitlist({ emailValue, source, setLoadingState, setErrorState, setSubmittedState, setEmailState }) {
+    if (!emailValue) return;
+
+    setLoadingState(true);
+    setErrorState("");
 
     try {
       const formspreeId = import.meta.env.VITE_FORMSPREE_ID;
       if (!formspreeId) {
-        setError("Form not configured yet");
-        setLoading(false);
+        setErrorState("Form not configured yet");
+        setLoadingState(false);
         return;
       }
+
+      const payload = source ? { email: emailValue, source } : { email: emailValue };
 
       const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(payload),
       });
 
       if (response.ok) {
-        setSubmitted(true);
-        setEmail("");
+        setSubmittedState(true);
+        setEmailState("");
+        if (source && typeof window.gtag === "function") {
+          window.gtag("event", "waitlist_submit", { source });
+        }
       } else {
-        setError("Failed to join waitlist. Please try again.");
+        setErrorState("Failed to join waitlist. Please try again.");
       }
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      setErrorState("Something went wrong. Please try again.");
       console.error(err);
     } finally {
-      setLoading(false);
+      setLoadingState(false);
     }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    return submitWaitlist({
+      emailValue: email,
+      setLoadingState: setLoading,
+      setErrorState: setError,
+      setSubmittedState: setSubmitted,
+      setEmailState: setEmail,
+    });
+  }
+
+  function handleMotraSubmit(e) {
+    e.preventDefault();
+    return submitWaitlist({
+      emailValue: motraEmail,
+      source: "motra",
+      setLoadingState: setMotraLoading,
+      setErrorState: setMotraError,
+      setSubmittedState: setMotraSubmitted,
+      setEmailState: setMotraEmail,
+    });
   }
 
   const delays = [0, 0.1, 0.2, 0.3, 0.15, 0.05, 0.25, 0.35, 0.1, 0.2, 0.3, 0.05, 0.15, 0.25, 0.1];
@@ -447,6 +515,59 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <section id="motra" ref={motraRef}>
+        <div className="motra-panel">
+          <div className={cls("eyebrow fade-up", motraIn)}>
+            <span className="pulse-dot">●</span> Switching from Motra?
+          </div>
+          <h2 className={cls("motra-headline fade-up", motraIn)}>
+            Leaving Motra? Bring your history. Log by voice.
+          </h2>
+          <p className={cls("motra-proof fade-up", motraIn)}>
+            Say "leg press, 4 plates, 3 sets of 12" and it's logged. The weight is in the sentence.
+          </p>
+          <div className="motra-points">
+            {MOTRA_POINTS.map((point, i) => (
+              <div key={point.title} className={cls("motra-point fade-up", motraIn)} style={{ transitionDelay: `${delays[i]}s` }}>
+                <h3 className="motra-point-title">{point.title}</h3>
+                <p className="motra-point-desc">{point.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className={cls("motra-form-heading fade-up", motraIn)}>Join the waitlist</p>
+          {motraSubmitted ? (
+            <div className={cls("fade-up", motraIn)} style={{ background: "rgba(232,255,71,0.1)", border: "1px solid rgba(232,255,71,0.3)", padding: "24px", borderRadius: "8px", color: "var(--lime)", maxWidth: "600px" }}>
+              ✓ Thanks for joining! Check your email for early access details.
+            </div>
+          ) : (
+            <form onSubmit={handleMotraSubmit} className="motra-form waitlist-form">
+              <input
+                type="email"
+                name="email"
+                placeholder="your@email.com"
+                value={motraEmail}
+                onChange={(e) => setMotraEmail(e.target.value)}
+                required
+                aria-label="Email for Motra waitlist"
+                style={{
+                  flex: 1,
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  padding: "14px 16px",
+                  borderRadius: "6px",
+                  color: "var(--text)",
+                  fontSize: "14px",
+                }}
+              />
+              <button type="submit" className="cta-primary" disabled={motraLoading}>
+                {motraLoading ? "Joining..." : "Join Waitlist"}
+              </button>
+            </form>
+          )}
+          {motraError && <p style={{ color: "#ff6b6b", marginTop: "12px", fontSize: "14px" }}>{motraError}</p>}
+        </div>
+      </section>
 
       <div className="split-section">
         <div className="split-img">
