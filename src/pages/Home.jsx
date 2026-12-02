@@ -34,10 +34,10 @@ const STEPS = [
   { num: "04", label: 'Say "Hey VoiceLift"', detail: "Skip the tap entirely. Wake the app with your voice and log hands-free, mid-session. Coming soon.", tag: "Coming Soon" },
 ];
 
-const TESTIMONIALS = [
-  { handle: "@ironmike_lifts", text: "I've tried every logging app. This is the first one I didn't abandon after a week.", avatar: "M" },
-  { handle: "@garagegym.daily", text: "Feels like having a training partner who actually takes notes.", avatar: "G" },
-  { handle: "@sarahprs", text: "The AI understood 'Romanian deads, 4 plates, paused at bottom' perfectly.", avatar: "S" },
+const WATCH_PRIORITIES = [
+  { id: "auto-rep", label: "Auto-rep detection" },
+  { id: "watch-voice", label: "Watch voice logging" },
+  { id: "motra-import", label: "Motra history import" },
 ];
 
 const PROBLEMS = [
@@ -102,27 +102,31 @@ const FAQS = [
     q: "Do I have to use my voice? What if I'm in a loud gym or don't want to speak?",
     a: "Voice is the default, but typing always works. Tap the keyboard icon on any log screen and type your set exactly as you'd say it—the AI processes it the same way. Loud gym, headphones in, crowded space—whatever the situation, you're covered.",
   },
+  {
+    q: "Is VoiceLift on Apple Watch today?",
+    a: "Not yet — it is not live on the App Store. We're building Apple Watch auto-rep detection, watch voice logging, and Motra CSV history import. Join the beta waitlist to get it first.",
+  },
 ];
 
 const MOTRA_POINTS = [
   {
-    title: "Hands-free on iPhone",
-    desc: "Hands-free voice logging on iPhone — no $199+/yr WHOOP band or membership required.",
+    title: "Apple Watch auto-rep detection",
+    desc: "Coming to Apple Watch: auto-rep detection from the wrist — no $199+/yr WHOOP band or membership required.",
+  },
+  {
+    title: "Hands-free voice logging",
+    desc: 'Say "leg press, 4 plates, 3 sets of 12" and it\'s logged. The weight is in the sentence. For machines and isolation work where wrist auto-detection misses, just speak the lift, weight, reps, and sets.',
   },
   {
     title: "Bring your Motra history",
-    desc: "Bring your Motra workout history via CSV export (You → Settings → Export Workout Data in Motra) before Motra stops renewals Jan 1, 2027 and leaves the App Store Mar 31, 2027.",
-  },
-  {
-    title: "Built for real lifters",
-    desc: "Built for real lifters (including machines and isolation work where wrist auto-detection misses) — just speak the lift, weight, reps, and sets.",
+    desc: "Import your Motra workout history via CSV export (You → Settings → Export Workout Data in Motra) before Motra stops renewals Jan 1, 2027 and leaves the App Store Mar 31, 2027.",
   },
 ];
 
 const ROADMAP = [
   { icon: "🗣️", title: "Wake-Word Triggering", desc: "Say 'Hey VoiceLift' to log hands-free, mid-session.", status: "coming-soon" },
   { icon: "📱", title: "Web App", desc: "Full web experience for logging from any device.", status: "coming-soon" },
-  { icon: "⌚", title: "Apple Watch Support", desc: "Log your sets right from your wrist with native watchOS app.", status: "coming-soon" },
+  { icon: "⌚", title: "Apple Watch Auto-Rep + Voice", desc: "Coming to Apple Watch — not live on the App Store yet. Auto-rep detection, watch voice logging, and Motra CSV import. Join the beta waitlist.", status: "coming-soon" },
   { icon: "❤️", title: "Apple Health Sync", desc: "Automatically sync workouts, sets, and volume to Apple Health.", status: "coming-soon" },
   { icon: "⚡", title: "Offline Mode", desc: "Log without internet. Sync when you're back online.", status: "planned" },
   { icon: "📊", title: "Advanced Analytics", desc: "AI-powered insights on your training patterns and peaks.", status: "planned" },
@@ -152,6 +156,59 @@ function useInView(threshold) {
   return [ref, isVisible];
 }
 
+function WatchMockup({ compact = false }) {
+  return (
+    <div className={compact ? "watch-stage watch-stage--compact" : "watch-stage"} aria-hidden="true">
+      <div className="watch-band watch-band--top" />
+      <div className="watch-case">
+        <div className="watch-crown" />
+        <div className="watch-btn" />
+        <div className="watch-screen">
+          <div className="watch-status">
+            <span className="pulse-dot">●</span> Auto-detect
+          </div>
+          <p className="watch-exercise">Bench Press</p>
+          <p className="watch-weight">225 lb</p>
+          <p className="watch-count">8</p>
+          <p className="watch-count-label">reps</p>
+          <div className="watch-wave">
+            <span /><span /><span /><span /><span /><span /><span />
+          </div>
+          <p className="watch-voice">Voice ready</p>
+          <p className="watch-caption">Bench Press · 225 lb · 8 reps · Auto-detect</p>
+        </div>
+      </div>
+      <div className="watch-band watch-band--bottom" />
+    </div>
+  );
+}
+
+function WatchPriorityPills({ value, onChange, name }) {
+  return (
+    <div className="priority-field">
+      <p className="priority-label" id={`${name}-label`}>
+        What do you want most on Apple Watch? (optional)
+      </p>
+      <div className="priority-pills" role="group" aria-labelledby={`${name}-label`}>
+        {WATCH_PRIORITIES.map((option) => {
+          const selected = value === option.label;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              className={selected ? "priority-pill selected" : "priority-pill"}
+              aria-pressed={selected}
+              onClick={() => onChange(selected ? "" : option.label)}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 const CSS = [
   ":root { --bg: #0A0A0A; --text: #F5F5F5; --muted: #999; --border: #222; --card: #1a1a1a; --lime: #e8ff47; --black: #0A0A0A; --font-display: 'Inter', system-ui; --font-body: 'Inter', system-ui; }",
   "* { margin: 0; padding: 0; box-sizing: border-box; }",
@@ -179,8 +236,39 @@ const CSS = [
   ".eyebrow { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }",
   ".eyebrow.visible { opacity: 1; transform: translateY(0); }",
   ".hero h1 { font-family: var(--font-display); font-size: clamp(48px, 10vw, 84px); font-weight: 700; margin: 24px 0; letter-spacing: -0.02em; line-height: 1.1; }",
-  ".hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: var(--muted); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6; }",
-  ".hero-phones { margin-top: 40px; margin-bottom: 80px; display: flex; justify-content: center; width: 100%; }",
+  ".hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: var(--muted); margin-bottom: 40px; max-width: 780px; margin-left: auto; margin-right: auto; line-height: 1.6; }",
+  ".hero-phones { margin-top: 40px; margin-bottom: 80px; display: flex; justify-content: center; align-items: center; gap: 48px; width: 100%; flex-wrap: wrap; }",
+  ".hero-device { display: flex; flex-direction: column; align-items: center; gap: 12px; }",
+  ".hero-device-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }",
+  ".watch-stage { position: relative; width: 250px; display: flex; flex-direction: column; align-items: center; }",
+  ".watch-stage--compact { width: 220px; }",
+  ".watch-case { position: relative; width: 210px; height: 250px; background: linear-gradient(160deg, #2a2a2a, #111); border-radius: 48px; padding: 12px; box-shadow: 0 0 0 2px #3a3a3a, 0 0 0 6px #0d0d0d, 0 30px 80px rgba(0,0,0,0.65), 0 0 40px rgba(232,255,71,0.08); z-index: 1; }",
+  ".watch-stage--compact .watch-case { width: 186px; height: 222px; border-radius: 42px; }",
+  ".watch-crown { position: absolute; right: -8px; top: 72px; width: 8px; height: 36px; background: linear-gradient(90deg, #555, #2a2a2a); border-radius: 0 4px 4px 0; }",
+  ".watch-btn { position: absolute; right: -6px; top: 122px; width: 6px; height: 28px; background: #2a2a2a; border-radius: 0 3px 3px 0; }",
+  ".watch-screen { height: 100%; border-radius: 36px; background: radial-gradient(circle at 50% 20%, #1a2208 0%, #050505 55%); overflow: hidden; padding: 16px 14px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; }",
+  ".watch-stage--compact .watch-screen { border-radius: 32px; padding: 14px 12px 10px; }",
+  ".watch-status { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--lime); display: flex; align-items: center; gap: 6px; }",
+  ".watch-exercise { font-size: 13px; font-weight: 600; margin-top: 10px; color: var(--text); }",
+  ".watch-weight { font-size: 12px; color: var(--muted); }",
+  ".watch-count { font-family: var(--font-display); font-size: 64px; font-weight: 700; color: var(--lime); line-height: 1; margin: 4px 0 0; letter-spacing: -0.03em; }",
+  ".watch-stage--compact .watch-count { font-size: 52px; }",
+  ".watch-count-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: -2px; }",
+  ".watch-wave { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin: 10px 0 6px; }",
+  ".watch-wave span { width: 3px; background: var(--lime); border-radius: 2px; animation: watchWave 1.1s ease-in-out infinite; }",
+  ".watch-wave span:nth-child(1) { height: 6px; animation-delay: 0s; }",
+  ".watch-wave span:nth-child(2) { height: 12px; animation-delay: 0.1s; }",
+  ".watch-wave span:nth-child(3) { height: 18px; animation-delay: 0.18s; }",
+  ".watch-wave span:nth-child(4) { height: 10px; animation-delay: 0.08s; }",
+  ".watch-wave span:nth-child(5) { height: 16px; animation-delay: 0.22s; }",
+  ".watch-wave span:nth-child(6) { height: 8px; animation-delay: 0.14s; }",
+  ".watch-wave span:nth-child(7) { height: 13px; animation-delay: 0.05s; }",
+  "@keyframes watchWave { 0%, 100% { transform: scaleY(0.45); opacity: 0.55; } 50% { transform: scaleY(1); opacity: 1; } }",
+  ".watch-voice { font-size: 10px; color: var(--lime); letter-spacing: 0.4px; }",
+  ".watch-caption { font-size: 9px; color: #777; margin-top: auto; line-height: 1.3; }",
+  ".watch-band { width: 118px; height: 36px; background: linear-gradient(180deg, #1a1a1a, #0d0d0d); border: 1px solid #2a2a2a; }",
+  ".watch-band--top { border-radius: 8px 8px 0 0; margin-bottom: -6px; }",
+  ".watch-band--bottom { border-radius: 0 0 8px 8px; margin-top: -6px; }",
   ".phone-frame { position: relative; width: min(360px, 72vw); margin: 0 auto; background: #1a1a1a; border-radius: 50px; padding: 10px; box-shadow: 0 0 0 2px #333, 0 0 0 5px #111, 0 50px 100px rgba(0,0,0,0.7), 0 0 60px rgba(232,255,71,0.06); }",
   ".phone-frame::before { content: ''; position: absolute; right: -5px; top: 110px; width: 4px; height: 55px; background: #2a2a2a; border-radius: 0 3px 3px 0; box-shadow: 0 70px 0 #2a2a2a; }",
   ".phone-frame::after { content: ''; position: absolute; left: -5px; top: 80px; width: 4px; height: 35px; background: #2a2a2a; border-radius: 3px 0 0 3px; box-shadow: 0 50px 0 #2a2a2a, 0 100px 0 #2a2a2a; }",
@@ -250,7 +338,17 @@ const CSS = [
   ".motra-point-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }",
   ".motra-point-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }",
   ".motra-form-heading { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }",
+  ".motra-layout { display: grid; grid-template-columns: minmax(200px, 240px) 1fr; gap: 48px; align-items: center; }",
+  ".motra-visual { display: flex; justify-content: center; }",
+  ".motra-copy { min-width: 0; }",
   ".motra-form { display: flex; gap: 12px; max-width: 600px; }",
+  ".priority-field { margin: 0 0 16px; max-width: 600px; text-align: left; }",
+  ".priority-label { font-size: 13px; color: var(--muted); margin-bottom: 10px; }",
+  ".priority-pills { display: flex; flex-wrap: wrap; gap: 8px; }",
+  ".priority-pill { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 100px; padding: 8px 14px; font-size: 13px; font-family: inherit; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }",
+  ".priority-pill:hover { border-color: rgba(232,255,71,0.4); color: var(--text); }",
+  ".priority-pill.selected { background: var(--lime); border-color: var(--lime); color: var(--black); font-weight: 600; }",
+  "@media (max-width: 900px) { .motra-layout { grid-template-columns: 1fr; gap: 32px; } .motra-visual { order: -1; } }",
   ".counter-number { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); color: var(--lime); line-height: 1; }",
   ".counter-text { font-size: 16px; color: var(--muted); margin-top: 12px; }",
   ".pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }",
@@ -297,7 +395,7 @@ const CSS = [
   ".mobile-menu a:hover { color: var(--text); }",
   ".mobile-menu-cta { background: var(--lime); color: var(--black); font-weight: 600; margin: 12px; padding: 12px 16px; border: none; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; width: calc(100% - 24px); }",
   ".mobile-menu-cta:hover { opacity: 0.88; }",
-  "@media (max-width: 640px) { nav { padding: 8px 10px; } .logo-img { height: 80px; } .logo-text { display: none; } .hamburger { display: block; } .nav-links { display: none; } .nav-cta { display: none; } .hero { padding: 120px 20px 60px; } section { padding: 70px 20px; } .waitlist-form, .cta-form, .motra-form { flex-direction: column; } .motra-panel { padding: 32px 20px; } .step-num { font-size: 48px; width: 60px; } .step-row--upcoming { margin-left: 0; padding-left: 16px; } footer { flex-direction: column; gap: 12px; text-align: center; } .feature-card { border-right: none; border-bottom: 1px solid var(--border); } .feature-card:last-child { border-bottom: none; } .price-card.highlight { transform: scale(1); } .hero h1 { font-size: clamp(32px, 8vw, 48px); } .hero .subtitle { font-size: clamp(14px, 2.5vw, 16px); } .hero-phones { flex-direction: column; gap: 20px; } .phone-frame { max-width: 100%; } .problem-grid { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .testimonial-grid { grid-template-columns: 1fr; } .roadmap-grid { grid-template-columns: 1fr; } .pricing-grid { grid-template-columns: 1fr; } }",
+  "@media (max-width: 640px) { nav { padding: 8px 10px; } .logo-img { height: 80px; } .logo-text { display: none; } .hamburger { display: block; } .nav-links { display: none; } .nav-cta { display: none; } .hero { padding: 120px 20px 60px; } section { padding: 70px 20px; } .waitlist-form, .cta-form, .motra-form { flex-direction: column; } .motra-panel { padding: 32px 20px; } .hero-phones { gap: 36px; } .hero .phone-frame { width: min(240px, 64vw); } .step-num { font-size: 48px; width: 60px; } .step-row--upcoming { margin-left: 0; padding-left: 16px; } footer { flex-direction: column; gap: 12px; text-align: center; } .feature-card { border-right: none; border-bottom: 1px solid var(--border); } .feature-card:last-child { border-bottom: none; } .price-card.highlight { transform: scale(1); } .hero h1 { font-size: clamp(32px, 8vw, 48px); } .hero .subtitle { font-size: clamp(14px, 2.5vw, 16px); } .hero-phones { flex-direction: column; gap: 20px; } .phone-frame { max-width: 100%; } .problem-grid { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .roadmap-grid { grid-template-columns: 1fr; } .pricing-grid { grid-template-columns: 1fr; } }",
 ].join("\n");
 
 export default function Home() {
@@ -309,6 +407,8 @@ export default function Home() {
   const [motraSubmitted, setMotraSubmitted] = useState(false);
   const [motraError, setMotraError] = useState("");
   const [motraLoading, setMotraLoading] = useState(false);
+  const [watchPriority, setWatchPriority] = useState("");
+  const [motraWatchPriority, setMotraWatchPriority] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   const [heroRef, heroIn] = useInView(0.1);
@@ -317,7 +417,6 @@ export default function Home() {
   const [featRef, featIn] = useInView(0.1);
   const [showcaseRef, showcaseIn] = useInView(0.1);
   const [howRef, howIn] = useInView(0.1);
-  const [testRef, testIn] = useInView(0.1);
   const [pricRef, pricIn] = useInView(0.1);
   const [faqRef, faqIn] = useInView(0.1);
   const [ctaRef, ctaIn] = useInView(0.1);
@@ -352,7 +451,7 @@ export default function Home() {
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  async function submitWaitlist({ emailValue, source, setLoadingState, setErrorState, setSubmittedState, setEmailState }) {
+  async function submitWaitlist({ emailValue, source, watchPriorityValue, setLoadingState, setErrorState, setSubmittedState, setEmailState, setPriorityState }) {
     if (!emailValue) return;
 
     setLoadingState(true);
@@ -366,7 +465,9 @@ export default function Home() {
         return;
       }
 
-      const payload = source ? { email: emailValue, source } : { email: emailValue };
+      const payload = { email: emailValue };
+      if (source) payload.source = source;
+      if (watchPriorityValue) payload.watch_priority = watchPriorityValue;
 
       const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
@@ -379,8 +480,11 @@ export default function Home() {
       if (response.ok) {
         setSubmittedState(true);
         setEmailState("");
+        if (setPriorityState) setPriorityState("");
         if (source && typeof window.gtag === "function") {
-          window.gtag("event", "waitlist_submit", { source });
+          const event = { source };
+          if (watchPriorityValue) event.watch_priority = watchPriorityValue;
+          window.gtag("event", "waitlist_submit", event);
         }
       } else {
         setErrorState("Failed to join waitlist. Please try again.");
@@ -397,10 +501,12 @@ export default function Home() {
     e.preventDefault();
     return submitWaitlist({
       emailValue: email,
+      watchPriorityValue: watchPriority,
       setLoadingState: setLoading,
       setErrorState: setError,
       setSubmittedState: setSubmitted,
       setEmailState: setEmail,
+      setPriorityState: setWatchPriority,
     });
   }
 
@@ -409,11 +515,18 @@ export default function Home() {
     return submitWaitlist({
       emailValue: motraEmail,
       source: "motra",
+      watchPriorityValue: motraWatchPriority,
       setLoadingState: setMotraLoading,
       setErrorState: setMotraError,
       setSubmittedState: setMotraSubmitted,
       setEmailState: setMotraEmail,
+      setPriorityState: setMotraWatchPriority,
     });
+  }
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   }
 
   const delays = [0, 0.1, 0.2, 0.3, 0.15, 0.05, 0.25, 0.35, 0.1, 0.2, 0.3, 0.05, 0.15, 0.25, 0.1];
@@ -443,12 +556,9 @@ export default function Home() {
         </ul>
         <button
           className="nav-cta"
-          onClick={() => {
-            const el = document.getElementById("cta");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-          }}
+          onClick={() => scrollToId("motra")}
         >
-          Get Early Access
+          Join Beta Waitlist
         </button>
         <button
           className="hamburger"
@@ -474,12 +584,11 @@ export default function Home() {
         <button
           className="mobile-menu-cta"
           onClick={() => {
-            const el = document.getElementById("cta");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
+            scrollToId("motra");
             setMobileMenuOpen(false);
           }}
         >
-          Get Early Access
+          Join Beta Waitlist
         </button>
       </div>
 
@@ -488,29 +597,36 @@ export default function Home() {
         <div className="grid-overlay" />
         <div className="hero-inner">
           <div className={cls("eyebrow fade-up d1", heroIn)}>
-            <span className="pulse-dot">●</span> Now accepting early access
+            <span className="pulse-dot">●</span> Coming to Apple Watch — Join the Beta Waitlist
           </div>
-          <h1 className={cls("fade-up d2", heroIn)}>Train. Don't Type.</h1>
+          <h1 className={cls("fade-up d2", heroIn)}>Keep your Watch. Count every rep.</h1>
           <p className={cls("subtitle fade-up d3", heroIn)}>
-            VoiceLift is voice-first. No forms, no friction. Say your set and it's logged instantly—AI understands gym slang, supersets, and edge cases.
+            Motra stops renewing Jan 1, 2027 and leaves the App Store Mar 31, 2027. WHOOP's replacement drops Apple Watch and requires a $199+/yr WHOOP band. VoiceLift is building Apple Watch auto-rep detection, hands-free voice logging, and Motra CSV workout history import — not live on the App Store yet.
           </p>
 
           <div className={cls("hero-ctas fade-up d4", heroIn)}>
-            <button className="cta-primary" onClick={() => document.getElementById("cta").scrollIntoView({ behavior: "smooth" })}>
-              Get Early Access
+            <button className="cta-primary" onClick={() => scrollToId("motra")}>
+              Join the Beta Waitlist
             </button>
-            <button className="cta-secondary" onClick={() => document.getElementById("features").scrollIntoView({ behavior: "smooth" })}>
+            <button className="cta-secondary" onClick={() => scrollToId("features")}>
               Learn More
             </button>
           </div>
 
           <div className={cls("hero-phones fade-up d5", heroIn)}>
-            <div className="phone-frame">
-              <div className="phone-screen">
-                <video ref={videoRef} autoPlay muted loop playsInline preload="auto">
-                  <source src={import.meta.env.BASE_URL + "hero-demo.mp4"} type="video/mp4" />
-                </video>
+            <div className="hero-device">
+              <WatchMockup />
+              <span className="hero-device-label">Coming to Apple Watch</span>
+            </div>
+            <div className="hero-device">
+              <div className="phone-frame">
+                <div className="phone-screen">
+                  <video ref={videoRef} autoPlay muted loop playsInline preload="auto">
+                    <source src={import.meta.env.BASE_URL + "hero-demo.mp4"} type="video/mp4" />
+                  </video>
+                </div>
               </div>
+              <span className="hero-device-label">Voice logging on iPhone</span>
             </div>
           </div>
         </div>
@@ -518,54 +634,64 @@ export default function Home() {
 
       <section id="motra" ref={motraRef}>
         <div className="motra-panel">
-          <div className={cls("eyebrow fade-up", motraIn)}>
-            <span className="pulse-dot">●</span> Switching from Motra?
-          </div>
-          <h2 className={cls("motra-headline fade-up", motraIn)}>
-            Leaving Motra? Bring your history. Log by voice.
-          </h2>
-          <p className={cls("motra-proof fade-up", motraIn)}>
-            Say "leg press, 4 plates, 3 sets of 12" and it's logged. The weight is in the sentence.
-          </p>
-          <div className="motra-points">
-            {MOTRA_POINTS.map((point, i) => (
-              <div key={point.title} className={cls("motra-point fade-up", motraIn)} style={{ transitionDelay: `${delays[i]}s` }}>
-                <h3 className="motra-point-title">{point.title}</h3>
-                <p className="motra-point-desc">{point.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className={cls("motra-form-heading fade-up", motraIn)}>Join the waitlist</p>
-          {motraSubmitted ? (
-            <div className={cls("fade-up", motraIn)} style={{ background: "rgba(232,255,71,0.1)", border: "1px solid rgba(232,255,71,0.3)", padding: "24px", borderRadius: "8px", color: "var(--lime)", maxWidth: "600px" }}>
-              ✓ Thanks for joining! Check your email for early access details.
+          <div className="motra-layout">
+            <div className={cls("motra-visual fade-up", motraIn)}>
+              <WatchMockup compact />
             </div>
-          ) : (
-            <form onSubmit={handleMotraSubmit} className="motra-form waitlist-form">
-              <input
-                type="email"
-                name="email"
-                placeholder="your@email.com"
-                value={motraEmail}
-                onChange={(e) => setMotraEmail(e.target.value)}
-                required
-                aria-label="Email for Motra waitlist"
-                style={{
-                  flex: 1,
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
-                  padding: "14px 16px",
-                  borderRadius: "6px",
-                  color: "var(--text)",
-                  fontSize: "14px",
-                }}
-              />
-              <button type="submit" className="cta-primary" disabled={motraLoading}>
-                {motraLoading ? "Joining..." : "Join Waitlist"}
-              </button>
-            </form>
-          )}
-          {motraError && <p style={{ color: "#ff6b6b", marginTop: "12px", fontSize: "14px" }}>{motraError}</p>}
+            <div className="motra-copy">
+              <div className={cls("eyebrow fade-up", motraIn)}>
+                <span className="pulse-dot">●</span> Switching from Motra?
+              </div>
+              <h2 className={cls("motra-headline fade-up", motraIn)}>
+                Coming to Apple Watch — Join the Beta Waitlist
+              </h2>
+              <p className={cls("motra-proof fade-up", motraIn)}>
+                Motra stops renewing Jan 1, 2027 and leaves the App Store Mar 31, 2027. WHOOP's replacement drops Apple Watch and requires a $199+/yr WHOOP band. VoiceLift is building Apple Watch auto-rep detection, hands-free voice logging, and Motra CSV workout history import — not live on the App Store today.
+              </p>
+              <div className="motra-points">
+                {MOTRA_POINTS.map((point, i) => (
+                  <div key={point.title} className={cls("motra-point fade-up", motraIn)} style={{ transitionDelay: `${delays[i]}s` }}>
+                    <h3 className="motra-point-title">{point.title}</h3>
+                    <p className="motra-point-desc">{point.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p className={cls("motra-form-heading fade-up", motraIn)}>Join the beta waitlist</p>
+              {motraSubmitted ? (
+                <div className={cls("fade-up", motraIn)} style={{ background: "rgba(232,255,71,0.1)", border: "1px solid rgba(232,255,71,0.3)", padding: "24px", borderRadius: "8px", color: "var(--lime)", maxWidth: "600px" }}>
+                  ✓ Thanks for joining! We'll email you when the Apple Watch beta opens.
+                </div>
+              ) : (
+                <form onSubmit={handleMotraSubmit} className="waitlist-form">
+                  <WatchPriorityPills name="motra-watch-priority" value={motraWatchPriority} onChange={setMotraWatchPriority} />
+                  <div className="motra-form">
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="your@email.com"
+                      value={motraEmail}
+                      onChange={(e) => setMotraEmail(e.target.value)}
+                      required
+                      aria-label="Email for Motra Apple Watch beta waitlist"
+                      style={{
+                        flex: 1,
+                        background: "var(--card)",
+                        border: "1px solid var(--border)",
+                        padding: "14px 16px",
+                        borderRadius: "6px",
+                        color: "var(--text)",
+                        fontSize: "14px",
+                      }}
+                    />
+                    <button type="submit" className="cta-primary" disabled={motraLoading}>
+                      {motraLoading ? "Joining..." : "Join Beta Waitlist"}
+                    </button>
+                  </div>
+                </form>
+              )}
+              {motraError && <p style={{ color: "#ff6b6b", marginTop: "12px", fontSize: "14px" }}>{motraError}</p>}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -681,23 +807,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section ref={testRef}>
-        <h2 className={cls("fade-up", testIn)} style={{ fontSize: "clamp(28px, 6vw, 48px)", fontWeight: 600, marginBottom: "40px", textAlign: "center" }}>
-          What Lifters Say
-        </h2>
-        <div className="testimonial-grid">
-          {TESTIMONIALS.map((t, i) => (
-            <div key={i} className={cls("testimonial-card fade-up", testIn)} style={{ transitionDelay: `${delays[i]}s` }}>
-              <p className="testimonial-text">"{t.text}"</p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar">{t.avatar}</div>
-                <div className="testimonial-handle">{t.handle}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <div className="split-section">
         <div className="split-img">
           <img src={import.meta.env.BASE_URL + "bg-cta.jpg"} alt="Athlete gripping barbell — track every rep, superset, and drop set with AI voice workout logging" width="960" height="560" loading="lazy" />
@@ -789,37 +898,40 @@ export default function Home() {
       <section id="cta" ref={ctaRef}>
         <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto" }}>
           <h2 className={cls("fade-up", ctaIn)} style={{ fontSize: "clamp(28px, 6vw, 48px)", fontWeight: 600, marginBottom: "24px" }}>
-            Join the Waitlist
+            Join the Beta Waitlist
           </h2>
           <p className={cls("fade-up", ctaIn)} style={{ fontSize: "16px", color: "var(--muted)", marginBottom: "40px", lineHeight: "1.6" }}>
-            Early access members get exclusive perks, direct input on features, and lifetime pricing. We're selective—only 500 spots.
+            Apple Watch auto-rep detection, hands-free voice logging, and Motra history import — coming to Apple Watch, not live on the App Store yet. Early access members get first in line.
           </p>
 
           {submitted ? (
             <div className={cls("fade-up", ctaIn)} style={{ background: "rgba(232,255,71,0.1)", border: "1px solid rgba(232,255,71,0.3)", padding: "24px", borderRadius: "8px", color: "var(--lime)" }}>
-              ✓ Thanks for joining! Check your email for early access details.
+              ✓ Thanks for joining! We'll email you when the Apple Watch beta opens.
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="waitlist-form" style={{ display: "flex", gap: "12px" }}>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                style={{
-                  flex: 1,
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
-                  padding: "14px 16px",
-                  borderRadius: "6px",
-                  color: "var(--text)",
-                  fontSize: "14px",
-                }}
-              />
-              <button type="submit" className="cta-primary" disabled={loading}>
-                {loading ? "Joining..." : "Join Waitlist"}
-              </button>
+            <form onSubmit={handleSubmit} className="waitlist-form">
+              <WatchPriorityPills name="cta-watch-priority" value={watchPriority} onChange={setWatchPriority} />
+              <div className="motra-form" style={{ margin: "0 auto" }}>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  style={{
+                    flex: 1,
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
+                    padding: "14px 16px",
+                    borderRadius: "6px",
+                    color: "var(--text)",
+                    fontSize: "14px",
+                  }}
+                />
+                <button type="submit" className="cta-primary" disabled={loading}>
+                  {loading ? "Joining..." : "Join Beta Waitlist"}
+                </button>
+              </div>
             </form>
           )}
 
