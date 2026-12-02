@@ -7335,7 +7335,7 @@ Traditional fitness apps get confused by gym slang. VoiceLift speaks your langua
 
 ## Privacy & Your Data
 
-Your workouts are yours. We use end-to-end encryption, never sell your data, and make money from subscriptions—not by harvesting your information.
+Your workouts are yours. Workout logs stay private and are never sold. We make money from subscriptions—not by harvesting your information.
 
 ## The Future is Voice-First
 
