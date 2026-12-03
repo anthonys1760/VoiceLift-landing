@@ -23,6 +23,7 @@
   /* One accent */
   --vl-lime: #e8ff47;          /* 17.8 on bg; text on lime = --vl-bg 17.8 */
   --vl-lime-ink: #0a0a0a;
+  --vl-on-accent: #0a0a0a;
   --vl-lime-dim: rgba(232, 255, 71, 0.12);
   --vl-focus: #e8ff47;
 

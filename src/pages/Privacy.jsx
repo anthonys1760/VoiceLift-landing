@@ -12,7 +12,7 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 2, 2026</p>
+          <p className="updated">Last updated: December 3, 2026</p>
 
           <h2>What we collect</h2>
           <p>On this waitlist we collect:</p>
@@ -24,10 +24,6 @@ export default function Privacy() {
               referred you
             </li>
           </ul>
-          <p>
-            We do not store your IP address. The waitlist endpoint keeps a salted hash of it for rate limiting, and that
-            hash is cleared after 30 days.
-          </p>
 
           <h2>Why</h2>
           <p>
@@ -37,23 +33,21 @@ export default function Privacy() {
           </p>
 
           <h2>Who processes it</h2>
-          <p>The waitlist is handled by:</p>
           <ul>
-            <li>Vercel, which receives the form submission</li>
-            <li>Supabase, which stores the waitlist row</li>
-            <li>PostHog, which receives usage events such as page views and button clicks, and never your email</li>
+            <li>GitHub Pages hosts this website</li>
+            <li>Formspree receives the waitlist form submission</li>
+            <li>
+              PostHog receives cookieless usage events, such as page views and button clicks, and never your email
+            </li>
           </ul>
           <p>
             Voice logging in the app is separate, and it is still in development. When that ships, a voice clip is sent
-            to OpenAI Whisper to transcribe, and the text goes through OpenRouter to a model that reads the set.
-            Supabase stores those logs. This waitlist does not collect voice.
+            to OpenAI Whisper to transcribe, and the text goes through OpenRouter to a model that reads the set. This
+            waitlist does not collect voice.
           </p>
 
           <h2>Retention</h2>
-          <p>
-            We keep the waitlist row until you ask us to delete it. The salted IP hash used for rate limiting is purged
-            at 30 days.
-          </p>
+          <p>Formspree keeps the waitlist submission until you ask us to delete it.</p>
 
           <h2>Deletion and unsubscribe</h2>
           <p>

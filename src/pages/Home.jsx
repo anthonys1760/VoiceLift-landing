@@ -360,20 +360,23 @@ export default function Home() {
               <div>
                 <dt>This waitlist</dt>
                 <dd>
-                  We collect your email, your two optional answers, and which link brought you here. Delete it any time
-                  by emailing <b>support@voicelift.app</b>.
+                  We collect your email, your two optional answers, and which link brought you here. Formspree receives
+                  the submission. Delete it any time by emailing <b>support@voicelift.app</b>.
                 </dd>
               </div>
               <div>
                 <dt>Voice logging</dt>
                 <dd>
-                  Your <b>voice clip is sent to OpenAI</b> to transcribe. The text goes <b>through OpenRouter</b> to an
-                  AI model that reads your set. Supabase stores your logs.
+                  Your <b>voice clip is sent to OpenAI Whisper</b> to transcribe. The text goes <b>through OpenRouter</b>{' '}
+                  to an AI model that reads your set.
                 </dd>
               </div>
               <div>
                 <dt>This website</dt>
-                <dd>PostHog gets usage events, such as page views and button clicks. Never your email.</dd>
+                <dd>
+                  GitHub Pages hosts this site. PostHog gets usage events, such as page views and button clicks. Never
+                  your email.
+                </dd>
               </div>
               <div>
                 <dt>Security and sale</dt>

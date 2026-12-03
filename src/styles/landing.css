@@ -304,6 +304,29 @@ footer.site-footer a{color:var(--vl-text-2);display:inline-flex;align-items:cent
 .form-alert{margin-bottom:20px;padding:16px 18px;border:1px solid var(--vl-line);border-radius:var(--vl-radius);background:var(--vl-bg);color:var(--vl-text-2);font-size:16px}
 .form-alert b{color:var(--vl-text)}
 .btn:disabled{opacity:.55;cursor:progress}
+/* .vl-page a { color: inherit } outranks .btn, so lime links were picking up light body text. */
+.vl-page a.btn,
+.vl-page a.btn:link,
+.vl-page a.btn:visited,
+.vl-page a.btn:hover,
+.vl-page a.btn:focus,
+.vl-page a.btn:focus-visible,
+.vl-page button.btn,
+.vl-page button.btn:hover,
+.vl-page button.btn:focus,
+.vl-page button.btn:focus-visible,
+.vl-page button.btn:disabled,
+.vl-page a.skip,
+.vl-page a.skip:link,
+.vl-page a.skip:visited,
+.vl-page a.skip:hover,
+.vl-page a.skip:focus,
+.vl-page a.skip:focus-visible,
+.vl-page .badge--dev,
+.vl-page .chip input:checked + span,
+.vl-page .s-btn--go{
+  color:var(--vl-on-accent,#0a0a0a);
+}
 .success-panel{background:var(--vl-bg);border:1px solid var(--vl-line);border-radius:var(--vl-radius);padding:36px}
 .vl-page .success-panel h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
 footer.site-footer a.inline{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
