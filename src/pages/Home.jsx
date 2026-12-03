@@ -437,7 +437,7 @@ export default function Home() {
               <h2 id="h-join">Join the Apple Watch waitlist</h2>
               <p className="lead">One email when the beta opens. No spam.</p>
               <ul className="promise">
-                <li>Two optional questions help us decide what to build first.</li>
+                <li>Optional questions help us decide what to build first.</li>
                 <li>Your answers aren’t a commitment to anything.</li>
               </ul>
             </div>

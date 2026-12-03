@@ -13,6 +13,7 @@ export async function postWaitlist(payload) {
       _gotcha: payload.company_website || "",
       uses_watch: payload.uses_watch || "",
       motra_status: payload.motra_status || "",
+      watch_priority: payload.watch_priority || "",
       utm_source: payload.utm_source || "",
       utm_medium: payload.utm_medium || "",
       utm_campaign: payload.utm_campaign || "",
