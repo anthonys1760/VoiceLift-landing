@@ -1,6 +1,5 @@
-/* VoiceLift landing tokens — rev 1 (Dec 2, 2026)
-   Aliases at the bottom map to the variable names already used in
-   VoiceLift-landing@36cca10 (index.html / Home.jsx) so the migration is a rename, not a rewrite. */
+/* VoiceLift landing tokens — Volt Precision (P0 + P1 upgrade).
+   Legacy aliases keep the privacy page and blog variable names working. */
 @font-face {
   font-family: "Inter";
   src: url("../assets/Inter-Variable.ttf") format("truetype");
@@ -8,84 +7,62 @@
   font-display: swap;
 }
 :root {
-  /* Surfaces */
-  --vl-bg: #0a0a0a;
-  --vl-surface: #141414;
-  --vl-surface-2: #1a1a1a;
-  --vl-line: #2e2e2e;          /* hairlines; decorative only, never the sole boundary of a control */
-  --vl-line-strong: #6a6a6a;   /* input + chip borders (3.7:1 vs bg, meets 1.4.11) */
+  --bg: #0a0a0a;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --line: #242428;
+  --line-strong: #33333a;
+  --volt: #e8ff47;
+  --volt-ink: #0a0a0a;
+  --teal: #5eead4;
+  --text: #ffffff;
+  --muted: #a3a3ab; /* >= 5.5:1 on --bg and --surface */
+  --faint: #8e8e96;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --container: 1200px;
+  --gutter: 120px;
+  --gutter-m: 20px;
+  --r-card: 20px;
+  --r-pill: 999px;
+  --r-btn: 12px;
+  --sec-y: 76px;
+  --sec-y-m: 56px;
+  --h1: 104px;
+  --h1-m: 46px;
+  --h2: 48px;
+  --h2-m: 30px;
+  --watch-case: #101010;
+  --watch-screen: #000;
+  --watch-card: #1c1c1e;
+  --glow: radial-gradient(circle, rgba(232, 255, 71, 0.17), rgba(232, 255, 71, 0.05) 40%, transparent 68%);
 
-  /* Text (contrast vs --vl-bg / --vl-surface) */
-  --vl-text: #f5f5f5;          /* 18.2 / 16.9 */
-  --vl-text-2: #b3b3b3;        /* 9.4 / 8.7 */
-  --vl-muted: #9a9a9a;         /* 7.0 / 6.6  (existing #999 kept, nudged) */
-
-  /* One accent */
-  --vl-lime: #e8ff47;          /* 17.8 on bg; text on lime = --vl-bg 17.8 */
-  --vl-lime-ink: #0a0a0a;
-  --vl-on-accent: #0a0a0a;
+  /* Names already used by the blog styles and older landing rules */
+  --border: var(--line);
+  --card: var(--surface-2);
+  --lime: var(--volt);
+  --black: var(--volt-ink);
+  --font-display: var(--font);
+  --font-body: var(--font);
+  --vl-bg: var(--bg);
+  --vl-surface: var(--surface);
+  --vl-surface-2: var(--surface-2);
+  --vl-line: var(--line);
+  --vl-line-strong: var(--line-strong);
+  --vl-text: var(--text);
+  --vl-text-2: var(--muted);
+  --vl-muted: var(--faint);
+  --vl-lime: var(--volt);
+  --vl-lime-ink: var(--volt-ink);
+  --vl-on-accent: var(--volt-ink);
   --vl-lime-dim: rgba(232, 255, 71, 0.12);
-  --vl-focus: #e8ff47;
-
-  /* Type */
-  --vl-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --vl-fs-display: clamp(46px, 8.6vw, 92px);   /* H1 */
-  --vl-fs-h2: clamp(30px, 4.4vw, 48px);
-  --vl-fs-h3: 20px;
-  --vl-fs-lead: clamp(18px, 2vw, 21px);
+  --vl-focus: var(--volt);
+  --vl-font: var(--font);
   --vl-fs-body: 17px;
   --vl-fs-small: 14px;
-  --vl-fs-label: 12px;         /* uppercase labels / badges, tracking .08em, min size */
-
-  /* Layout */
-  --vl-container: 1200px;
+  --vl-fs-label: 12px;
+  --vl-container: var(--container);
   --vl-gutter: 40px;
-  --vl-gutter-sm: 20px;
-  --vl-radius: 10px;
-  --vl-radius-sm: 6px;
-  --vl-tap: 48px;              /* >= 44px required */
-
-  /* Watch concept (watchOS-style, always on pure black) */
-  --wos-bg: #000;
-  --wos-fill: #1c1c1e;
-  --wos-fill-2: #2c2c2e;
-  --wos-text: #fff;
-  --wos-secondary: #a1a1a6;    /* 8.2 on black, 6.6 on fill */
-  --wos-accent: var(--vl-lime);
-  --wos-body: #101011;
-  --wos-edge: #3a3a3c;
-  --wos-band: #1c1c1e;
-
-  /* Layout, in em relative to .watch font-size (rev 2: opened internal spacing) */
-  --wos-case-w: 23em;
-  --wos-case-h: 29em;
-  --wos-bezel: 1em;
-  --wos-safe-t: 2.65em;    /* watchOS-style safe area, all four edges */
-  --wos-safe-x: 2.25em;
-  --wos-safe-b: 2.85em;
-  --wos-gap-status: 1.15em; /* status bar → first content */
-  --wos-gap-block: .9em;    /* between stacked blocks */
-  --wos-gap-foot: 1.2em;    /* min space above bottom controls */
-
-  /* iPhone showcase frames (rev 3) */
-  --phone-bezel: #141414;
-  --phone-edge: #3a3a3c;
-  --phone-radius: 36px;
-  --phone-screen-radius: 26px;
-  --phone-bezel-pad: 10px;
-  --phone-max: 246px;
-}
-
-
-/* Aliases to the current site's variable names */
-:root {
-  --bg: var(--vl-bg);
-  --text: var(--vl-text);
-  --muted: var(--vl-muted);
-  --border: var(--vl-line);
-  --card: var(--vl-surface-2);
-  --lime: var(--vl-lime);
-  --black: var(--vl-lime-ink);
-  --font-display: var(--vl-font);
-  --font-body: var(--vl-font);
+  --vl-radius: var(--r-card);
+  --vl-radius-sm: var(--r-btn);
+  --vl-tap: 48px;
 }

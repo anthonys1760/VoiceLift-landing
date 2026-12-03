@@ -13,12 +13,14 @@ const ALLOWED_KEYS = new Set([
   'form_location',
   'status',
   'section',
+  'chip',
+  'value',
 ])
 
 const CLOSED = {
   variant: new Set(['default', 'motra']),
   device: new Set(['mobile', 'desktop']),
-  location: new Set(['nav', 'hero', 'motra', 'watch', 'final']),
+  location: new Set(['nav', 'hero', 'sticky', 'compare', 'bottom', 'motra', 'watch', 'final']),
   uses_watch: new Set(['yes', 'no', 'considering']),
   motra_status: new Set(['current', 'former', 'no']),
   watch_priority: new Set([
@@ -27,8 +29,10 @@ const CLOSED = {
     'motra_history_import',
     'none',
   ]),
-  form_location: new Set(['hero', 'motra', 'final']),
-  section: new Set(['watch', 'motra', 'faq']),
+  form_location: new Set(['hero', 'motra', 'final', 'bottom']),
+  section: new Set(['watch', 'motra', 'faq', 'compare', 'iphone']),
+  chip: new Set(['watch', 'motra']),
+  value: new Set(['on', 'off', 'yes', 'no']),
 }
 
 let ready = false
@@ -66,6 +70,7 @@ export function initAnalytics() {
   })
 }
 
+/** GA4 only. VoiceLift websites do not load PostHog. */
 export function track(event, props) {
   gtag('event', event, sanitize(props))
 }

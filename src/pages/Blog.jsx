@@ -197,7 +197,7 @@ export default function Blog() {
           <li><Link to="/#faq">FAQ</Link></li>
           <li><Link to="/blog">Blog</Link></li>
         </ul>
-        <button className="nav-cta" onClick={() => window.location.href = "/#join"}>
+        <button className="nav-cta" onClick={() => window.location.href = "/#waitlist"}>
           Join waitlist
         </button>
         <button
@@ -214,7 +214,7 @@ export default function Blog() {
         <button
           className="mobile-menu-cta"
           onClick={() => {
-            window.location.href = "/#join";
+            window.location.href = "/#waitlist";
             setMobileMenuOpen(false);
           }}
         >
