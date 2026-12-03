@@ -1,22 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { getFormRenderedAt, readFirstTouch } from '../lib/attribution'
 import { track } from '../lib/analytics'
 import { postWaitlist } from '../lib/waitlist'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const WATCH_OPTIONS = [
-  ['yes', 'Yes'],
-  ['no', 'No'],
-  ['considering', 'Thinking of getting one'],
-]
-
-const MOTRA_OPTIONS = [
-  ['current', 'Yes, currently'],
-  ['former', 'Used it before'],
-  ['no', 'No'],
-]
 
 const WATCH_PRIORITY_OPTIONS = [
   ['auto_rep_detection', 'Auto-rep detection'],
@@ -29,7 +16,13 @@ function validEmail(value) {
   return email.length > 0 && email.length <= 254 && EMAIL_RE.test(email)
 }
 
-export default function WaitlistForm({ variant = 'default', formLocation = 'final' }) {
+export default function WaitlistForm({
+  variant = 'default',
+  formLocation = 'final',
+  location = 'bottom',
+  showPriority = false,
+  formId,
+}) {
   const touch = readFirstTouch()
   const renderedAt = getFormRenderedAt()
   const emailId = useId()
@@ -39,11 +32,19 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
   const [emailError, setEmailError] = useState(false)
   const [serverError, setServerError] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [usesWatch, setUsesWatch] = useState(true)
+  const [usesMotra, setUsesMotra] = useState(false)
   const [watchPriority, setWatchPriority] = useState('')
 
   useEffect(() => {
     if (success) successRef.current?.focus()
   }, [success])
+
+  function onChip(chip, next) {
+    if (chip === 'watch') setUsesWatch(next)
+    if (chip === 'motra') setUsesMotra(next)
+    track('waitlist_chip_toggle', { chip, value: next ? 'on' : 'off', location })
+  }
 
   async function onSubmit(event) {
     event.preventDefault()
@@ -52,9 +53,9 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
     const data = new FormData(event.currentTarget)
     const email = String(data.get('email') || '').trim()
     const company = String(data.get('company_website') || '')
-    const usesWatch = String(data.get('uses_watch') || '')
-    const motraStatus = String(data.get('motra_status') || '')
-    const selectedPriority = watchPriority
+    const usesWatchValue = usesWatch ? 'yes' : 'no'
+    const motraStatus = usesMotra ? 'current' : 'no'
+    const selectedPriority = showPriority ? watchPriority : ''
 
     if (!validEmail(email)) {
       setEmailError(true)
@@ -68,8 +69,8 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
 
     const payload = {
       email,
-      uses_watch: usesWatch || null,
-      motra_status: motraStatus || null,
+      uses_watch: usesWatchValue,
+      motra_status: motraStatus,
       watch_priority: selectedPriority || null,
       company_website: company,
       form_rendered_at: Number(data.get('form_rendered_at')) || renderedAt,
@@ -87,10 +88,11 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
       if (response.ok) {
         if (!company.trim()) {
           track('waitlist_submit', {
-            uses_watch: usesWatch,
+            uses_watch: usesWatchValue,
             motra_status: motraStatus,
             watch_priority: selectedPriority || 'none',
             form_location: formLocation,
+            location,
             utm_source: touch.utm_source,
             utm_medium: touch.utm_medium,
             utm_campaign: touch.utm_campaign,
@@ -99,11 +101,11 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
         }
         setSuccess(true)
       } else {
-        track('waitlist_submit_error', { status: response.status, form_location: formLocation })
+        track('waitlist_submit_error', { status: response.status, form_location: formLocation, location })
         setServerError(true)
       }
     } catch {
-      track('waitlist_submit_error', { status: 0, form_location: formLocation })
+      track('waitlist_submit_error', { status: 0, form_location: formLocation, location })
       setServerError(true)
     } finally {
       setSubmitting(false)
@@ -119,81 +121,100 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
     )
   }
 
+  const hero = formLocation === 'hero'
+
   return (
-    <form onSubmit={onSubmit} noValidate>
-      <div className="field">
-        <label className="l" htmlFor={emailId}>
+    <form id={formId} className={hero ? 'waitlist-form waitlist-form--hero' : 'waitlist-form'} onSubmit={onSubmit} noValidate>
+      <div className="form">
+        <label className="sr-only" htmlFor={emailId}>
           Email
         </label>
         <input
           id={emailId}
+          className={emailError ? 'in inp-err' : 'in'}
           name="email"
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="you@email.com"
           required
           aria-invalid={emailError || undefined}
           aria-describedby={emailError ? emailErrorId : undefined}
-          className={emailError ? 'inp-err' : undefined}
         />
-        {emailError ? (
-          <p className="err-t" id={emailErrorId} role="alert">
-            Enter a valid email, like you@example.com.
-          </p>
-        ) : null}
+        <button className="btn" type="submit" data-cta={location} disabled={submitting}>
+          {submitting ? 'Joining…' : 'Join Waitlist'}
+        </button>
       </div>
 
-      <fieldset className="field">
-        <legend className="l">
-          Apple Watch when you lift? <small>Optional</small>
-        </legend>
-        <div className="chips" role="radiogroup">
-          {WATCH_OPTIONS.map(([value, label]) => (
-            <label className="chip" key={value}>
-              <input type="radio" name="uses_watch" value={value} />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {emailError ? (
+        <p className="err-t" id={emailErrorId} role="alert">
+          Enter a valid email, like you@example.com.
+        </p>
+      ) : null}
 
-      <fieldset className="field">
-        <legend className="l">
-          Using Motra? <small>Optional</small>
-        </legend>
-        <div className="chips" role="radiogroup">
-          {MOTRA_OPTIONS.map(([value, label]) => (
-            <label className="chip" key={value}>
-              <input type="radio" name="motra_status" value={value} />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="chips">
+        <label className={usesWatch ? 'chip on' : 'chip'}>
+          <input
+            type="checkbox"
+            name="uses_watch"
+            value="yes"
+            checked={usesWatch}
+            onChange={(event) => onChip('watch', event.target.checked)}
+          />
+          Apple Watch when you lift?
+        </label>
+        <label className={usesMotra ? 'chip on' : 'chip'}>
+          <input
+            type="checkbox"
+            name="motra_status"
+            value="current"
+            checked={usesMotra}
+            onChange={(event) => onChip('motra', event.target.checked)}
+          />
+          Using Motra?
+        </label>
+      </div>
 
-      <fieldset className="field">
-        <legend className="l">
-          What matters most first? <small>Optional</small>
-        </legend>
-        <div className="chips chips--priority" role="radiogroup">
-          {WATCH_PRIORITY_OPTIONS.map(([value, label]) => (
-            <label className="chip" key={value}>
-              <input
-                type="radio"
-                name="watch_priority"
-                value={value}
-                checked={watchPriority === value}
-                onChange={() => setWatchPriority(value)}
-                onClick={() => {
-                  if (watchPriority === value) setWatchPriority('')
-                }}
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {showPriority ? (
+        <fieldset className="priority">
+          <legend>
+            What matters most first? <small>Optional</small>
+          </legend>
+          <div className="chips" role="radiogroup" aria-label="What matters most first">
+            {WATCH_PRIORITY_OPTIONS.map(([value, label]) => (
+              <label className={watchPriority === value ? 'chip on' : 'chip'} key={value}>
+                <input
+                  type="radio"
+                  name="watch_priority"
+                  value={value}
+                  checked={watchPriority === value}
+                  onChange={() => setWatchPriority(value)}
+                  onClick={(event) => {
+                    if (watchPriority === value) {
+                      event.preventDefault()
+                      setWatchPriority('')
+                    }
+                  }}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
+
+      <p className="fine">Email only. One note when the beta opens. No spam.</p>
+      {hero ? (
+        <>
+          <p className="fine long">
+            <span className="opt">Not affiliated with Motra, WHOOP, or Apple. </span>
+            The Watch app isn’t built yet; the waitlist is how we find out if it should be.
+          </p>
+          <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>
+        </>
+      ) : (
+        <p className="fine">Not affiliated with Motra, WHOOP, or Apple.</p>
+      )}
 
       <div className="hp" aria-hidden="true">
         <label>
@@ -217,13 +238,6 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
           <a href="mailto:support@voicelift.app">support@voicelift.app</a>.
         </p>
       ) : null}
-
-      <button className="btn" type="submit" data-cta="final" disabled={submitting}>
-        {submitting ? 'Joining…' : 'Join the Apple Watch waitlist'}
-      </button>
-      <p className="consent">
-        We’ll email you about the VoiceLift beta only. Unsubscribe any time. <Link to="/privacy">Privacy</Link>
-      </p>
     </form>
   )
 }
