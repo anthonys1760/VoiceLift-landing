@@ -90,16 +90,18 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
   return (
     <div className={className}>
       <p className="sr-only">{spec.label}</p>
-      <div className="badge">
-        <span>Concept preview</span>
-      </div>
-      <div className="watch-chrome" aria-hidden="true">
-        <div className="band t" />
-        <div className="band b" />
-        <div className="case">
-          <div className="crown" />
-          <div className="sidebtn" />
-          <div className="scr">{spec.body}</div>
+      <div className="watch-fit">
+        <div className="badge">
+          <span>Concept preview</span>
+        </div>
+        <div className="watch-chrome" aria-hidden="true">
+          <div className="band t" />
+          <div className="band b" />
+          <div className="case">
+            <div className="crown" />
+            <div className="sidebtn" />
+            <div className="scr">{spec.body}</div>
+          </div>
         </div>
       </div>
     </div>

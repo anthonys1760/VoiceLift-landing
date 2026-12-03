@@ -1,7 +1,12 @@
 *,
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   background: var(--bg);
   color: var(--text);
@@ -330,8 +335,27 @@ a { color: inherit; }
 .success-panel h2 { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px; }
 .success-panel p { color: var(--muted); font-size: 16px; }
 
-/* watch — Series 10 case, 42:50 */
-.watch { position: relative; width: 300px; height: 530px; zoom: var(--z, 1); flex: none; }
+/* watch — Series 10 case, 42:50
+   Native geometry is always 300×530. Scale with transform (not CSS zoom) so
+   iOS Safari/WebKit shrinks type, line-height, and cards with the case. */
+.watch {
+  --z: 1;
+  --watch-w: 300px;
+  --watch-h: 530px;
+  position: relative;
+  width: calc(var(--watch-w) * var(--z));
+  height: calc(var(--watch-h) * var(--z));
+  flex: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.watch-fit {
+  position: relative;
+  width: var(--watch-w);
+  height: var(--watch-h);
+  transform: scale(var(--z));
+  transform-origin: top left;
+}
 .watch--beat { --z: 0.82; }
 .watch .band {
   position: absolute;
@@ -531,9 +555,10 @@ a { color: inherit; }
 }
 .lockup .watch {
   position: absolute;
-  right: 476px;
-  bottom: 28px;
   --z: 0.58;
+  /* CSS zoom used to scale `right`/`bottom` with --z; keep that overlap (~40px). */
+  right: calc(476px * var(--z));
+  bottom: calc(28px * var(--z));
   z-index: 2;
   filter: drop-shadow(14px 18px 28px rgba(0, 0, 0, 0.78));
   left: auto;
@@ -740,7 +765,11 @@ a { color: inherit; }
   .priv { grid-template-columns: 1fr; gap: 24px; }
   .lockup { height: 500px; }
   .lockup img.ph { width: 220px; right: 0; bottom: 0; }
-  .lockup .watch { --z: 0.42; right: 452px; bottom: 0; }
+  .lockup .watch {
+    --z: 0.42;
+    right: calc(452px * var(--z));
+    bottom: 0;
+  }
   .lockup .glow { width: 340px; height: 340px; right: 0; left: auto; bottom: 20px; }
   .three img { max-width: 250px; }
   .wl { padding: 32px 20px; border-radius: 20px; }
