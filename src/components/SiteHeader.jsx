@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import VoiceMark from './VoiceMark'
 
 function HashLink({ hash, children, ...props }) {
   return (
@@ -24,7 +25,7 @@ export default function SiteHeader() {
     <header className="nav">
       <div className="wrap">
         <Link className="logo" to="/" aria-label="VoiceLift home">
-          <img src="/voicelift-mark.png" alt="" width="58" height="26" />
+          <VoiceMark />
           VOICE<b>LIFT</b>
         </Link>
         <nav className="nl" aria-label="Primary">

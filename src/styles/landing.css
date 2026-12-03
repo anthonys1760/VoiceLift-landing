@@ -103,7 +103,23 @@ a { color: inherit; }
   text-decoration: none;
   color: var(--text);
 }
-.logo img { height: 26px; width: auto; flex: none; display: block; }
+.logo-mark {
+  display: block;
+  width: 58px;
+  height: 26px;
+  flex: none;
+  background: var(--volt);
+  -webkit-mask-image: url(/voicelift-mark.png);
+  mask-image: url(/voicelift-mark.png);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
 .logo b { color: var(--volt); }
 .nl { display: flex; gap: 30px; align-items: center; font-size: 14px; color: var(--muted); }
 .nl a { color: var(--muted); text-decoration: none; }

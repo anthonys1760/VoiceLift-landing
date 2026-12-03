@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
+import VoiceMark from './VoiceMark'
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <Link className="logo" to="/" aria-label="VoiceLift home">
-          <img src="/voicelift-mark.png" alt="" width="58" height="26" />
+          <VoiceMark />
           VOICE<b>LIFT</b>
         </Link>
         <p>
