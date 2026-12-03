@@ -84,9 +84,51 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
   height: 72px;
 }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.logo { font-weight: 800; letter-spacing: 0.12em; font-size: 17px; text-decoration: none; color: var(--text); }
-.logo b { color: var(--volt); }
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  /* Flush with the 1200px content box (hero uses the same inset), not the 20px .wrap pad. */
+  padding-left: 0;
+  padding-right: 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  color: var(--text);
+}
+.logo-word {
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.logo-word b {
+  color: var(--volt);
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+.logo-mark {
+  display: block;
+  width: 58px;
+  height: 26px;
+  flex: none;
+  background: var(--volt);
+  -webkit-mask-image: url(/voicelift-mark.png);
+  mask-image: url(/voicelift-mark.png);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
 .nl { display: flex; gap: 30px; align-items: center; font-size: 14px; color: var(--muted); }
 .nl a { color: var(--muted); text-decoration: none; }
 .nl a.btn { color: var(--volt-ink); }
@@ -123,7 +165,13 @@ a { color: inherit; }
   height: 50px;
   background: radial-gradient(ellipse, rgba(232, 255, 71, 0.22), transparent 70%);
 }
-.hero-l { position: absolute; left: 120px; top: 84px; width: 660px; }
+.hero-l {
+  position: absolute;
+  /* Same left edge as .nav .wrap / .wrap’s 1200px box — 120px at 1440, centered on 1920. */
+  left: max(0px, calc((100vw - var(--container)) / 2));
+  top: 84px;
+  width: 660px;
+}
 .hero-eyebrow {
   display: inline-flex;
   gap: 10px;
@@ -148,7 +196,14 @@ a { color: inherit; }
 .hero h1 span { color: var(--volt); }
 .sub { font-size: 20px; line-height: 1.5; color: var(--muted); margin-top: 24px; max-width: 580px; }
 .sub b { color: #fff; }
-.hero-r { position: absolute; right: 140px; top: 88px; width: 300px; height: 560px; }
+.hero-r {
+  position: absolute;
+  /* Keep the 20px extra inset vs the content box (140px at 1440); follow the box on wide screens. */
+  right: max(20px, calc((100vw - var(--container)) / 2 + 20px));
+  top: 88px;
+  width: 300px;
+  height: 560px;
+}
 .tele {
   position: absolute;
   left: -220px;
@@ -587,6 +642,7 @@ a { color: inherit; }
 
 @media (max-width: 1180px) {
   .hero { height: auto; padding-bottom: 0; }
+  .nav .wrap { padding-left: 40px; padding-right: 40px; }
   .hero-l { position: relative; left: 0; top: 0; width: auto; padding: 40px 40px 0; }
   .hero-r {
     position: relative;
@@ -612,6 +668,7 @@ a { color: inherit; }
   .lede { font-size: 16px; }
   .nav,
   .nav .wrap { height: 56px; }
+  .nav .wrap { padding-left: var(--gutter-m); padding-right: var(--gutter-m); }
   .nl a { display: none; }
   .hero-l { padding: 24px 20px 0; }
   .hero-eyebrow {
