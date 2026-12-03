@@ -5,6 +5,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <Link className="logo" to="/" aria-label="VoiceLift home">
+          <img src="/voicelift-mark.png" alt="" width="58" height="26" />
           VOICE<b>LIFT</b>
         </Link>
         <p>
