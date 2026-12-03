@@ -18,15 +18,17 @@ const SCREENS = {
           <b>VoiceLift</b>
           <span>10:09</span>
         </div>
-        <div className="heard">
-          <Bars />
-          HEARD
-        </div>
-        <div className="q">“225 for 5”</div>
-        <div className="wcard">
-          <small>Bench Press</small>
-          <div className="n">
-            225<em>lb</em>× 5
+        <div className="scr-mid">
+          <div className="heard">
+            <Bars />
+            HEARD
+          </div>
+          <div className="q">“225 for 5”</div>
+          <div className="wcard">
+            <small>Bench Press</small>
+            <div className="n">
+              225<em>lb</em>× 5
+            </div>
           </div>
         </div>
         <div className="act">

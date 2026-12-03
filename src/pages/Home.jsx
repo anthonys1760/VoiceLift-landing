@@ -136,7 +136,9 @@ export default function Home() {
               </div>
               <div className="it">
                 Motra CSV import
-                <span className="pill plan">Planned · Coming in beta</span>
+                <span className="pill plan">
+                  Planned · <span className="pill-tail">Coming in beta</span>
+                </span>
               </div>
               <div className="it">
                 Auto-rep counting
