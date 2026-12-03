@@ -21,6 +21,7 @@ body{background:var(--vl-bg);color:var(--vl-text);font-family:var(--vl-font);fon
 .badge--plan{border:1.5px solid var(--vl-lime);color:var(--vl-lime)}
 .badge--post{border:1.5px dashed var(--vl-text-2);color:var(--vl-text)}
 .badge--concept{border:1.5px solid var(--vl-line-strong);color:var(--vl-text);background:var(--vl-bg)}
+.badge--build{border:1.5px solid var(--vl-line-strong);color:var(--vl-text);background:var(--vl-surface-2)}
 .eyebrow{font-size:var(--vl-fs-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--vl-muted)}
 
 /* ---------- nav ---------- */
@@ -239,6 +240,19 @@ footer.site-footer p+p{margin-top:8px}
 footer.site-footer nav{display:flex;gap:6px 24px;flex-wrap:wrap}
 footer.site-footer a{color:var(--vl-text-2);display:inline-flex;align-items:center;min-height:44px}
 
+/* ---------- iPhone app showcase ---------- */
+.sec-head--app{margin-bottom:44px}
+.app-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.app-kicker .eyebrow{margin:0}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;align-items:start;justify-items:center}
+.phone-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:280px;margin:0}
+.device{width:100%;max-width:var(--phone-max);background:var(--phone-bezel);border:1px solid var(--phone-edge);border-radius:var(--phone-radius);padding:var(--phone-bezel-pad);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.device-screen{border-radius:var(--phone-screen-radius);overflow:hidden;background:#000;line-height:0}
+.device-screen img{width:100%;height:auto;display:block;vertical-align:top}
+.phone-card figcaption{margin-top:16px}
+.phone-card h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.phone-card figcaption p{color:var(--vl-text-2);font-size:15px;line-height:1.4;margin:0;max-width:22em}
+
 /* ---------- tablet ---------- */
 @media (max-width:1024px){
   .hero .wrap{grid-template-columns:1fr;min-height:0}
@@ -294,6 +308,10 @@ footer.site-footer a{color:var(--vl-text-2);display:inline-flex;align-items:cent
   .chips--priority .chip{flex:1 1 100%}
   .chips--priority .chip span{width:100%;justify-content:center;padding:0 14px;white-space:nowrap;overflow:visible}
   footer.site-footer .wrap{flex-direction:column}
+  .phones{grid-template-columns:1fr;gap:40px}
+  .phone-card{max-width:none}
+  .device{max-width:230px}
+  .sec-head--app{margin-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* standalone text links get a 44px target; links inside sentences are exempt (WCAG 2.5.8 inline exception) */
