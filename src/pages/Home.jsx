@@ -205,6 +205,69 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="iphone" className="rule" aria-labelledby="h-iphone">
+          <div className="wrap">
+            <div className="sec-head sec-head--app">
+              <div className="app-kicker">
+                <p className="eyebrow">The iPhone app</p>
+                <span className="badge badge--build">iPhone app · Current build</span>
+              </div>
+              <h2 id="h-iphone">The phone these sets will sync to.</h2>
+              <p>Screens from the current VoiceLift iPhone build, not a concept. Watch sync to this app is in development.</p>
+            </div>
+            <div className="phones">
+              <figure className="phone-card">
+                <div className="device">
+                  <div className="device-screen">
+                    <img
+                      src="/screen-workout.png"
+                      width="424"
+                      height="918"
+                      alt="VoiceLift iPhone app, current build: the Workout screen is ready to listen, with recent lifts listed below"
+                    />
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Ready to listen</h3>
+                  <p>Say the set, or enter it by hand.</p>
+                </figcaption>
+              </figure>
+              <figure className="phone-card">
+                <div className="device">
+                  <div className="device-screen">
+                    <img
+                      src="/screen-detail.png"
+                      width="424"
+                      height="918"
+                      alt="VoiceLift iPhone app, current build: a Pull Ups set of 25 pounds, 3 sets and 12 reps, ready to log"
+                    />
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Confirm, then log</h3>
+                  <p>Review the set before it’s saved.</p>
+                </figcaption>
+              </figure>
+              <figure className="phone-card">
+                <div className="device">
+                  <div className="device-screen">
+                    <img
+                      src="/screen-feed.png"
+                      width="1320"
+                      height="2868"
+                      alt="VoiceLift iPhone app, current build: this week’s volume and today’s logged lifts on the Feed tab"
+                    />
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Your feed</h3>
+                  <p>Today’s lifts and the week’s volume.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
         <section id="motra" data-section="motra" className="rule" aria-labelledby="h-motra">
           <div className="wrap">
             <div className="sec-head">

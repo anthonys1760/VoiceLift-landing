@@ -66,6 +66,14 @@
   --wos-gap-status: 1.15em; /* status bar → first content */
   --wos-gap-block: .9em;    /* between stacked blocks */
   --wos-gap-foot: 1.2em;    /* min space above bottom controls */
+
+  /* iPhone showcase frames (rev 3) */
+  --phone-bezel: #141414;
+  --phone-edge: #3a3a3c;
+  --phone-radius: 36px;
+  --phone-screen-radius: 26px;
+  --phone-bezel-pad: 10px;
+  --phone-max: 246px;
 }
 
 
