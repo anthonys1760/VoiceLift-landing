@@ -173,7 +173,16 @@ body{background:var(--vl-bg);color:var(--vl-text);font-family:var(--vl-font);fon
 .confirm{margin-top:32px;padding:20px 22px;border:1px solid var(--vl-line);border-radius:var(--vl-radius);color:var(--vl-text-2);font-size:16px;background:var(--vl-surface)}
 .confirm b{color:var(--vl-text)}
 .phone{display:flex;flex-direction:column;align-items:center;gap:18px}
-.phone img{width:min(100%,280px);border-radius:34px;border:1px solid var(--vl-line-strong)}
+.phone img{
+  width:min(100%,280px);
+  height:auto;
+  aspect-ratio:780/1688;
+  object-fit:contain;
+  object-position:top center;
+  flex:none;
+  border-radius:34px;
+  border:1px solid var(--vl-line-strong);
+}
 .phone figcaption{font-size:var(--vl-fs-small);color:var(--vl-muted);text-align:center;max-width:20em}
 .phone figcaption b{color:var(--vl-text-2);font-weight:600}
 
@@ -247,8 +256,8 @@ footer.site-footer a{color:var(--vl-text-2);display:inline-flex;align-items:cent
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;align-items:start;justify-items:center}
 .phone-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:280px;margin:0}
 .device{width:100%;max-width:var(--phone-max);background:var(--phone-bezel);border:1px solid var(--phone-edge);border-radius:var(--phone-radius);padding:var(--phone-bezel-pad);box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.device-screen{border-radius:var(--phone-screen-radius);overflow:hidden;background:#000;line-height:0}
-.device-screen img{width:100%;height:auto;display:block;vertical-align:top}
+.device-screen{border-radius:var(--phone-screen-radius);overflow:hidden;background:#000;line-height:0;aspect-ratio:780/1688}
+.device-screen img{width:100%;height:auto;aspect-ratio:780/1688;object-fit:contain;display:block;vertical-align:top}
 .phone-card figcaption{margin-top:16px}
 .phone-card h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
 .phone-card figcaption p{color:var(--vl-text-2);font-size:15px;line-height:1.4;margin:0;max-width:22em}
