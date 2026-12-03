@@ -374,8 +374,8 @@ export default function Home() {
               <div>
                 <dt>This website</dt>
                 <dd>
-                  GitHub Pages hosts this site. PostHog gets usage events, such as page views and button clicks. Never
-                  your email.
+                  GitHub Pages hosts this site. Google Analytics 4 (GA4) gets usage events, such as page views and
+                  button clicks. Never your email.
                 </dd>
               </div>
               <div>

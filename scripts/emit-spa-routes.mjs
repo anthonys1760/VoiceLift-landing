@@ -82,11 +82,8 @@ function jsonLd(data) {
 function sitemapXml(posts) {
   const newest = posts.reduce((latest, post) => (post.date > latest ? post.date : latest), posts[0].date)
   const urls = [
-    { loc: `${origin}/`, lastmod: newest, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${origin}/privacy`, lastmod: '2026-12-02', changefreq: 'yearly', priority: '0.4' },
-    { loc: `${origin}/#watch`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${origin}/#motra`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.9' },
-    { loc: `${origin}/#faq`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.7' },
+    { loc: `${origin}/`, lastmod: newest > '2026-12-02' ? newest : '2026-12-02', changefreq: 'weekly', priority: '1.0' },
+    { loc: `${origin}/privacy/`, lastmod: '2026-12-02', changefreq: 'yearly', priority: '0.4' },
     { loc: `${origin}/blog`, lastmod: newest, changefreq: 'weekly', priority: '0.9' },
     ...posts.map((post) => ({
       loc: `${origin}/blog/${post.slug}`,

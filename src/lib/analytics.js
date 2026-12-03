@@ -1,5 +1,3 @@
-import posthog from 'posthog-js'
-
 const ALLOWED_KEYS = new Set([
   'utm_source',
   'utm_medium',
@@ -45,47 +43,24 @@ function sanitize(props) {
   return clean
 }
 
+function gtag(...args) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
+  window.gtag(...args)
+}
+
 export function initAnalytics() {
-  const key = import.meta.env.VITE_POSTHOG_KEY
-  if (!key || ready) return
-  try {
-    posthog.init(key, {
-      api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
-      persistence: 'memory',
-      autocapture: false,
-      disable_session_recording: true,
-      capture_pageview: false,
-      capture_pageleave: false,
-      person_profiles: 'identified_only',
-      before_send: (event) => {
-        if (!event) return event
-        const props = event.properties || {}
-        for (const key of Object.keys(props)) {
-          const value = props[key]
-          if (key === 'email' || key === '$email' || key === '$set' || key === '$set_once') {
-            delete props[key]
-            continue
-          }
-          if (typeof value === 'string' && value.includes('@')) delete props[key]
-        }
-        return event
-      },
-    })
-    ready = true
-    document.addEventListener('click', (event) => {
-      const target = event.target instanceof Element ? event.target.closest('[data-cta]') : null
-      if (!target) return
-      const location = target.getAttribute('data-cta')
-      track('waitlist_cta_click', { location })
-    })
-  } catch {
-    ready = false
-  }
+  if (ready) return
+  ready = true
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-cta]') : null
+    if (!target) return
+    const location = target.getAttribute('data-cta')
+    track('waitlist_cta_click', { location })
+  })
 }
 
 export function track(event, props) {
-  if (!import.meta.env.VITE_POSTHOG_KEY || !ready) return
-  posthog.capture(event, sanitize(props))
+  gtag('event', event, sanitize(props))
 }
 
 export function trackLandingView(props) {

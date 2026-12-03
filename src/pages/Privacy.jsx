@@ -37,7 +37,8 @@ export default function Privacy() {
             <li>GitHub Pages hosts this website</li>
             <li>Formspree receives the waitlist form submission</li>
             <li>
-              PostHog receives cookieless usage events, such as page views and button clicks, and never your email
+              Google Analytics 4 (GA4) receives usage events, such as page views and button clicks, and never your
+              email
             </li>
           </ul>
           <p>
