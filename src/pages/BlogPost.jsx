@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getBlogPostBySlug, blogPosts } from "../data/blogPosts";
 import SiteFooter from "../components/SiteFooter";
 
-const NAV_LINKS = ["Features", "How It Works", "Roadmap", "FAQ"];
+const NAV_LINKS = ["FAQ"];
 
 const NAV_STYLES = `
   nav {
@@ -289,14 +289,11 @@ export default function BlogPost() {
           <span className="logo-text">Voice<span className="logo-text-lift">Lift</span></span>
         </Link>
         <ul className="nav-links">
-          <li><Link to="/#features">Features</Link></li>
-          <li><Link to="/#how-it-works">How It Works</Link></li>
-          <li><Link to="/#roadmap">Roadmap</Link></li>
           <li><Link to="/#faq">FAQ</Link></li>
           <li><Link to="/blog">Blog</Link></li>
         </ul>
-        <button className="nav-cta" onClick={() => window.location.href = "/#cta"}>
-          Get Early Access
+        <button className="nav-cta" onClick={() => window.location.href = "/#join"}>
+          Join waitlist
         </button>
         <button
           className="hamburger"
@@ -320,11 +317,11 @@ export default function BlogPost() {
         <button
           className="mobile-menu-cta"
           onClick={() => {
-            window.location.href = "/#cta";
+            window.location.href = "/#join";
             setMobileMenuOpen(false);
           }}
         >
-          Get Early Access
+          Join waitlist
         </button>
       </div>
       <div style={{ background: "var(--bg)", color: "var(--text)", minHeight: "100vh" }}>

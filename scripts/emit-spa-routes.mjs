@@ -83,11 +83,10 @@ function sitemapXml(posts) {
   const newest = posts.reduce((latest, post) => (post.date > latest ? post.date : latest), posts[0].date)
   const urls = [
     { loc: `${origin}/`, lastmod: newest, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${origin}/privacy`, lastmod: '2026-12-02', changefreq: 'yearly', priority: '0.4' },
+    { loc: `${origin}/#watch`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.8' },
     { loc: `${origin}/#motra`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.9' },
-    { loc: `${origin}/#features`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${origin}/#how-it-works`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${origin}/#pricing`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${origin}/#faq`, lastmod: '2026-03-27', changefreq: 'monthly', priority: '0.7' },
+    { loc: `${origin}/#faq`, lastmod: '2026-12-02', changefreq: 'monthly', priority: '0.7' },
     { loc: `${origin}/blog`, lastmod: newest, changefreq: 'weekly', priority: '0.9' },
     ...posts.map((post) => ({
       loc: `${origin}/blog/${post.slug}`,
@@ -115,6 +114,15 @@ if (!indexHtml.includes('/assets/')) {
 }
 
 writeHtml('404.html', indexHtml)
+
+const privacyDescription = 'What the VoiceLift waitlist collects, who processes it, how long it is kept, and how to delete it.'
+const privacyHtml = withRouteMeta(indexHtml, {
+  title: 'Privacy | VoiceLift',
+  description: privacyDescription,
+  url: `${origin}/privacy`,
+  ogType: 'website',
+})
+writeHtml('privacy/index.html', privacyHtml)
 
 const blogDescription = 'Insights on voice-first fitness tracking, gym psychology, and training data that actually matters.'
 const blogHtml = withRouteMeta(indexHtml, {
@@ -182,7 +190,7 @@ const sitemap = sitemapXml(blogPosts)
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 writeFileSync(join(root, 'public', 'sitemap.xml'), sitemap)
 
-const required = ['404.html', 'blog/index.html', 'favicon.ico', 'og-image.png', 'sitemap.xml']
+const required = ['404.html', 'privacy/index.html', 'blog/index.html', 'favicon.ico', 'og-image.png', 'sitemap.xml']
 for (const post of blogPosts) required.push(join('blog', post.slug, 'index.html'))
 for (const relativePath of required) {
   readFileSync(join(dist, relativePath))

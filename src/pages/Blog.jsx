@@ -194,14 +194,11 @@ export default function Blog() {
           <span className="logo-text">Voice<span className="logo-text-lift">Lift</span></span>
         </Link>
         <ul className="nav-links">
-          <li><Link to="/#features">Features</Link></li>
-          <li><Link to="/#how-it-works">How It Works</Link></li>
-          <li><Link to="/#roadmap">Roadmap</Link></li>
           <li><Link to="/#faq">FAQ</Link></li>
           <li><Link to="/blog">Blog</Link></li>
         </ul>
-        <button className="nav-cta" onClick={() => window.location.href = "/#cta"}>
-          Get Early Access
+        <button className="nav-cta" onClick={() => window.location.href = "/#join"}>
+          Join waitlist
         </button>
         <button
           className="hamburger"
@@ -212,19 +209,16 @@ export default function Blog() {
       </nav>
 
       <div className={mobileMenuOpen ? "mobile-menu open" : "mobile-menu"}>
-        <Link to="/#features" onClick={() => setMobileMenuOpen(false)}>Features</Link>
-        <Link to="/#how-it-works" onClick={() => setMobileMenuOpen(false)}>How It Works</Link>
-        <Link to="/#roadmap" onClick={() => setMobileMenuOpen(false)}>Roadmap</Link>
         <Link to="/#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</Link>
         <Link to="/blog" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
         <button
           className="mobile-menu-cta"
           onClick={() => {
-            window.location.href = "/#cta";
+            window.location.href = "/#join";
             setMobileMenuOpen(false);
           }}
         >
-          Get Early Access
+          Join waitlist
         </button>
       </div>
       <div className="blog-page">

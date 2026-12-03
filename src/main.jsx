@@ -2,6 +2,14 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
+import { initAnalytics } from './lib/analytics'
+import { captureFirstTouch, markFormRendered } from './lib/attribution'
+import './styles/tokens.css'
+import './styles/landing.css'
+
+captureFirstTouch()
+markFormRendered()
+initAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
