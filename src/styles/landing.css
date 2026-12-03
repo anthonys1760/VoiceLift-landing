@@ -98,10 +98,19 @@ a { color: inherit; }
   align-items: center;
   gap: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
   font-size: 17px;
   text-decoration: none;
   color: var(--text);
+}
+.logo-word {
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.logo-word b {
+  color: var(--volt);
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 .logo-mark {
   display: block;
@@ -120,7 +129,6 @@ a { color: inherit; }
   -webkit-mask-mode: alpha;
   mask-mode: alpha;
 }
-.logo b { color: var(--volt); }
 .nl { display: flex; gap: 30px; align-items: center; font-size: 14px; color: var(--muted); }
 .nl a { color: var(--muted); text-decoration: none; }
 .nl a.btn { color: var(--volt-ink); }

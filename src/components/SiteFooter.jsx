@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import VoiceMark from './VoiceMark'
+import VoiceMark, { VoiceWord } from './VoiceMark'
 
 export default function SiteFooter() {
   return (
@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <Link className="logo" to="/" aria-label="VoiceLift home">
           <VoiceMark />
-          VOICE<b>LIFT</b>
+          <VoiceWord />
         </Link>
         <p>
           © 2026 VoiceLift · <Link to="/privacy">Privacy</Link> · Not affiliated with Motra, WHOOP, or Apple.
