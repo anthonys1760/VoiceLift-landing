@@ -221,15 +221,15 @@ export default function Home() {
                   <div className="device-screen">
                     <img
                       src="/screen-workout.png"
-                      width="424"
-                      height="918"
-                      alt="VoiceLift iPhone app, current build: the Workout screen is ready to listen, with recent lifts listed below"
+                      width="780"
+                      height="1688"
+                      alt="VoiceLift iPhone app, current build: listening to “Bench press, 225 for 5”, parsed as 225 lb × 5, with a rest timer and Tap or Hold to Speak"
                     />
                   </div>
                 </div>
                 <figcaption>
-                  <h3>Ready to listen</h3>
-                  <p>Say the set, or enter it by hand.</p>
+                  <h3>Voice listen</h3>
+                  <p>Tap or hold to speak a set.</p>
                 </figcaption>
               </figure>
               <figure className="phone-card">
@@ -237,9 +237,9 @@ export default function Home() {
                   <div className="device-screen">
                     <img
                       src="/screen-detail.png"
-                      width="424"
-                      height="918"
-                      alt="VoiceLift iPhone app, current build: a Pull Ups set of 25 pounds, 3 sets and 12 reps, ready to log"
+                      width="780"
+                      height="1688"
+                      alt="VoiceLift iPhone app, current build: Confirm Set for Barbell Bench Press, 225 lb and 5 reps, with Log Set and Re-speak"
                     />
                   </div>
                 </div>
@@ -253,9 +253,9 @@ export default function Home() {
                   <div className="device-screen">
                     <img
                       src="/screen-feed.png"
-                      width="1320"
-                      height="2868"
-                      alt="VoiceLift iPhone app, current build: this week’s volume and today’s logged lifts on the Feed tab"
+                      width="780"
+                      height="1688"
+                      alt="VoiceLift iPhone app, current build: this week’s 48,650 lb volume, 4 sessions, and today’s lifts with a PR badge"
                     />
                   </div>
                 </div>
@@ -368,10 +368,10 @@ export default function Home() {
               </div>
               <figure className="phone">
                 <img
-                  src="/screen-feed.png"
-                  alt="Screenshot of the current VoiceLift iPhone app showing this week's total volume and today's logged lifts"
-                  width="280"
-                  height="611"
+                  src="/screen-trends.png"
+                  alt="Screenshot of the current VoiceLift iPhone app showing a 225 lb × 5 bench press personal record and top weight over the last 6 sessions"
+                  width="780"
+                  height="1688"
                 />
                 <figcaption>
                   <b>VoiceLift iPhone app, current build.</b> Watch sync to this app is in development.
