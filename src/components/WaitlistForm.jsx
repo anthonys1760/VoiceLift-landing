@@ -18,6 +18,12 @@ const MOTRA_OPTIONS = [
   ['no', 'No'],
 ]
 
+const WATCH_PRIORITY_OPTIONS = [
+  ['auto_rep_detection', 'Auto-rep detection'],
+  ['watch_voice_logging', 'Watch voice logging'],
+  ['motra_history_import', 'Motra history import'],
+]
+
 function validEmail(value) {
   const email = value.trim()
   return email.length > 0 && email.length <= 254 && EMAIL_RE.test(email)
@@ -33,6 +39,7 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
   const [emailError, setEmailError] = useState(false)
   const [serverError, setServerError] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [watchPriority, setWatchPriority] = useState('')
 
   useEffect(() => {
     if (success) successRef.current?.focus()
@@ -47,6 +54,7 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
     const company = String(data.get('company_website') || '')
     const usesWatch = String(data.get('uses_watch') || '')
     const motraStatus = String(data.get('motra_status') || '')
+    const selectedPriority = watchPriority
 
     if (!validEmail(email)) {
       setEmailError(true)
@@ -62,6 +70,7 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
       email,
       uses_watch: usesWatch || null,
       motra_status: motraStatus || null,
+      watch_priority: selectedPriority || null,
       company_website: company,
       form_rendered_at: Number(data.get('form_rendered_at')) || renderedAt,
       form_location: formLocation,
@@ -80,6 +89,7 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
           track('waitlist_submit', {
             uses_watch: usesWatch,
             motra_status: motraStatus,
+            watch_priority: selectedPriority || 'none',
             form_location: formLocation,
             utm_source: touch.utm_source,
             utm_medium: touch.utm_medium,
@@ -156,6 +166,29 @@ export default function WaitlistForm({ variant = 'default', formLocation = 'fina
           {MOTRA_OPTIONS.map(([value, label]) => (
             <label className="chip" key={value}>
               <input type="radio" name="motra_status" value={value} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="field">
+        <legend className="l">
+          What matters most first? <small>Optional</small>
+        </legend>
+        <div className="chips chips--priority" role="radiogroup">
+          {WATCH_PRIORITY_OPTIONS.map(([value, label]) => (
+            <label className="chip" key={value}>
+              <input
+                type="radio"
+                name="watch_priority"
+                value={value}
+                checked={watchPriority === value}
+                onChange={() => setWatchPriority(value)}
+                onClick={() => {
+                  if (watchPriority === value) setWatchPriority('')
+                }}
+              />
               <span>{label}</span>
             </label>
           ))}

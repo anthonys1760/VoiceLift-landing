@@ -9,6 +9,7 @@ const ALLOWED_KEYS = new Set([
   'location',
   'uses_watch',
   'motra_status',
+  'watch_priority',
   'form_location',
   'status',
   'section',
@@ -20,6 +21,12 @@ const CLOSED = {
   location: new Set(['nav', 'hero', 'motra', 'watch', 'final']),
   uses_watch: new Set(['yes', 'no', 'considering']),
   motra_status: new Set(['current', 'former', 'no']),
+  watch_priority: new Set([
+    'auto_rep_detection',
+    'watch_voice_logging',
+    'motra_history_import',
+    'none',
+  ]),
   form_location: new Set(['hero', 'motra', 'final']),
   section: new Set(['watch', 'motra', 'faq']),
 }
