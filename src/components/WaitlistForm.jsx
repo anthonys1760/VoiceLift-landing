@@ -65,6 +65,12 @@ export default function WaitlistForm({
 
     setEmailError(false)
     setServerError(false)
+
+    if (company.trim()) {
+      setSuccess(true)
+      return
+    }
+
     setSubmitting(true)
 
     const payload = {
@@ -75,6 +81,8 @@ export default function WaitlistForm({
       company_website: company,
       form_rendered_at: Number(data.get('form_rendered_at')) || renderedAt,
       form_location: formLocation,
+      location,
+      source: location,
       landing_variant: variant,
       utm_source: touch.utm_source || null,
       utm_medium: touch.utm_medium || null,

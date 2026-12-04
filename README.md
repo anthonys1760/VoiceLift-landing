@@ -8,16 +8,16 @@ Voice-first AI workout logging landing page. Built with Vite + React, deployed t
 - Node.js 16+
 - GitHub repository with Pages enabled
 
-### 2. Set up Formspree Waitlist (Optional)
+### 2. Formspree Waitlist
 
-1. Sign up at [formspree.io](https://formspree.io)
-2. Create a new form, get your Form ID (looks like `abcd1234`)
-3. Create `.env` file:
-```
-VITE_FORMSPREE_ID=your_form_id_here
-```
+The waitlist posts to `https://formspree.io/f/mqpbzldn` by default, so GitHub Pages builds work without extra Actions secrets.
 
-Without this, the waitlist form will show an error. To test the site without setup, just don't fill in the env var.
+To point at a different form, set one of these in `.env`:
+```
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
+# or
+VITE_FORMSPREE_ID=your_form_id
+```
 
 ### 3. Local Development
 
@@ -33,8 +33,8 @@ Visit `http://localhost:5173`
 #### Step 1: Configure GitHub Repository
 1. Go to your repo → **Settings → Pages**
 2. Set **Source** to "GitHub Actions"
-3. Add GitHub secret (if using Formspree):
-   - `VITE_FORMSPREE_ID` = your form ID from formspree.io
+3. Formspree is already defaulted in the client bundle. Optional overrides:
+   - `VITE_FORMSPREE_ENDPOINT` or `VITE_FORMSPREE_ID` if you need a different form
 
 #### Step 2: Push to Main
 The GitHub Actions workflow will automatically:
