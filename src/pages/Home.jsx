@@ -172,7 +172,7 @@ export default function Home() {
                     <span className="pill end">Ending Mar 31, 2027</span>
                   </th>
                   <th scope="col">
-                    Phone-only loggers
+                    Other lifting apps
                     <span className="pill plan">Hevy, Strong, etc.</span>
                   </th>
                 </tr>
@@ -185,7 +185,7 @@ export default function Home() {
                     <span className="sm">“225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
-                  <td data-l="Phone-only loggers">Typed or tapped</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">No voice logging</td>
                 </tr>
                 <tr>
                   <th scope="row">No phone out between sets</th>
@@ -193,7 +193,9 @@ export default function Home() {
                     Yes, on your wrist
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
-                  <td data-l="Phone-only loggers">Phone in hand</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">
+                    Watch apps tap to log, no voice logging
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Apple Watch support past Mar 2027</th>
@@ -201,7 +203,7 @@ export default function Home() {
                     In development
                   </td>
                   <td data-l="Motra">No: Motra tech moves into WHOOP, not Apple Watch</td>
-                  <td data-l="Phone-only loggers">Varies by app</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Have Apple Watch apps</td>
                 </tr>
                 <tr>
                   <th scope="row">Rest timer + haptics on wrist</th>
@@ -209,7 +211,7 @@ export default function Home() {
                     In development
                   </td>
                   <td data-l="Motra">Rest notifications</td>
-                  <td data-l="Phone-only loggers">Varies by app</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
                 </tr>
                 <tr>
                   <th scope="row">Motra CSV history import</th>
@@ -217,7 +219,7 @@ export default function Home() {
                     <span className="pill plan">Planned · Coming in beta</span>
                   </td>
                   <td data-l="Motra">Export CSV: You → Settings → Export Workout Data</td>
-                  <td data-l="Phone-only loggers">Not applicable</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
                 </tr>
                 <tr>
                   <th scope="row">Auto-rep counting</th>
@@ -225,14 +227,14 @@ export default function Home() {
                     <span className="pill plan">Planned · Post-beta</span>
                   </td>
                   <td data-l="Motra">Yes, core feature</td>
-                  <td data-l="Phone-only loggers">Manual entry</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Manual entry</td>
                 </tr>
               </tbody>
             </table>
             <p className="src">
               Motra facts from <a href="https://www.motra.com/whoop">motra.com/whoop</a>. VoiceLift is independent and not
-              affiliated with Motra, WHOOP, or Apple. Phone-only logger cells describe the phone-first logging flow; some
-              of those apps have their own Watch features.
+              affiliated with Motra, WHOOP, or Apple. Hevy and Strong have Apple Watch apps; those Watch apps do not offer
+              voice logging.
             </p>
           </div>
         </section>
@@ -402,7 +404,9 @@ export default function Home() {
               <div className="c">
                 <span className="pill plan">Planned · Coming in beta</span>
                 <h3>Import into VoiceLift</h3>
-                <p>Not built yet. We’ll build it if enough of you want it.</p>
+                <p>
+                  Not shipped yet. Planned for beta; the waitlist helps decide how far import goes and when it lands.
+                </p>
               </div>
             </div>
             <p className="src">
@@ -472,8 +476,10 @@ export default function Home() {
               <div>
                 <dt>When does it ship, and what will it cost?</dt>
                 <dd>
-                  There’s no date. We build the Watch beta if enough people want it, and this page is how we find out.
-                  Pricing is undecided, with no lifetime or founding-member offers.
+                  There’s no ship date yet. A personal Apple Watch proof of concept (a native SwiftUI companion to the
+                  iPhone app) is being built either way. The waitlist decides how far it goes and whether and when there
+                  is a public beta. Joining is a vote, not a purchase. The free beta includes up to 500 voice logs a
+                  month. Longer-term pricing is undecided, with no lifetime or founding-member offers.
                 </dd>
               </div>
             </dl>
@@ -485,7 +491,9 @@ export default function Home() {
             <div className="wl">
               <p className="k">Early access</p>
               <h2 id="h-join">Join the Apple Watch waitlist.</h2>
-              <p className="lede">The waitlist is how we find out if the Watch app should be built.</p>
+              <p className="lede">
+                The waitlist decides how far the Watch companion goes and whether there is a public beta.
+              </p>
               <WaitlistForm variant={variant} formLocation="final" location="bottom" showPriority />
             </div>
           </div>
