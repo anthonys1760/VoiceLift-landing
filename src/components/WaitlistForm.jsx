@@ -214,12 +214,12 @@ export default function WaitlistForm({
       <p className="fine">Email only. One note when the beta opens. No spam.</p>
       {hero ? (
         <>
+          <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>
           <p className="fine long">
             <span className="opt">Not affiliated with Motra, WHOOP, or Apple. </span>
             A personal Apple Watch proof of concept is being built either way. The waitlist decides how far it goes and
             whether there is a public beta. Joining is a vote, not a purchase.
           </p>
-          <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>
         </>
       ) : (
         <p className="fine">Not affiliated with Motra, WHOOP, or Apple.</p>
