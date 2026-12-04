@@ -714,7 +714,6 @@ a { color: inherit; }
   .fine { font-size: 11px; margin-top: 8px; }
   .opt { display: none; }
   .only-m { display: block; }
-  .hero-l .fine.long { display: none; }
   .hero-r { height: 350px; margin-top: 8px; overflow: hidden; }
   .hero-r .watch { --z: 0.64; }
   .hero-r .cap { display: none; }
