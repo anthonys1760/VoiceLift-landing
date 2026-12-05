@@ -156,7 +156,10 @@ export default function Home() {
               <br />
               It can’t see the plates.
             </h2>
-            <p className="lede">Say the weight and VoiceLift logs it with the reps. Here is how that compares, plainly.</p>
+            <p className="lede">
+              VoiceLift focuses on accurate weights and exercise names by voice, so you aren&apos;t fixing sets by hand
+              afterward. Here is how that compares, plainly.
+            </p>
             <table className="cmp">
               <thead>
                 <tr>
@@ -179,13 +182,13 @@ export default function Home() {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Logs weight + reps by voice</th>
+                  <th scope="row">Captures exact weight and exercise name by voice</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes, by voice
-                    <span className="sm">“225 for 5”</span>
+                    Yes: weight and lift name
+                    <span className="sm">“Bench, 225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">No voice logging</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Some offer voice logging (Splyt)</td>
                 </tr>
                 <tr>
                   <th scope="row">No phone out between sets</th>
@@ -193,9 +196,7 @@ export default function Home() {
                     Yes, on your wrist
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">
-                    Watch apps tap to log, no voice logging
-                  </td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
                 </tr>
                 <tr>
                   <th scope="row">Apple Watch support past Mar 2027</th>
@@ -227,14 +228,15 @@ export default function Home() {
                     <span className="pill plan">Planned · Post-beta</span>
                   </td>
                   <td data-l="Motra">Yes, core feature</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Manual entry</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
                 </tr>
               </tbody>
             </table>
             <p className="src">
               Motra facts from <a href="https://www.motra.com/whoop">motra.com/whoop</a>. VoiceLift is independent and not
-              affiliated with Motra, WHOOP, or Apple. Hevy and Strong have Apple Watch apps; those Watch apps do not offer
-              voice logging.
+              affiliated with Motra, WHOOP, or Apple. Some Watch lifting apps already offer voice logging; Splyt documents
+              voice logging and Auto Reps on Apple Watch with Splyt Pro (
+              <a href="https://splyt.fit/help/voice-logging">splyt.fit/help/voice-logging</a>).
             </p>
           </div>
         </section>
