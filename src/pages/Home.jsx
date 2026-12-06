@@ -123,7 +123,7 @@ export default function Home() {
             <WatchConcept screen="say" />
             <p className="cap">Concept render. Not a screenshot of shipped software.</p>
           </div>
-          <div className="strip" aria-label="What’s in development and what’s planned">
+          <div className="strip" aria-label="What’s in development">
             <div className="wrap">
               <div className="it">
                 Voice + weight &amp; reps
@@ -132,16 +132,6 @@ export default function Home() {
               <div className="it">
                 Rest timer &amp; haptics
                 <span className="pill">In development</span>
-              </div>
-              <div className="it">
-                Motra CSV import
-                <span className="pill plan">
-                  Planned · <span className="pill-tail">Coming in beta</span>
-                </span>
-              </div>
-              <div className="it">
-                Auto-rep counting
-                <span className="pill plan">Planned · Post-beta</span>
               </div>
             </div>
           </div>
@@ -234,7 +224,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Captures exact weight and exercise name by voice</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes: weight and lift name
+                    In the works: weight and lift name
                     <span className="sm">“Bench, 225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
@@ -243,7 +233,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">No phone out between sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes, on your wrist
+                    Watch app in the works
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
