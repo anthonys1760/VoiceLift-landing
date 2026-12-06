@@ -55,7 +55,7 @@ export default function Home() {
       },
       { threshold: 0.5 },
     )
-    for (const name of ['compare', 'watch', 'iphone', 'motra', 'faq']) {
+    for (const name of ['familiar', 'founder', 'compare', 'watch', 'iphone', 'motra', 'faq']) {
       const el = document.getElementById(name)
       if (el) observer.observe(el)
     }
@@ -105,14 +105,13 @@ export default function Home() {
               Motra leaves the App Store Mar 31, 2027 · Watch app in development
             </p>
             <h1 id="h1">
-              Say your set.
+              Say the set.
               <br />
-              <span>It’s logged.</span>
+              <span>Skip the typing.</span>
             </h1>
             <p className="sub">
-              Speak the lift, weight and reps on your Apple Watch. <b>The plates get logged too</b>, with a rest timer on
-              your wrist.
-              <span className="opt"> Motra history import is planned.</span>
+              Speak the lift, the weight, and the reps on your Apple Watch. A normal set should be one line out loud, and
+              you only tap if something is wrong. The Watch app is in the works.
             </p>
             <WaitlistForm variant={variant} formLocation="hero" location="hero" formId="hero-form" />
           </div>
@@ -124,7 +123,7 @@ export default function Home() {
             <WatchConcept screen="say" />
             <p className="cap">Concept render. Not a screenshot of shipped software.</p>
           </div>
-          <div className="strip" aria-label="What’s in development and what’s planned">
+          <div className="strip" aria-label="What’s in development">
             <div className="wrap">
               <div className="it">
                 Voice + weight &amp; reps
@@ -134,19 +133,60 @@ export default function Home() {
                 Rest timer &amp; haptics
                 <span className="pill">In development</span>
               </div>
-              <div className="it">
-                Motra CSV import
-                <span className="pill plan">
-                  Planned · <span className="pill-tail">Coming in beta</span>
-                </span>
-              </div>
-              <div className="it">
-                Auto-rep counting
-                <span className="pill plan">Planned · Post-beta</span>
-              </div>
             </div>
           </div>
         </header>
+
+        <section id="familiar" data-section="familiar" aria-labelledby="h-familiar">
+          <div className="wrap">
+            <h2 id="h-familiar">Sound familiar?</h2>
+            <p className="lede">These are things lifters told us, in their words.</p>
+            <ul className="quotes">
+              <li>
+                <blockquote className="quote">
+                  <p>&ldquo;Typing in every set during rest pulls me out of the session.&rdquo;</p>
+                </blockquote>
+              </li>
+              <li>
+                <blockquote className="quote">
+                  <p>&ldquo;If it still requires picking up the phone after every set, it won&apos;t cross the line.&rdquo;</p>
+                </blockquote>
+              </li>
+              <li>
+                <blockquote className="quote">
+                  <p>&ldquo;It isn&apos;t possible to add the weight of the set directly on AW, just on the phone app.&rdquo;</p>
+                </blockquote>
+              </li>
+              <li>
+                <blockquote className="quote">
+                  <p>&ldquo;Lifting straps and chalk make the screen tap even worse.&rdquo;</p>
+                </blockquote>
+              </li>
+              <li>
+                <blockquote className="quote">
+                  <p>&ldquo;The rest timer is counting down on the phone but it won&apos;t always reflect on the watch.&rdquo;</p>
+                </blockquote>
+              </li>
+            </ul>
+            <p className="lede close">
+              VoiceLift is being built for that. You say the set. You confirm or fix with one tap. You should not need the
+              phone in your hand between sets. The Apple Watch app is in the works.
+            </p>
+          </div>
+        </section>
+
+        <section id="founder" data-section="founder" aria-labelledby="h-founder">
+          <div className="wrap">
+            <h2 id="h-founder">Why I&apos;m building this</h2>
+            <p className="lede">
+              I&apos;ve logged 586 workouts in Motra since Feb 2024, mostly legs and pull days built around squats, RDLs, and
+              weighted pull ups. Motra often didn&apos;t know the weight on the bar and sometimes labeled the lift wrong, so I
+              fixed sets by hand after almost every session. VoiceLift is the fix I wanted: say the set, and fix it with one
+              tap if it&apos;s wrong.
+            </p>
+            <p className="sig">Anthony, founder</p>
+          </div>
+        </section>
 
         <section id="compare" data-section="compare" aria-labelledby="h-compare">
           <div className="wrap">
@@ -184,7 +224,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Captures exact weight and exercise name by voice</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes: weight and lift name
+                    In the works: weight and lift name
                     <span className="sm">“Bench, 225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
@@ -193,7 +233,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">No phone out between sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes, on your wrist
+                    Watch app in the works
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
@@ -245,12 +285,10 @@ export default function Home() {
           <div className="wrap">
             <p className="k">The Watch app</p>
             <h2 id="h-watch">
-              Three taps of your wrist,
-              <br />
-              not a phone in your hand.
+              Say &ldquo;225 for 5.&rdquo; One tap to fix.
             </h2>
             <p className="lede">
-              Design concept of what we’re building. Every Watch screen below is a preview, not software you can install.
+              Design concept of what we are building. Every Watch screen below is a preview, not software you can install.
             </p>
             <div className="beats">
               <article className="beat">
@@ -259,7 +297,10 @@ export default function Home() {
                   <WatchConcept screen="say" variant="beat" />
                 </div>
                 <h3>Say it</h3>
-                <p>“225 for 5.” Lift, weight and reps land as one set. Check it, tweak reps with the Crown, log it.</p>
+                <p>
+                  You say &ldquo;225 for 5.&rdquo; Lift, weight, and reps land as one set. Check it, and use one tap to fix if
+                  something is wrong.
+                </p>
               </article>
               <article className="beat">
                 <span className="k">02 · Rest timer</span>
@@ -367,9 +408,10 @@ export default function Home() {
         <section id="motra" data-section="motra" aria-labelledby="h-motra">
           <div className="wrap">
             <p className="k">If you use Motra</p>
-            <h2 id="h-motra">Bringing your Motra history.</h2>
+            <h2 id="h-motra">Stay on Apple Watch when Motra leaves.</h2>
             <p className="lede">
-              Motra is being folded into WHOOP. Its features won’t come to Apple Watch, but your workout history is yours
+              Motra stops selling and renewing subs on Jan 1, 2027, and leaves the App Store on Mar 31, 2027. The WHOOP
+              version needs a WHOOP band and a membership. It will not be on Apple Watch. Your workout history is still yours
               to export.
             </p>
             <div className="tl">
@@ -402,13 +444,6 @@ export default function Home() {
                 <span className="k">02</span>
                 <h3>Keep it, decide later</h3>
                 <p>The file works with any app that can read it. Your history isn’t trapped.</p>
-              </div>
-              <div className="c">
-                <span className="pill plan">Planned · Coming in beta</span>
-                <h3>Import into VoiceLift</h3>
-                <p>
-                  Not shipped yet. Planned for beta; the waitlist helps decide how far import goes and when it lands.
-                </p>
               </div>
             </div>
             <p className="src">
@@ -454,15 +489,36 @@ export default function Home() {
                 <dd>You see the set before it’s saved and can edit weight or reps. Nothing is logged without your confirm.</dd>
               </div>
               <div>
-                <dt>Do I need my phone?</dt>
+                <dt>Will it work in a loud gym?</dt>
                 <dd>
-                  Sets save on the watch and sync when your phone is back in range. Turning speech into a set needs your
-                  phone and an internet connection.
+                  Voice can miss when the room is loud or your fingers are chalked up. The idea is a short phrase like
+                  &ldquo;225 for 5,&rdquo; then one tap to confirm or fix. A tap fallback is part of the design because voice
+                  will not be perfect.
                 </dd>
               </div>
               <div>
-                <dt>Which Watches and iPhones?</dt>
-                <dd>Not decided yet. We’ll publish a minimum before the beta, not before.</dd>
+                <dt>Is the Apple Watch app out yet?</dt>
+                <dd>
+                  Not yet. It is in the works. Sets are meant to save on the Watch and sync when your phone is back in range.
+                  Turning speech into a set still needs your phone and an internet connection. We will publish which Watches
+                  and iPhones we support before the beta.
+                </dd>
+              </div>
+              <div>
+                <dt>Can I bring my Motra history?</dt>
+                <dd>
+                  Import is planned, not built yet. Export your workout data from Motra before it shuts down so you have it
+                  ready.
+                </dd>
+              </div>
+              <div>
+                <dt>What happens to my voice and my data?</dt>
+                <dd>
+                  Voice logging in the app is separate, and it is still in development. When that ships, a voice clip is sent
+                  to OpenAI Whisper to transcribe, and the text goes through OpenRouter to a model that reads the set. This
+                  waitlist does not collect voice. We don’t sell your data.{' '}
+                  <Link to="/privacy">Read the privacy policy</Link>
+                </dd>
               </div>
               <div>
                 <dt>Will it count my reps automatically?</dt>
@@ -508,7 +564,7 @@ export default function Home() {
           Email only. No spam.
         </div>
         <a className="btn" href="#waitlist" data-cta="sticky">
-          Join Watch Beta
+          Join the waitlist
         </a>
       </div>
     </div>

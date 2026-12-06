@@ -6,9 +6,9 @@ import { postWaitlist } from '../lib/waitlist'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const WATCH_PRIORITY_OPTIONS = [
-  ['auto_rep_detection', 'Auto-rep detection'],
   ['watch_voice_logging', 'Watch voice logging'],
   ['motra_history_import', 'Motra history import'],
+  ['auto_rep_detection', 'Auto-rep detection'],
 ]
 
 function validEmail(value) {
@@ -216,9 +216,7 @@ export default function WaitlistForm({
         <>
           <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>
           <p className="fine long">
-            <span className="opt">Not affiliated with Motra, WHOOP, or Apple. </span>
-            A personal Apple Watch proof of concept is being built either way. The waitlist decides how far it goes and
-            whether there is a public beta. Joining is a vote, not a purchase.
+            <span className="opt">Not affiliated with Motra, WHOOP, or Apple.</span>
           </p>
         </>
       ) : (
