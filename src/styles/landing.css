@@ -244,6 +244,33 @@ a { color: inherit; }
 .strip .wrap { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; }
 .strip .it { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
 
+/* quotes + founder */
+.quotes {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  margin-top: 36px;
+}
+.quote {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 22px 24px;
+}
+.quote p {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #fff;
+  font-weight: 600;
+}
+.lede.close { max-width: 720px; margin-top: 28px; }
+.sig {
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--volt);
+}
+
 /* forms */
 .form {
   display: flex;
@@ -595,7 +622,7 @@ a { color: inherit; }
 .tl b,
 .tl time { font-size: 20px; font-weight: 800; display: block; }
 .tl p { color: var(--muted); font-size: 15px; margin-top: 6px; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 36px; }
 .steps .c { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; }
 .steps h3 { font-size: 18px; margin: 8px 0 6px; }
 .steps .pill + h3 { margin-top: 12px; }
@@ -621,6 +648,7 @@ a { color: inherit; }
 .faq div { padding: 22px 0; border-top: 1px solid var(--line); }
 .faq dt { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
 .faq dd { color: var(--muted); font-size: 15px; }
+.faq a { color: var(--volt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .faq .pill { margin-right: 8px; vertical-align: 1px; }
 
 /* waitlist card */

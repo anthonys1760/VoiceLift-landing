@@ -6,9 +6,9 @@ import { postWaitlist } from '../lib/waitlist'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const WATCH_PRIORITY_OPTIONS = [
-  ['auto_rep_detection', 'Auto-rep detection'],
   ['watch_voice_logging', 'Watch voice logging'],
   ['motra_history_import', 'Motra history import'],
+  ['auto_rep_detection', 'Auto-rep detection'],
 ]
 
 function validEmail(value) {
