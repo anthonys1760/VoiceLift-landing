@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { HashLink, HOME_SECTION_LINKS } from './HashLink'
 import VoiceMark, { VoiceWord } from './VoiceMark'
 
 export default function SiteFooter() {
@@ -9,11 +10,22 @@ export default function SiteFooter() {
           <VoiceMark />
           <VoiceWord />
         </Link>
-        <p>
-          © 2026 VoiceLift · <Link to="/blog">Blog</Link> · <Link to="/privacy">Privacy</Link> · Not affiliated with
-          Motra, WHOOP, or Apple.
-          Apple Watch and Apple Health are trademarks of Apple Inc.
-        </p>
+        <div className="footer-col">
+          <nav className="footer-nav" aria-label="Footer">
+            <Link to="/">Home</Link>
+            {HOME_SECTION_LINKS.map((item) => (
+              <HashLink key={item.hash} hash={`#${item.hash}`}>
+                {item.label}
+              </HashLink>
+            ))}
+            <Link to="/blog">Blog</Link>
+            <Link to="/privacy">Privacy</Link>
+          </nav>
+          <p>
+            © 2026 VoiceLift · <Link to="/blog">Blog</Link> · <Link to="/privacy">Privacy</Link> · Not affiliated with
+            Motra, WHOOP, or Apple. Apple Watch and Apple Health are trademarks of Apple Inc.
+          </p>
+        </div>
       </div>
     </footer>
   )

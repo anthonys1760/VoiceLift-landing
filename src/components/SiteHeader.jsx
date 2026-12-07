@@ -1,45 +1,61 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { HashLink, HOME_SECTION_LINKS } from './HashLink'
 import VoiceMark, { VoiceWord } from './VoiceMark'
 
-function HashLink({ hash, children, ...props }) {
+function NavLinks({ onNavigate, className, label, id, hidden }) {
   return (
-    <a
-      href={`/${hash}`}
-      onClick={(event) => {
-        const id = hash.slice(1) === 'join' ? 'waitlist' : hash.slice(1)
-        const el = document.getElementById(id)
-        if (!el) return
-        event.preventDefault()
-        el.scrollIntoView()
-        window.history.pushState(null, '', hash)
-      }}
-      {...props}
-    >
-      {children}
-    </a>
+    <nav className={className} aria-label={label} id={id} hidden={hidden || undefined}>
+      <Link to="/" onClick={onNavigate}>
+        Home
+      </Link>
+      {HOME_SECTION_LINKS.map((item) => (
+        <HashLink key={item.hash} hash={`#${item.hash}`} onNavigate={onNavigate}>
+          {item.label}
+        </HashLink>
+      ))}
+      <Link className="nav-blog" to="/blog" onClick={onNavigate}>
+        Blog
+      </Link>
+      <HashLink className="btn" hash="#waitlist" data-cta="nav" onNavigate={onNavigate}>
+        Join waitlist
+      </HashLink>
+    </nav>
   )
 }
 
 export default function SiteHeader() {
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
   return (
-    <header className="nav">
+    <header className={open ? 'nav nav-open' : 'nav'}>
       <div className="wrap">
-        <Link className="logo" to="/" aria-label="VoiceLift home">
+        <Link className="logo" to="/" aria-label="VoiceLift home" onClick={close}>
           <VoiceMark />
           <VoiceWord />
         </Link>
-        <nav className="nl" aria-label="Primary">
-          <HashLink hash="#watch">How it works</HashLink>
-          <HashLink hash="#motra">Motra switch</HashLink>
-          <HashLink hash="#faq">FAQ</HashLink>
-          <Link className="nav-blog" to="/blog">
-            Blog
-          </Link>
-          <HashLink className="btn" hash="#waitlist" data-cta="nav">
-            Join waitlist
-          </HashLink>
-        </nav>
+        <NavLinks onNavigate={close} className="nl" label="Primary" />
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
       </div>
+      <NavLinks
+        onNavigate={close}
+        className={open ? 'nav-drawer open' : 'nav-drawer'}
+        label="Menu"
+        id="site-menu"
+        hidden={!open}
+      />
     </header>
   )
 }

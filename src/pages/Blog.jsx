@@ -1,233 +1,20 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { blogPosts } from "../data/blogPosts";
 import SiteFooter from "../components/SiteFooter";
-
-const NAV_STYLES = `
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0px 40px;
-    background: transparent;
-    transition: all 0.3s;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-  }
-  nav.scrolled {
-    background: rgba(10,10,10,0.8);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    font-weight: 700;
-    font-size: 16px;
-    transition: opacity 0.2s;
-    cursor: pointer;
-  }
-  .logo:hover {
-    opacity: 0.8;
-  }
-  .logo-img {
-    display: block;
-    height: 180px;
-    width: auto;
-  }
-  .logo-text {
-    display: none;
-    font-weight: 700;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .logo-text-lift {
-    color: var(--lime);
-  }
-  .nav-links {
-    list-style: none;
-    display: flex;
-    gap: 40px;
-  }
-  .nav-links a {
-    font-size: 14px;
-    color: var(--muted);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover {
-    color: var(--text);
-  }
-  .nav-cta {
-    background: var(--lime);
-    color: var(--black);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  .nav-cta:hover {
-    opacity: 0.88;
-    transform: translateY(-2px);
-  }
-  .grid-overlay {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    pointer-events: none;
-    z-index: 0;
-    top: 0;
-    left: 0;
-  }
-  @media (max-width: 640px) {
-    nav {
-      padding: 8px 10px;
-    }
-    .logo-img {
-      display: none;
-    }
-    .logo-text {
-      display: block;
-      font-size: 13px;
-    }
-    .nav-links {
-      display: none;
-    }
-    .nav-cta {
-      font-size: 9px;
-      padding: 6px 10px;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-  }
-  .hamburger {
-    display: none;
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-size: 24px;
-    cursor: pointer;
-    padding: 0;
-    width: 28px;
-    height: 28px;
-  }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 60px;
-    right: 0;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(10px);
-    border-left: 1px solid var(--border);
-    width: min(280px, calc(100% - 20px));
-    z-index: 999;
-  }
-  .mobile-menu.open {
-    display: block;
-  }
-  .mobile-menu a {
-    display: block;
-    width: 100%;
-    padding: 16px 20px;
-    color: var(--muted);
-    text-align: left;
-    font-size: 15px;
-    cursor: pointer;
-    transition: color 0.2s;
-    text-decoration: none;
-  }
-  .mobile-menu a:hover {
-    color: var(--text);
-  }
-  .mobile-menu-cta {
-    background: var(--lime);
-    color: var(--black);
-    font-weight: 600;
-    margin: 12px;
-    padding: 12px 16px;
-    border-radius: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border: none;
-    cursor: pointer;
-    width: calc(100% - 24px);
-  }
-  .mobile-menu-cta:hover {
-    opacity: 0.88;
-  }
-  @media (max-width: 640px) {
-    .hamburger {
-      display: block;
-    }
-  }
-`;
+import SiteHeader from "../components/SiteHeader";
 
 export default function Blog() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 30);
-    }
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <>
-      <style>{NAV_STYLES}</style>
+    <div className="vl-page">
+      <SiteHeader />
       <div className="grid-overlay" />
-      <nav className={scrolled ? "scrolled" : ""}>
-        <Link to="/" className="logo">
-          <img src={import.meta.env.BASE_URL + "voicelift-logo.png"} alt="VoiceLift" className="logo-img" />
-          <span className="logo-text">Voice<span className="logo-text-lift">Lift</span></span>
-        </Link>
-        <ul className="nav-links">
-          <li><Link to="/#faq">FAQ</Link></li>
-          <li><Link to="/blog">Blog</Link></li>
-        </ul>
-        <button className="nav-cta" onClick={() => window.location.href = "/#waitlist"}>
-          Join waitlist
-        </button>
-        <button
-          className="hamburger"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          ☰
-        </button>
-      </nav>
-
-      <div className={mobileMenuOpen ? "mobile-menu open" : "mobile-menu"}>
-        <Link to="/#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</Link>
-        <Link to="/blog" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
-        <button
-          className="mobile-menu-cta"
-          onClick={() => {
-            window.location.href = "/#waitlist";
-            setMobileMenuOpen(false);
-          }}
-        >
-          Join waitlist
-        </button>
-      </div>
       <div className="blog-page">
         <style>{`
           .blog-page {
             min-height: 100vh;
             background: var(--bg);
             color: var(--text);
-            padding: 120px 40px 80px;
+            padding: 48px 40px 80px;
           }
         .blog-header {
           max-width: 900px;
@@ -312,7 +99,7 @@ export default function Blog() {
         }
         @media (max-width: 768px) {
           .blog-page {
-            padding: 80px 20px 60px;
+            padding: 32px 20px 60px;
           }
           .blog-card {
             grid-template-columns: 1fr;
@@ -328,25 +115,6 @@ export default function Blog() {
           }
           .blog-header p {
             font-size: 16px;
-          }
-          nav {
-            padding: 8px 10px;
-          }
-          .logo-img {
-            display: none;
-          }
-          .logo-text {
-            display: block;
-            font-size: 13px;
-          }
-          .nav-links {
-            display: none;
-          }
-          .nav-cta {
-            display: none;
-          }
-          .hamburger {
-            display: block;
           }
         }
       `}</style>
@@ -385,6 +153,6 @@ export default function Blog() {
       </div>
     </div>
     <SiteFooter />
-    </>
+    </div>
   );
 }

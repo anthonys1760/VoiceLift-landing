@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WaitlistForm from '../components/WaitlistForm'
@@ -12,6 +13,7 @@ const PHONE_W = 828
 const PHONE_H = 1736
 
 export default function Home() {
+  const location = useLocation()
   const [variant, setVariant] = useState(landingVariant)
 
   useEffect(() => {
@@ -21,10 +23,32 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    if (window.location.hash === '#join') {
-      document.getElementById('waitlist')?.scrollIntoView()
+    const id = hashToSectionId(location.hash)
+    if (!id) return undefined
+    const previous = window.history.scrollRestoration
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+    let cancelled = false
+    const started = Date.now()
+    const scroll = () => {
+      const el = document.getElementById(id)
+      if (!el || cancelled) return true
+      el.scrollIntoView()
+      const top = el.getBoundingClientRect().top
+      return top >= 0 && top < 160
     }
-  }, [])
+    const tick = () => {
+      if (cancelled) return
+      if (scroll() || Date.now() - started > 1500) return
+      window.requestAnimationFrame(tick)
+    }
+    tick()
+    const timer = window.setTimeout(tick, 50)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      if ('scrollRestoration' in window.history) window.history.scrollRestoration = previous
+    }
+  }, [location.hash, location.pathname])
 
   useEffect(() => {
     const touch = readFirstTouch()
