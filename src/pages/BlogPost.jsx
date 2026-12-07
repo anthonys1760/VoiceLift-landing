@@ -1,178 +1,12 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getBlogPostBySlug, blogPosts } from "../data/blogPosts";
 import SiteFooter from "../components/SiteFooter";
-
-const NAV_LINKS = ["FAQ"];
-
-const NAV_STYLES = `
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0px 40px;
-    background: transparent;
-    transition: all 0.3s;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-  }
-  nav.scrolled {
-    background: rgba(10,10,10,0.8);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    font-weight: 700;
-    font-size: 16px;
-    transition: opacity 0.2s;
-    cursor: pointer;
-  }
-  .logo:hover {
-    opacity: 0.8;
-  }
-  .logo-img {
-    display: block;
-    height: 100px;
-    width: auto;
-  }
-  .logo-text {
-    display: none;
-    font-weight: 700;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .logo-text-lift {
-    color: var(--lime);
-  }
-  .nav-links {
-    list-style: none;
-    display: flex;
-    gap: 40px;
-  }
-  .nav-links a {
-    font-size: 14px;
-    color: var(--muted);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover {
-    color: var(--text);
-  }
-  .nav-cta {
-    background: var(--lime);
-    color: var(--black);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  .nav-cta:hover {
-    opacity: 0.88;
-    transform: translateY(-2px);
-  }
-  .grid-overlay {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    pointer-events: none;
-    z-index: 0;
-    top: 0;
-    left: 0;
-  }
-  .hamburger {
-    display: none;
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-size: 24px;
-    cursor: pointer;
-    padding: 0;
-    width: 28px;
-    height: 28px;
-  }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 60px;
-    right: 0;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(10px);
-    border-left: 1px solid var(--border);
-    width: min(280px, calc(100% - 20px));
-    z-index: 999;
-  }
-  .mobile-menu.open {
-    display: block;
-  }
-  .mobile-menu a {
-    display: block;
-    width: 100%;
-    padding: 16px 20px;
-    color: var(--muted);
-    text-align: left;
-    font-size: 15px;
-    cursor: pointer;
-    transition: color 0.2s;
-    text-decoration: none;
-  }
-  .mobile-menu a:hover {
-    color: var(--text);
-  }
-  .mobile-menu-cta {
-    background: var(--lime);
-    color: var(--black);
-    font-weight: 600;
-    margin: 12px;
-    padding: 12px 16px;
-    border-radius: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border: none;
-    cursor: pointer;
-    width: calc(100% - 24px);
-  }
-  .mobile-menu-cta:hover {
-    opacity: 0.88;
-  }
-  @media (max-width: 640px) {
-    nav {
-      padding: 8px 10px;
-    }
-    .logo-img {
-      height: 80px;
-    }
-    .logo-text {
-      display: none;
-    }
-    .nav-links {
-      display: none;
-    }
-    .nav-cta {
-      display: none;
-    }
-    .hamburger {
-      display: block;
-    }
-  }
-`;
+import SiteHeader from "../components/SiteHeader";
 
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getBlogPostBySlug(slug);
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (post) {
@@ -251,17 +85,10 @@ export default function BlogPost() {
     }
   }, [post]);
 
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 30);
-    }
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   if (!post) {
     return (
-      <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <div className="vl-page" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+        <SiteHeader />
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ textAlign: "center" }}>
             <h2>Post not found</h2>
@@ -280,56 +107,15 @@ export default function BlogPost() {
   const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
 
   return (
-    <>
-      <style>{NAV_STYLES}</style>
+    <div className="vl-page">
+      <SiteHeader />
       <div className="grid-overlay" />
-      <nav className={scrolled ? "scrolled" : ""}>
-        <Link to="/" className="logo">
-          <img src={import.meta.env.BASE_URL + "voicelift-logo.png"} alt="VoiceLift" className="logo-img" />
-          <span className="logo-text">Voice<span className="logo-text-lift">Lift</span></span>
-        </Link>
-        <ul className="nav-links">
-          <li><Link to="/#faq">FAQ</Link></li>
-          <li><Link to="/blog">Blog</Link></li>
-        </ul>
-        <button className="nav-cta" onClick={() => window.location.href = "/#waitlist"}>
-          Join waitlist
-        </button>
-        <button
-          className="hamburger"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          ☰
-        </button>
-      </nav>
-
-      <div className={mobileMenuOpen ? "mobile-menu open" : "mobile-menu"}>
-        {NAV_LINKS.map((l) => (
-          <Link
-            key={l}
-            to={"/#" + l.toLowerCase().replace(/ /g, "-")}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            {l}
-          </Link>
-        ))}
-        <Link to="/blog" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
-        <button
-          className="mobile-menu-cta"
-          onClick={() => {
-            window.location.href = "/#waitlist";
-            setMobileMenuOpen(false);
-          }}
-        >
-          Join waitlist
-        </button>
-      </div>
       <div style={{ background: "var(--bg)", color: "var(--text)", minHeight: "100vh" }}>
         <style>{`
         .blog-post-container {
           max-width: 800px;
           margin: 0 auto;
-          padding: 120px 40px 80px;
+          padding: 48px 40px 80px;
         }
         .blog-post-header {
           margin-bottom: 50px;
@@ -455,27 +241,8 @@ export default function BlogPost() {
           color: var(--lime);
         }
         @media (max-width: 640px) {
-          nav {
-            padding: 8px 10px;
-          }
-          .logo-img {
-            display: none;
-          }
-          .logo-text {
-            display: block;
-            font-size: 13px;
-          }
-          .nav-links {
-            display: none;
-          }
-          .nav-cta {
-            display: none;
-          }
-          .hamburger {
-            display: block;
-          }
           .blog-post-container {
-            padding: 80px 20px 60px;
+            padding: 32px 20px 60px;
             max-width: 100%;
           }
           .blog-post-title {
@@ -555,7 +322,7 @@ export default function BlogPost() {
       </div>
       <SiteFooter />
     </div>
-    </>
+    </div>
   );
 }
 
@@ -563,10 +330,10 @@ export default function BlogPost() {
 function parseMarkdown(md) {
   let html = md;
 
-  // Headers
+  // Page title is already the post <h1>; do not emit another from markdown.
+  html = html.replace(/^\s*# [^\n]+\n/, "");
   html = html.replace(/^### (.*?)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.*?)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.*?)$/gm, "<h1>$1</h1>");
 
   // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");

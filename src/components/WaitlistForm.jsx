@@ -230,7 +230,7 @@ export default function WaitlistForm({
         </label>
       </div>
 
-      <input type="hidden" name="form_rendered_at" value={renderedAt} />
+      <input type="hidden" name="form_rendered_at" value={renderedAt} suppressHydrationWarning />
       <input type="hidden" name="form_location" value={formLocation} />
       <input type="hidden" name="landing_variant" value={variant} />
       <input type="hidden" name="utm_source" value={touch.utm_source || ''} />
