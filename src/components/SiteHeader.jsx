@@ -32,6 +32,9 @@ export default function SiteHeader() {
           <HashLink hash="#watch">How it works</HashLink>
           <HashLink hash="#motra">Motra switch</HashLink>
           <HashLink hash="#faq">FAQ</HashLink>
+          <Link className="nav-blog" to="/blog">
+            Blog
+          </Link>
           <HashLink className="btn" hash="#waitlist" data-cta="nav">
             Join waitlist
           </HashLink>

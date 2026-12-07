@@ -563,10 +563,10 @@ export default function BlogPost() {
 function parseMarkdown(md) {
   let html = md;
 
-  // Headers
+  // Page title is already the post <h1>; do not emit another from markdown.
+  html = html.replace(/^\s*# [^\n]+\n/, "");
   html = html.replace(/^### (.*?)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.*?)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.*?)$/gm, "<h1>$1</h1>");
 
   // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");

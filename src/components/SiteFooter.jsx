@@ -10,7 +10,8 @@ export default function SiteFooter() {
           <VoiceWord />
         </Link>
         <p>
-          © 2026 VoiceLift · <Link to="/privacy">Privacy</Link> · Not affiliated with Motra, WHOOP, or Apple.
+          © 2026 VoiceLift · <Link to="/blog">Blog</Link> · <Link to="/privacy">Privacy</Link> · Not affiliated with
+          Motra, WHOOP, or Apple.
           Apple Watch and Apple Health are trademarks of Apple Inc.
         </p>
       </div>

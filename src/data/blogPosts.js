@@ -7578,5 +7578,7 @@ export const getBlogPostBySlug = (slug) => {
 };
 
 export const getFeaturedPosts = (count = 3) => {
-  return blogPosts.slice(0, count);
+  return [...blogPosts]
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, count);
 };

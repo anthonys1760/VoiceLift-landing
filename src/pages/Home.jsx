@@ -4,6 +4,7 @@ import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WaitlistForm from '../components/WaitlistForm'
 import WatchConcept from '../components/WatchConcept'
+import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
 
@@ -541,6 +542,26 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </section>
+
+        <section id="from-blog" aria-labelledby="h-blog">
+          <div className="wrap">
+            <p className="k">Blog</p>
+            <h2 id="h-blog">From the blog</h2>
+            <ul className="blog-teasers">
+              {getFeaturedPosts(3).map((post) => (
+                <li key={post.slug}>
+                  <Link className="blog-teaser" to={`/blog/${post.slug}`}>
+                    <h3>{post.title}</h3>
+                    <time dateTime={post.date}>{post.date}</time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="blog-all" to="/blog">
+              See all posts
+            </Link>
           </div>
         </section>
 

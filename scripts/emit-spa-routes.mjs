@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
 import { blogPosts } from '../src/data/blogPosts.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -75,6 +76,13 @@ function writeHtml(relativePath, html) {
   writeFileSync(file, html)
 }
 
+function injectApp(html, appHtml) {
+  if (!html.includes('<div id="root"></div>')) {
+    throw new Error('Could not find <div id="root"></div> in dist/index.html')
+  }
+  return html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+}
+
 function jsonLd(data) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 }
@@ -112,22 +120,34 @@ if (!indexHtml.includes('/assets/')) {
 
 writeHtml('404.html', indexHtml)
 
-const privacyDescription = 'What the VoiceLift waitlist collects, who processes it, how long it is kept, and how to delete it.'
-const privacyHtml = withRouteMeta(indexHtml, {
-  title: 'Privacy | VoiceLift',
-  description: privacyDescription,
-  url: `${origin}/privacy`,
-  ogType: 'website',
+const vite = await createServer({
+  root,
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+  logLevel: 'error',
 })
-writeHtml('privacy/index.html', privacyHtml)
 
-const blogDescription = 'Insights on voice-first fitness tracking, gym psychology, and training data that actually matters.'
-const blogHtml = withRouteMeta(indexHtml, {
-  title: 'VoiceLift Blog',
-  description: blogDescription,
-  url: `${origin}/blog`,
-  ogType: 'website',
-}).replace('</head>', `  ${jsonLd({
+try {
+  const { render } = await vite.ssrLoadModule('/src/entry-server.jsx')
+
+  writeHtml('index.html', injectApp(indexHtml, render('/')))
+
+  const privacyDescription = 'What the VoiceLift waitlist collects, who processes it, how long it is kept, and how to delete it.'
+  const privacyHtml = withRouteMeta(indexHtml, {
+    title: 'Privacy | VoiceLift',
+    description: privacyDescription,
+    url: `${origin}/privacy`,
+    ogType: 'website',
+  })
+  writeHtml('privacy/index.html', injectApp(privacyHtml, render('/privacy')))
+
+  const blogDescription = 'Insights on voice-first fitness tracking, gym psychology, and training data that actually matters.'
+  const blogHtml = withRouteMeta(indexHtml, {
+    title: 'VoiceLift Blog',
+    description: blogDescription,
+    url: `${origin}/blog`,
+    ogType: 'website',
+  }).replace('</head>', `  ${jsonLd({
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: 'VoiceLift Blog',
@@ -145,25 +165,25 @@ const blogHtml = withRouteMeta(indexHtml, {
   })),
 })}
   </head>`)
-writeHtml('blog/index.html', blogHtml)
+  writeHtml('blog/index.html', injectApp(blogHtml, render('/blog')))
 
-const seen = new Set()
-for (const post of blogPosts) {
-  if (!slugPattern.test(post.slug) || seen.has(post.slug)) {
-    throw new Error(`Unsafe or duplicate blog slug: ${post.slug}`)
-  }
-  seen.add(post.slug)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
-    throw new Error(`Blog post ${post.slug} is missing a YYYY-MM-DD date`)
-  }
-  const description = post.metaDescription || post.excerpt
-  const url = `${origin}/blog/${post.slug}`
-  const html = withRouteMeta(indexHtml, {
-    title: `${post.title} | VoiceLift Blog`,
-    description,
-    url,
-    ogType: 'article',
-  }).replace('</head>', `  ${jsonLd({
+  const seen = new Set()
+  for (const post of blogPosts) {
+    if (!slugPattern.test(post.slug) || seen.has(post.slug)) {
+      throw new Error(`Unsafe or duplicate blog slug: ${post.slug}`)
+    }
+    seen.add(post.slug)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
+      throw new Error(`Blog post ${post.slug} is missing a YYYY-MM-DD date`)
+    }
+    const description = post.metaDescription || post.excerpt
+    const url = `${origin}/blog/${post.slug}`
+    const html = withRouteMeta(indexHtml, {
+      title: `${post.title} | VoiceLift Blog`,
+      description,
+      url,
+      ogType: 'article',
+    }).replace('</head>', `  ${jsonLd({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
@@ -180,7 +200,10 @@ for (const post of blogPosts) {
     },
   })}
   </head>`)
-  writeHtml(join('blog', post.slug, 'index.html'), html)
+    writeHtml(join('blog', post.slug, 'index.html'), injectApp(html, render(`/blog/${post.slug}`)))
+  }
+} finally {
+  await vite.close()
 }
 
 const sitemap = sitemapXml(blogPosts)
