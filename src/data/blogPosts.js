@@ -66,13 +66,13 @@ Those three are the filter. Sleep scores, strain, and recovery charts can be use
 
 ## Where VoiceLift fits
 
-[VoiceLift](https://voicelift.app/) is being built for that filter, and it is not finished.
+[VoiceLift](https://voicelift.app/) is in TestFlight beta for that filter.
 
-The Apple Watch app is in development. There is no public beta date. You can [join the waitlist](https://voicelift.app/#waitlist). That waitlist is the list. Joining does not put an app on your watch, and it is not a purchase.
+The Apple Watch app is in the works. You can [join the waitlist](https://voicelift.app/#waitlist) for beta access. That waitlist is the list. Joining does not put an app on your watch, and it is not a purchase.
 
-The idea is simple. You say the set, like "225 for 5". The lift, the weight, and the reps are in that line. If something comes back wrong, you fix it with one tap. You should not need the phone in your hand between sets. That is the goal on the [VoiceLift homepage](https://voicelift.app/). It is not a feature you can install today.
+The idea is simple. You say the set, like "225 for 5". The lift, the weight, and the reps are in that line. If something comes back wrong, you fix it with one tap. You should not need the phone in your hand between sets. That is the goal on the [VoiceLift homepage](https://voicelift.app/). The Watch app is not something you can install today.
 
-Motra history import is planned for the beta. There is no date for the import beyond the beta, and the beta itself has no date. Export from Motra now so the file exists when an import exists. Do not wait on a blog post to tell you the file is ready. Nobody can export your account for you.
+Motra history import is planned for the beta. There is no date for the import. VoiceLift is in TestFlight beta. Export from Motra now so the file exists when an import exists. Do not wait on a blog post to tell you the file is ready. Nobody can export your account for you.
 
 This post is not a promise that a watch will count reps for you, or that it will guess the exercise from the motion. You say what you did.
 

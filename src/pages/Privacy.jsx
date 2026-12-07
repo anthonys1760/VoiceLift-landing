@@ -12,7 +12,7 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 4, 2026</p>
+          <p className="updated">Last updated: December 7, 2026</p>
 
           <h2>What we collect</h2>
           <p>On this waitlist we collect:</p>
@@ -38,9 +38,9 @@ export default function Privacy() {
 
           <h2>Why</h2>
           <p>
-            We use your email to tell you when a VoiceLift beta opens, and to unsubscribe you if you ask. A personal
-            Apple Watch proof of concept is being built either way; optional answers and link data help decide how far
-            it goes and whether and when there is a public beta. Joining is a vote, not a purchase.
+            We use your email to follow up about TestFlight beta access, and to unsubscribe you if you ask. VoiceLift is
+            in beta on TestFlight. The Apple Watch app is in the works either way; optional answers and link data help
+            decide how far it goes. Joining is a vote, not a purchase.
           </p>
 
           <h2>Who processes it</h2>
