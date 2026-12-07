@@ -5,6 +5,12 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+  schedule:
+    # GitHub cron is UTC and can start late. 13:00 UTC is 8:00 AM EST and 9:00 AM EDT,
+    # so the daily master rebuild is aimed at 9:00 AM America/Detroit (an hour early in winter).
+    # Scheduled runs only fire from the default branch. Publishing uses that same timezone.
+    - cron: '0 13 * * *'
 
 permissions:
   contents: read
@@ -34,6 +40,8 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          TZ: America/Detroit
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { blogPosts } from "../data/blogPosts";
+import { getPublishedPosts } from "../data/blogPosts";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 
@@ -125,7 +125,7 @@ export default function Blog() {
       </div>
 
       <div className="blog-grid">
-        {blogPosts.map((post) => (
+        {getPublishedPosts().map((post) => (
           <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card">
             <div className="blog-card-content">
               <div style={{ display: "flex", gap: "12px", marginBottom: "12px", flexWrap: "wrap" }}>

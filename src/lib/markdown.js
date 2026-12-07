@@ -1,82 +1,81 @@
-function escapeHtml(value) {
+import DOMPurify from 'dompurify'
+import { Marked } from 'marked'
+
+const SANITIZE = {
+  ADD_ATTR: ['loading', 'width', 'height', 'target', 'rel'],
+}
+
+function escapeAttr(value) {
   return String(value)
     .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
 }
 
-function inline(raw) {
-  let html = escapeHtml(raw)
-  html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
-    const dims = src.match(/(\d{2,5})x(\d{2,5})(?:\.\w+)?$/)
-    const dim = dims ? ` width="${dims[1]}" height="${dims[2]}"` : ''
-    return `<img src="${src}" alt="${alt}" loading="lazy"${dim}>`
-  })
-  html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
-    const external = /^https?:\/\//i.test(href)
-    const extra = external ? ' target="_blank" rel="noopener noreferrer"' : ''
-    return `<a href="${href}"${extra}>${label}</a>`
-  })
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-  return html
+function dimensionsFromSrc(src) {
+  const queryW = /[?&](?:w|width)=(\d+)/i.exec(src)
+  const queryH = /[?&](?:h|height)=(\d+)/i.exec(src)
+  if (queryW && queryH) return { width: queryW[1], height: queryH[1] }
+  const file = /(?:^|[^\d])(\d{2,5})x(\d{2,5})(?:\.\w+)?(?:$|[?#])/.exec(src)
+  if (file) return { width: file[1], height: file[2] }
+  return null
 }
 
-export function renderMarkdown(md) {
-  const source = String(md ?? '').replace(/^\s*# [^\n]+\n/, '')
-  const lines = source.split('\n')
-  const out = []
-  let para = []
-  let list = null
-  let items = []
+const marked = new Marked({ gfm: true })
 
-  function flushPara() {
-    const text = para.join(' ').trim()
-    para = []
-    if (text) out.push(`<p>${inline(text)}</p>`)
-  }
+marked.use({
+  renderer: {
+    heading({ tokens, depth }) {
+      if (depth === 1) return ''
+      const text = this.parser.parseInline(tokens)
+      return `<h${depth}>${text}</h${depth}>\n`
+    },
+    image({ href, text }) {
+      const src = href || ''
+      const dims = dimensionsFromSrc(src)
+      const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : ''
+      return `<img src="${escapeAttr(src)}" alt="${escapeAttr(text || '')}" loading="lazy"${dimAttrs}>`
+    },
+    link({ href, tokens }) {
+      const label = this.parser.parseInline(tokens)
+      const url = href || ''
+      const external = /^https?:\/\//i.test(url)
+      const extra = external ? ' target="_blank" rel="noopener noreferrer"' : ''
+      return `<a href="${escapeAttr(url)}"${extra}>${label}</a>`
+    },
+  },
+})
 
-  function flushList() {
-    if (!list) return
-    out.push(`<${list}>${items.map((item) => `<li>${inline(item)}</li>`).join('')}</${list}>`)
-    list = null
-    items = []
-  }
+let purifyInstance = null
+let purifyWindow = null
 
-  for (const rawLine of lines) {
-    const line = rawLine.trim()
-    if (!line) {
-      flushPara()
-      flushList()
-      continue
-    }
-    const heading = line.match(/^(#{2,3})\s+(.*)$/)
-    if (heading) {
-      flushPara()
-      flushList()
-      const tag = heading[1].length === 2 ? 'h2' : 'h3'
-      out.push(`<${tag}>${inline(heading[2])}</${tag}>`)
-      continue
-    }
-    const bullet = line.match(/^[-*]\s+(.*)$/)
-    if (bullet) {
-      flushPara()
-      if (list && list !== 'ul') flushList()
-      list = 'ul'
-      items.push(bullet[1])
-      continue
-    }
-    const numbered = line.match(/^\d+\.\s+(.*)$/)
-    if (numbered) {
-      flushPara()
-      if (list && list !== 'ol') flushList()
-      list = 'ol'
-      items.push(numbered[1])
-      continue
-    }
-    flushList()
-    para.push(line)
+function nodePurifyWindow() {
+  const moduleApi = Function('return process.getBuiltinModule("module")')()
+  const require = moduleApi.createRequire(import.meta.url)
+  const { JSDOM } = require('jsdom')
+  return new JSDOM('<!DOCTYPE html><html><body></body></html>').window
+}
+
+function getPurify() {
+  const currentWindow = typeof window !== 'undefined' ? window : purifyWindow || nodePurifyWindow()
+  if (!purifyInstance || purifyWindow !== currentWindow) {
+    purifyWindow = currentWindow
+    purifyInstance = DOMPurify(currentWindow)
   }
-  flushPara()
-  flushList()
-  return out.join('\n')
+  return purifyInstance
+}
+
+function prepareMarkdown(md, title) {
+  return String(md ?? '').replace(/^\s*#\s+([^\n]*)\n/, (line, heading) => {
+    const text = heading.trim()
+    if (!text) return ''
+    if (title && text === title.trim()) return ''
+    return `## ${text}\n`
+  })
+}
+
+export function renderMarkdown(md, options = {}) {
+  const raw = marked.parse(prepareMarkdown(md, options.title), { async: false })
+  return getPurify().sanitize(String(raw), SANITIZE)
 }

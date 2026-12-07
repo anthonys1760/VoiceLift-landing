@@ -2,7 +2,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
-import { blogPosts } from '../src/data/blogPosts.js'
+import { blogPosts as allBlogPosts, isPublished } from '../src/data/blogPosts.js'
+
+const blogPosts = allBlogPosts.filter((post) => isPublished(post))
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -81,6 +83,26 @@ function injectApp(html, appHtml) {
     throw new Error('Could not find <div id="root"></div> in dist/index.html')
   }
   return html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+}
+
+function rssXml(posts) {
+  const items = posts.map((post) => `    <item>
+      <title>${escapeText(post.title)}</title>
+      <link>${origin}/blog/${post.slug}</link>
+      <guid>${origin}/blog/${post.slug}</guid>
+      <pubDate>${post.date}</pubDate>
+      <description>${escapeText(post.metaDescription || post.excerpt)}</description>
+    </item>`).join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>VoiceLift Blog</title>
+    <link>${origin}/blog</link>
+    <description>${escapeText('Insights on voice-first fitness tracking, gym psychology, and training data that actually matters.')}</description>
+${items}
+  </channel>
+</rss>
+`
 }
 
 function jsonLd(data) {
@@ -210,7 +232,11 @@ const sitemap = sitemapXml(blogPosts)
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 writeFileSync(join(root, 'public', 'sitemap.xml'), sitemap)
 
-const required = ['404.html', 'privacy/index.html', 'blog/index.html', 'favicon.ico', 'og-image.png', 'sitemap.xml']
+const rss = rssXml(blogPosts)
+writeFileSync(join(dist, 'rss.xml'), rss)
+writeFileSync(join(root, 'public', 'rss.xml'), rss)
+
+const required = ['404.html', 'privacy/index.html', 'blog/index.html', 'favicon.ico', 'og-image.png', 'sitemap.xml', 'rss.xml']
 for (const post of blogPosts) required.push(join('blog', post.slug, 'index.html'))
 for (const relativePath of required) {
   readFileSync(join(dist, relativePath))
