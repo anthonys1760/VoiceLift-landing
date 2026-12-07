@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { getBlogPostBySlug, blogPosts } from "../data/blogPosts";
+import { getBlogPostBySlug, getPublishedPosts } from "../data/blogPosts";
 import { renderMarkdown } from "../lib/markdown";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
@@ -103,9 +103,10 @@ export default function BlogPost() {
     );
   }
 
-  const currentIndex = blogPosts.findIndex((p) => p.slug === slug);
-  const nextPost = blogPosts[currentIndex + 1];
-  const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
+  const publishedPosts = getPublishedPosts();
+  const currentIndex = publishedPosts.findIndex((p) => p.slug === slug);
+  const nextPost = publishedPosts[currentIndex + 1];
+  const prevPost = currentIndex > 0 ? publishedPosts[currentIndex - 1] : null;
 
   return (
     <div className="vl-page">
@@ -190,6 +191,28 @@ export default function BlogPost() {
           height: auto;
           border-radius: 12px;
           margin: 24px 0;
+        }
+        .blog-post-content blockquote {
+          margin: 24px 0;
+          padding: 4px 0 4px 16px;
+          border-left: 3px solid var(--lime);
+        }
+        .blog-post-content table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 24px 0;
+          display: block;
+          overflow-x: auto;
+        }
+        .blog-post-content th,
+        .blog-post-content td {
+          border: 1px solid var(--border);
+          padding: 8px 12px;
+          text-align: left;
+          color: var(--muted);
+        }
+        .blog-post-content th {
+          color: var(--text);
         }
         .blog-post-divider {
           border: none;
@@ -311,7 +334,7 @@ export default function BlogPost() {
           }}
         />
 
-        <article className="blog-post-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
+        <article className="blog-post-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content, { title: post.title }) }} />
 
         <hr className="blog-post-divider" />
 

@@ -1,3 +1,7 @@
+import { isPublished } from "../lib/publish.js";
+
+export { isPublished };
+
 export const blogPosts = [
   {
     id: "motra-joining-whoop-apple-watch",
@@ -7665,12 +7669,17 @@ That's what VoiceLift delivers.
   },
 ];
 
-export const getBlogPostBySlug = (slug) => {
-  return blogPosts.find((post) => post.slug === slug);
+export const getPublishedPosts = (now) => {
+  return blogPosts.filter((post) => isPublished(post, now));
 };
 
-export const getFeaturedPosts = (count = 3) => {
-  return [...blogPosts]
+export const getBlogPostBySlug = (slug, now) => {
+  return getPublishedPosts(now).find((post) => post.slug === slug);
+};
+
+export const getFeaturedPosts = (count = 3, now) => {
+  return getPublishedPosts(now)
+    .slice()
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
     .slice(0, count);
 };
