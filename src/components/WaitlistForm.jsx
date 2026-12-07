@@ -124,7 +124,7 @@ export default function WaitlistForm({
     return (
       <div className="success-panel" role="status" tabIndex={-1} ref={successRef}>
         <h2>You’re on the list.</h2>
-        <p>We’ll email you when there’s a beta.</p>
+        <p>We’ll email you about TestFlight beta access.</p>
       </div>
     )
   }
@@ -211,7 +211,7 @@ export default function WaitlistForm({
         </fieldset>
       ) : null}
 
-      <p className="fine">Email only. One note when the beta opens. No spam.</p>
+      <p className="fine">Email only. One note about TestFlight beta access. No spam.</p>
       {hero ? (
         <>
           <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>

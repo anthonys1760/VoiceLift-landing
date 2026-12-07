@@ -11,7 +11,7 @@ function Bars() {
 
 const SCREENS = {
   say: {
-    label: 'Concept preview of an Apple Watch screen. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
+    label: 'Watch preview of an Apple Watch screen. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
     body: (
       <>
         <div className="top">
@@ -39,7 +39,7 @@ const SCREENS = {
     ),
   },
   rest: {
-    label: 'Concept preview of an Apple Watch rest timer reading 1:30, set 1 logged, next set 2.',
+    label: 'Watch preview of an Apple Watch rest timer reading 1:30, set 1 logged, next set 2.',
     body: (
       <>
         <div className="top">
@@ -58,7 +58,7 @@ const SCREENS = {
     ),
   },
   summary: {
-    label: 'Concept preview of an Apple Watch summary: Bench Press, three sets, saved to Apple Health.',
+    label: 'Watch preview of an Apple Watch summary: Bench Press, three sets, saved to Apple Health.',
     body: (
       <>
         <div className="top">
@@ -92,7 +92,7 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
       <p className="sr-only">{spec.label}</p>
       <div className="watch-fit">
         <div className="badge">
-          <span>Concept preview</span>
+          <span>Watch preview</span>
         </div>
         <div className="watch-chrome" aria-hidden="true">
           <div className="band t" />

@@ -127,7 +127,7 @@ export default function Home() {
           <div className="hero-l">
             <p className="hero-eyebrow">
               <i aria-hidden="true" />
-              Motra leaves the App Store Mar 31, 2027 · Watch app in development
+              Now in TestFlight beta · Watch app in the works
             </p>
             <h1 id="h1">
               Say the set.
@@ -135,8 +135,8 @@ export default function Home() {
               <span>Skip the typing.</span>
             </h1>
             <p className="sub">
-              Speak the lift, the weight, and the reps on your Apple Watch. A normal set should be one line out loud, and
-              you only tap if something is wrong. The Watch app is in the works.
+              VoiceLift is in TestFlight beta. Speak the lift, the weight, and the reps. A normal set should be one line
+              out loud, and you only tap if something is wrong. The Watch app is in the works.
             </p>
             <WaitlistForm variant={variant} formLocation="hero" location="hero" formId="hero-form" />
           </div>
@@ -146,7 +146,7 @@ export default function Home() {
               <span>225 for 5</span>
             </div>
             <WatchConcept screen="say" />
-            <p className="cap">Concept render. Not a screenshot of shipped software.</p>
+            <p className="cap">Watch preview. Not a screenshot of shipped software.</p>
           </div>
           <div className="strip" aria-label="What’s in development">
             <div className="wrap">
@@ -194,8 +194,8 @@ export default function Home() {
               </li>
             </ul>
             <p className="lede close">
-              VoiceLift is being built for that. You say the set. You confirm or fix with one tap. You should not need the
-              phone in your hand between sets. The Apple Watch app is in the works.
+              VoiceLift is in TestFlight beta for that. You say the set. You confirm or fix with one tap. You should not
+              need the phone in your hand between sets. The Apple Watch app is in the works.
             </p>
           </div>
         </section>
@@ -313,7 +313,7 @@ export default function Home() {
               Say &ldquo;225 for 5.&rdquo; One tap to fix.
             </h2>
             <p className="lede">
-              Design concept of what we are building. Every Watch screen below is a preview, not software you can install.
+              Every Watch screen below is a preview. The Apple Watch app is in the works, not software you can install.
             </p>
             <div className="beats">
               <article className="beat">
@@ -362,7 +362,7 @@ export default function Home() {
                 </p>
                 <div className="sync">
                   <span className="pill">Watch sync · In development</span>
-                  <span className="pill plan">Concept preview · Watch</span>
+                  <span className="pill plan">Watch preview</span>
                 </div>
               </div>
               <div className="lockup">
@@ -526,7 +526,7 @@ export default function Home() {
                 <dd>
                   Not yet. It is in the works. Sets are meant to save on the Watch and sync when your phone is back in range.
                   Turning speech into a set still needs your phone and an internet connection. We will publish which Watches
-                  and iPhones we support before the beta.
+                  and iPhones we support.
                 </dd>
               </div>
               <div>
@@ -559,10 +559,10 @@ export default function Home() {
               <div>
                 <dt>When does it ship, and what will it cost?</dt>
                 <dd>
-                  There’s no ship date yet. A personal Apple Watch proof of concept (a native SwiftUI companion to the
-                  iPhone app) is being built either way. The waitlist decides how far it goes and whether and when there
-                  is a public beta. Joining is a vote, not a purchase. The free beta includes up to 500 voice logs a
-                  month. Longer-term pricing is undecided, with no lifetime or founding-member offers.
+                  VoiceLift is in beta on TestFlight. There is no App Store date. The Apple Watch app is in the works as a
+                  native SwiftUI companion to the iPhone app. Join the waitlist for beta access. Joining is a vote, not a
+                  purchase. The free beta includes up to 500 voice logs a month. Longer-term pricing is undecided, with no
+                  lifetime or founding-member offers.
                 </dd>
               </div>
             </dl>
@@ -595,7 +595,7 @@ export default function Home() {
               <p className="k">Early access</p>
               <h2 id="h-join">Join the Apple Watch waitlist.</h2>
               <p className="lede">
-                The waitlist decides how far the Watch companion goes and whether there is a public beta.
+                Join the waitlist for beta access. The Apple Watch app is still in the works.
               </p>
               <WaitlistForm variant={variant} formLocation="final" location="bottom" showPriority />
             </div>
