@@ -1,5 +1,97 @@
 export const blogPosts = [
   {
+    id: "motra-joining-whoop-apple-watch",
+    slug: "motra-joining-whoop-apple-watch",
+    title: "Motra is joining WHOOP: what it means if you lift with Apple Watch",
+    excerpt: "Motra subscriptions stop on January 1, 2027, and the Apple Watch app leaves the store on March 31. Here is what that means if you log your lifts on your wrist, and how to keep your history.",
+    metaDescription: "Motra leaves Apple Watch on March 31, 2027. See the timeline, how to export your history, and what to look for next.",
+    content: `
+If you log your lifts on an Apple Watch, the headline is not the whole story. [Motra is joining WHOOP](https://motra.com/whoop). The dates that follow decide whether the app you use between sets is still there next spring.
+
+Motra says the company has been acquired by WHOOP. The strength features people use today are moving into the WHOOP app. That new workout experience is set to launch in the WHOOP app on February 1, 2027. It needs a WHOOP device and a WHOOP membership. Motra says it will not be available on Apple Watch.
+
+That last line is the one that matters if the watch on your wrist is how you record the bar.
+
+## What is changing
+
+Motra published a short timeline on that same page. Here it is in plain language.
+
+* **January 1, 2027.** Motra subscriptions stop selling and renewing. If you already have Pro, it keeps working until your current period ends or March 31, 2027, whichever comes first. Subscriptions that were set to renew after January 1, 2027 are cancelled and do not renew.
+* **February 1, 2027.** The new workout experience launches in the WHOOP app. You need a WHOOP device and a membership to use it. It will not be on Apple Watch.
+* **March 31, 2027.** Motra is removed from the App Store. Until that day, Motra says you can keep using the app as you normally would.
+
+Motra also says it is building a way for members to move to WHOOP, and that it will explain what can transfer, including training history and data, before it asks you to make that move. If you do not want to continue on WHOOP, the page gives an export path you can use any time: Motra app, You, Settings, Export Workout data.
+
+Read the dates on [the Motra page](https://motra.com/whoop) yourself. This post only uses what that page states.
+
+## What it means if you lift with Apple Watch
+
+A lot of lifters picked a wrist app because the log lived on the watch. You finish a set, and you do not have to pull a phone out with chalk on your hands.
+
+After March 31, 2027, that Motra app is gone from the App Store. The replacement Motra describes does not run on Apple Watch. It runs in the WHOOP app, and only if you have a WHOOP device and a membership. If you want to keep training notes on an Apple Watch after that date, the move Motra describes is not that product. It is a different device.
+
+You still have time. From now through March 31, 2027, Motra says the current app works as usual. January 1 is the day new sales and renewals stop, not the day the app stops opening. If your Pro period ends before March 31, Pro stops when the period ends. If the period would have run past March 31, March 31 is the cap.
+
+The practical question is what you want on your wrist after the app leaves the store. A WHOOP device and membership is a different product, not an update that keeps Apple Watch logging the same way. If that is not what you want, you need another place for the weight and the lift name before the store listing disappears.
+
+![A blue weight plate on a barbell resting in a gym rack](/blog/motra_whoop_barbell_1200x800.webp)
+
+## Export your history now
+
+Do this before you need it. Motra tells you where to tap: Motra app, You, Settings, Export Workout data.
+
+That file is your training memory. Exercise names, weights, reps, and the weeks you would hate to rebuild from a blank page. Motra says it will explain what can move to WHOOP before it asks you to switch. Export anyway. A file you control is useful even if you later accept that move, and it is the copy you still have if you do not.
+
+Do not leave the only copy inside an app that leaves the App Store on March 31, 2027.
+
+If you have been casual about logging, this week is a good time to get strict. A [workout log](/blog/how-to-log-workouts-for-muscle-growth) is how you know what to beat next session. [Losing those sets](/blog/losing-data-hurts-progress) is not a small annoyance. It is a hole in the only record of what you actually lifted. You cannot progressive overload a number you no longer have.
+
+![A blank clipboard on a table beside a dumbbell, a jump rope, an apple, and a water bottle](/blog/motra_whoop_clipboard_1200x1800.webp)
+
+## What to look for in a Motra alternative
+
+Search for a Motra alternative and you will get a pile of apps that all claim to be fast. Ignore the grid for a minute and test the thing you do between sets, with a real bar in the rack.
+
+**Logging weight on the wrist.** The plates are the part a watch cannot see by itself. If the app on your wrist cannot record the load you just used, you are back to typing on the phone. That is the habit most people are trying to leave. Say a normal set out loud, or enter it on the watch face, and see whether the weight lands in the log before your rest is over.
+
+**Accurate exercise names.** "Bench" is not enough if you also do incline, a close grip press, and a machine. The name in the log should be the lift you did. If you have to rename the set after every session, the log is slower than paper, and you will skip the sets that are hardest to label.
+
+**A quick fix flow.** You will enter the wrong thing sometimes. The correction should be one tap or one short line, not a form with a handful of fields while the rest clock runs out. If fixing a set takes longer than the set, you will stop fixing them, and then the history lies.
+
+Those three are the filter. Sleep scores, strain, and recovery charts can be useful. They do not replace the weight and the lift name.
+
+## Where VoiceLift fits
+
+[VoiceLift](https://voicelift.app/) is being built for that filter, and it is not finished.
+
+The Apple Watch app is in development. There is no public beta date. You can [join the waitlist](https://voicelift.app/#waitlist). That waitlist is the list. Joining does not put an app on your watch, and it is not a purchase.
+
+The idea is simple. You say the set, like "225 for 5". The lift, the weight, and the reps are in that line. If something comes back wrong, you fix it with one tap. You should not need the phone in your hand between sets. That is the goal on the [VoiceLift homepage](https://voicelift.app/). It is not a feature you can install today.
+
+Motra history import is planned for the beta. There is no date for the import beyond the beta, and the beta itself has no date. Export from Motra now so the file exists when an import exists. Do not wait on a blog post to tell you the file is ready. Nobody can export your account for you.
+
+This post is not a promise that a watch will count reps for you, or that it will guess the exercise from the motion. You say what you did.
+
+If you want the longer version of why speaking the set beats thumbing it in, read about [voice logging](/blog/voice-logging-benefits). It is about friction during the session, which is the same problem this change creates for people who lift with an Apple Watch.
+
+## What to do this week
+
+1. Open Motra and export. The path is Motra app, You, Settings, Export Workout data.
+2. Save that file somewhere that is not the Motra app.
+3. Decide whether a WHOOP device and membership is actually what you want, using only what [Motra published](https://motra.com/whoop).
+4. If you want to keep logging on Apple Watch, test the next app you try against the three checks above: weight on the wrist, the right exercise name, and a fix that is actually quick.
+5. If you want a voice log on the watch when it exists, [join the VoiceLift waitlist](https://voicelift.app/#waitlist).
+
+The dates are public. Your training log does not have to disappear with the app icon.
+`,
+    image: "/blog/motra_whoop_watch_1600x800.webp",
+    imageAlt: "A man in a tank top wears a smartwatch on his wrist while holding a red shaker bottle",
+    date: "2026-12-06",
+    author: "VoiceLift Team",
+    category: "Technology",
+    readTime: "7 min read",
+  },
+  {
     id: "arnold-split-workout-program",
     slug: "arnold-split-workout-program",
     title: "Arnold Split Workout: The 6-Day Program for Building Mass",
