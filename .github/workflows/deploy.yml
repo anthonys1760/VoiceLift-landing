@@ -12,7 +12,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  # One group per ref so a pull request build does not cancel another pull request.
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

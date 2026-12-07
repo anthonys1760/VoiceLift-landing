@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { getBlogPostBySlug, blogPosts } from "../data/blogPosts";
+import { renderMarkdown } from "../lib/markdown";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 
@@ -181,6 +182,15 @@ export default function BlogPost() {
           font-family: monospace;
           font-size: 14px;
         }
+        .blog-post-content a {
+          color: var(--lime);
+        }
+        .blog-post-content img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 12px;
+          margin: 24px 0;
+        }
         .blog-post-divider {
           border: none;
           border-top: 1px solid var(--border);
@@ -294,14 +304,14 @@ export default function BlogPost() {
 
         <img
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt || post.title}
           className="blog-post-featured-image"
           onError={(e) => {
             e.target.style.display = 'none';
           }}
         />
 
-        <article className="blog-post-content" dangerouslySetInnerHTML={{ __html: parseMarkdown(post.content) }} />
+        <article className="blog-post-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
 
         <hr className="blog-post-divider" />
 
@@ -326,24 +336,3 @@ export default function BlogPost() {
   );
 }
 
-// Simple markdown parser for blog content
-function parseMarkdown(md) {
-  let html = md;
-
-  // Page title is already the post <h1>; do not emit another from markdown.
-  html = html.replace(/^\s*# [^\n]+\n/, "");
-  html = html.replace(/^### (.*?)$/gm, "<h3>$1</h3>");
-  html = html.replace(/^## (.*?)$/gm, "<h2>$1</h2>");
-
-  // Bold
-  html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-
-  // Paragraphs
-  html = html.replace(/\n\n/g, "</p><p>");
-  html = "<p>" + html + "</p>";
-
-  // Lists
-  html = html.replace(/<p>- (.*?)(<\/p>|<p>)/g, "<ul><li>$1</li></ul>$2");
-
-  return html;
-}
