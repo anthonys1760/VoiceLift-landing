@@ -7,10 +7,13 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
   schedule:
-    # GitHub cron is UTC and can start late. 13:00 UTC is 8:00 AM EST and 9:00 AM EDT,
-    # so the daily master rebuild is aimed at 9:00 AM America/Detroit (an hour early in winter).
-    # Scheduled runs only fire from the default branch. Publishing uses that same timezone.
-    - cron: '0 13 * * *'
+    # GitHub cron is UTC and can start late. Minute 17 avoids the start-of-hour load
+    # window where scheduled jobs are often delayed or dropped. 13:17 UTC is 8:17 AM
+    # EST and 9:17 AM EDT, so the daily master rebuild stays aimed at ~9:00 AM
+    # America/Detroit (an hour early in winter). Scheduled runs only fire from the
+    # default branch. Publishing uses that same timezone.
+    # redeploy 2026-12-07
+    - cron: '17 13 * * *'
 
 permissions:
   contents: read
