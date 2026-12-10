@@ -12,18 +12,18 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 7, 2026</p>
+          <p className="updated">Last updated: December 10, 2026</p>
 
           <h2>What we collect</h2>
-          <p>On this waitlist we collect:</p>
+          <p>On this TestFlight invite form we collect:</p>
           <ul>
             <li>Your email address</li>
             <li>
-              Two optional answers shown on every waitlist form: whether you wear an Apple Watch when you lift, and
+              Two optional answers shown on every invite form: whether you wear an Apple Watch when you lift, and
               whether you use Motra
             </li>
             <li>
-              An optional “what matters most first” poll on the bottom waitlist form only (auto-rep detection, Watch
+              An optional “what matters most first” poll on the bottom invite form only (auto-rep detection, Watch
               voice logging, or Motra history import)
             </li>
             <li>
@@ -38,28 +38,27 @@ export default function Privacy() {
 
           <h2>Why</h2>
           <p>
-            We use your email to follow up about TestFlight beta access, and to unsubscribe you if you ask. VoiceLift is
-            in beta on TestFlight. The Apple Watch app is in the works either way; optional answers and link data help
-            decide how far it goes. Joining is a vote, not a purchase.
+            We use your email to send a TestFlight invite, and to unsubscribe you if you ask. VoiceLift is in beta on
+            TestFlight for iPhone and Apple Watch. Optional answers and link data help decide how far it goes. Requesting
+            an invite is a vote, not a purchase.
           </p>
 
           <h2>Who processes it</h2>
           <ul>
             <li>GitHub Pages hosts this website</li>
-            <li>Formspree receives the waitlist form submission</li>
+            <li>Formspree receives the TestFlight invite form submission</li>
             <li>
               Google Analytics 4 (GA4) receives usage events, such as page views and button clicks, and never your
               email
             </li>
           </ul>
           <p>
-            Voice logging in the app is separate, and it is still in development. When that ships, a voice clip is sent
-            to OpenAI Whisper to transcribe, and the text goes through OpenRouter to a model that reads the set. This
-            waitlist does not collect voice.
+            Voice logging in the app is separate from this form. A voice clip is sent to OpenAI Whisper to transcribe,
+            and the text goes through OpenRouter to a model that reads the set. This form does not collect voice.
           </p>
 
           <h2>Retention</h2>
-          <p>Formspree keeps the waitlist submission until you ask us to delete it.</p>
+          <p>Formspree keeps the invite form submission until you ask us to delete it.</p>
 
           <h2>Deletion and unsubscribe</h2>
           <p>
@@ -68,7 +67,7 @@ export default function Privacy() {
           </p>
 
           <h2>Sale of data</h2>
-          <p>We don’t sell your data. Waitlist details are encrypted in transit and at rest.</p>
+          <p>We don’t sell your data. Invite form details are encrypted in transit and at rest.</p>
 
           <h2>Contact</h2>
           <p>

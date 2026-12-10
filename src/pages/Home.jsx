@@ -3,10 +3,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
+import TestFlightCta from '../components/TestFlightCta'
 import WaitlistForm from '../components/WaitlistForm'
 import PhoneShot from '../components/PhoneShot'
-import { WatchShot } from '../components/WatchConcept'
+import WatchConcept, { WatchShot } from '../components/WatchConcept'
 import { screens } from '../data/appScreens'
+import { useTestFlightUrl } from '../lib/testflight'
 import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
@@ -14,6 +16,7 @@ import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
 export default function Home() {
   const location = useLocation()
   const [variant, setVariant] = useState(landingVariant)
+  const testFlightUrl = useTestFlightUrl()
 
   useEffect(() => {
     const sync = () => setVariant(landingVariant())
@@ -116,7 +119,7 @@ export default function Home() {
   return (
     <div className="vl-page vl-home">
       <a className="skip" href="#waitlist">
-        Skip to waitlist
+        Skip to join form
       </a>
       <SiteHeader />
       <main id="main">
@@ -126,7 +129,7 @@ export default function Home() {
           <div className="hero-l">
             <p className="hero-eyebrow">
               <i aria-hidden="true" />
-              Now in TestFlight beta · Watch app in the works
+              Now in TestFlight for iPhone and Apple Watch
             </p>
             <h1 id="h1">
               Say the set.
@@ -134,9 +137,15 @@ export default function Home() {
               <span>Skip the typing.</span>
             </h1>
             <p className="sub">
-              VoiceLift is in TestFlight beta. Speak the lift, the weight, and the reps. A normal set should be one line
-              out loud, and you only tap if something is wrong. The Watch app is in the works.
+              VoiceLift is in TestFlight beta for iPhone and Apple Watch. Speak the lift, the weight, and the reps. A
+              normal set should be one line out loud, and you only tap if something is wrong.
             </p>
+            {testFlightUrl ? (
+              <div className="tf-hero-cta">
+                <TestFlightCta className="btn" data-cta="hero" />
+                <p className="fine tf-hero-or">Or email yourself the link.</p>
+              </div>
+            ) : null}
             <WaitlistForm variant={variant} formLocation="hero" location="hero" formId="hero-form" />
           </div>
           <div className="hero-r">
@@ -144,21 +153,18 @@ export default function Home() {
               <b>YOU SAY</b>
               <span>225 for 5</span>
             </div>
-            <WatchShot
-              src={screens.watchHome}
-              alt="Apple Watch preview, in development: VoiceLift home with workouts this week, Start, and a mic control."
-            />
-            <p className="cap">Apple Watch preview, in development.</p>
+            <WatchConcept screen="say" />
+            <p className="cap">Say the set on Apple Watch. Check it, then log it.</p>
           </div>
-          <div className="strip" aria-label="What’s in development">
+          <div className="strip" aria-label="What’s in the TestFlight beta">
             <div className="wrap">
               <div className="it">
                 Voice + weight &amp; reps
-                <span className="pill">In development</span>
+                <span className="pill">TestFlight</span>
               </div>
               <div className="it">
                 Rest timer
-                <span className="pill">In development</span>
+                <span className="pill">TestFlight</span>
               </div>
             </div>
           </div>
@@ -197,7 +203,7 @@ export default function Home() {
             </ul>
             <p className="lede close">
               VoiceLift is in TestFlight beta for that. You say the set. You confirm or fix with one tap. You should not
-              need the phone in your hand between sets. The Apple Watch app is in the works.
+              need the phone in your hand between sets. The iPhone app and the Apple Watch app are both in the beta.
             </p>
           </div>
         </section>
@@ -235,7 +241,7 @@ export default function Home() {
                   </th>
                   <th scope="col" className="vl">
                     VoiceLift on Watch
-                    <span className="pill">In development</span>
+                    <span className="pill">TestFlight</span>
                   </th>
                   <th scope="col">
                     Motra
@@ -251,7 +257,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Captures exact weight and exercise name by voice</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    In the works: weight and lift name
+                    Yes: weight and lift name
                     <span className="sm">“Bench, 225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
@@ -260,7 +266,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">No phone out between sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Watch app in the works
+                    Yes, on Apple Watch
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
@@ -268,7 +274,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Apple Watch support past Mar 2027</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    In development
+                    Yes, in TestFlight
                   </td>
                   <td data-l="Motra">No: Motra tech moves into WHOOP, not Apple Watch</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Have Apple Watch apps</td>
@@ -276,7 +282,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Rest timer on Watch</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    In development
+                    Yes, in TestFlight
                   </td>
                   <td data-l="Motra">Rest notifications</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
@@ -292,7 +298,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Auto-rep counting</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    <span className="pill plan">Planned · Post-beta</span>
+                    Not in the beta
                   </td>
                   <td data-l="Motra">Yes, core feature</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
@@ -315,7 +321,8 @@ export default function Home() {
               Say &ldquo;225 for 5.&rdquo; One tap to fix.
             </h2>
             <p className="lede">
-              Every Watch screen below is a preview. The Apple Watch app is in development, not software you can install.
+              The Apple Watch app is in the TestFlight beta with the iPhone app. Sets save on the Watch and sync when
+              your phone is back in range.
             </p>
             <div className="beats">
               <article className="beat">
@@ -323,15 +330,14 @@ export default function Home() {
                 <div className="wz">
                   <WatchShot
                     src={screens.watchHome}
-                    alt="Apple Watch preview, in development: weekly workout bars, Start, and a mic control."
+                    alt="VoiceLift Apple Watch home from the TestFlight beta: weekly workout bars, Start, and a mic control."
                     variant="beat"
                     loading="lazy"
                   />
                 </div>
                 <h3>Start on the wrist</h3>
                 <p>
-                  Apple Watch preview, in development. Start a session from the watch. Voice logging on Watch is still in
-                  the works.
+                  Start a session from the watch. You say the set, then confirm or fix with one tap.
                 </p>
               </article>
               <article className="beat">
@@ -339,15 +345,15 @@ export default function Home() {
                 <div className="wz">
                   <WatchShot
                     src={screens.watchRestTimer}
-                    alt="VoiceLift Apple Watch preview, in development: rest timer counting down from 0:30 with 15 second adjust, Skip and Done."
+                    alt="VoiceLift Apple Watch rest timer from the TestFlight beta: countdown from 0:30 with 15 second adjust, Skip and Done."
                     variant="beat"
                     loading="lazy"
                   />
                 </div>
                 <h3>Countdown after each set</h3>
                 <p>
-                  Apple Watch preview, in development. After a set, a countdown starts from your rest length.
-                  Adjust by 15 seconds either way, or tap Skip or Done.
+                  After a set, a countdown starts from your rest length. Adjust by 15 seconds either way, or tap Skip
+                  or Done.
                 </p>
               </article>
               <article className="beat">
@@ -355,13 +361,13 @@ export default function Home() {
                 <div className="wz">
                   <WatchShot
                     src={screens.watchRecovery}
-                    alt="Apple Watch preview, in development: Recovery list of muscle groups with freshness percentages."
+                    alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle groups with freshness percentages."
                     variant="beat"
                     loading="lazy"
                   />
                 </div>
                 <h3>Recovery on the wrist</h3>
-                <p>Apple Watch preview, in development. See which muscle groups are still fresh.</p>
+                <p>See which muscle groups are still fresh.</p>
               </article>
             </div>
           </div>
@@ -375,15 +381,14 @@ export default function Home() {
                 <h2 id="h-iphone">
                   The phone these sets
                   <br />
-                  will sync to.
+                  sync to.
                 </h2>
                 <p className="lede">
-                  Workout home with Tap or Hold to Speak, the exercise library, then your feed. Watch sync is in
-                  development.
+                  Workout home with Tap or Hold to Speak, the exercise library, then your feed. Watch sets sync when the
+                  iPhone is in range.
                 </p>
                 <div className="sync">
-                  <span className="pill">Watch sync · In development</span>
-                  <span className="pill plan">Watch preview</span>
+                  <span className="pill">Watch sync in TestFlight</span>
                 </div>
               </div>
               <div className="lockup">
@@ -392,11 +397,11 @@ export default function Home() {
                   className="iphone--lockup"
                   screen="iphone-trends"
                   src={screens.trendsMuscleGroups}
-                  alt="VoiceLift iPhone TestFlight beta, Trends: muscle-group radar for the last 7 days."
+                  alt="VoiceLift iPhone TestFlight beta, Trends: muscle group radar for the last 7 days."
                 />
                 <WatchShot
                   src={screens.watchRecovery}
-                  alt="Apple Watch preview, in development: Recovery muscle-group bars."
+                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle group bars."
                   loading="lazy"
                 />
               </div>
@@ -428,7 +433,7 @@ export default function Home() {
                 <PhoneShot
                   screen="iphone-feed"
                   src={screens.feed}
-                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
+                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper body session with muscle maps."
                 />
                 <figcaption>
                   Feed
@@ -437,8 +442,8 @@ export default function Home() {
               </figure>
             </div>
             <p className="src center">
-              iPhone screens from the TestFlight beta. Apple Watch shots are a preview, in development. Muscle diagram
-              geometry: react-native-body-highlighter (MIT).
+              iPhone and Apple Watch shots from the TestFlight beta. Muscle diagram geometry:
+              react-native-body-highlighter (MIT).
             </p>
           </div>
         </section>
@@ -537,9 +542,9 @@ export default function Home() {
               <div>
                 <dt>Is the Apple Watch app out yet?</dt>
                 <dd>
-                  Not yet. It is in the works. Sets are meant to save on the Watch and sync when your phone is back in range.
-                  Turning speech into a set still needs your phone and an internet connection. We will publish which Watches
-                  and iPhones we support.
+                  Yes. The Apple Watch app is in the TestFlight beta with the iPhone app. Sets save on the Watch and sync
+                  when your phone is back in range. Turning speech into a set still needs your phone and an internet
+                  connection. We will publish which Watches and iPhones we support. There is no App Store date.
                 </dd>
               </div>
               <div>
@@ -552,17 +557,16 @@ export default function Home() {
               <div>
                 <dt>What happens to my voice and my data?</dt>
                 <dd>
-                  Voice logging in the app is separate, and it is still in development. When that ships, a voice clip is sent
-                  to OpenAI Whisper to transcribe, and the text goes through OpenRouter to a model that reads the set. This
-                  waitlist does not collect voice. We don’t sell your data.{' '}
+                  Voice logging in the app is separate from this form. A voice clip is sent to OpenAI Whisper to transcribe,
+                  and the text goes through OpenRouter to a model that reads the set. This form does not collect voice. We
+                  don’t sell your data.{' '}
                   <Link to="/privacy">Read the privacy policy</Link>
                 </dd>
               </div>
               <div>
                 <dt>Will it count my reps automatically?</dt>
                 <dd>
-                  <span className="pill plan">Planned · Post-beta</span> You name or pick the lift, then the Watch counts
-                  the reps. It isn’t in the first beta.
+                  No. You say or confirm the reps. Automatic rep counting isn&apos;t in the beta.
                 </dd>
               </div>
               <div>
@@ -572,8 +576,8 @@ export default function Home() {
               <div>
                 <dt>When does it ship, and what will it cost?</dt>
                 <dd>
-                  VoiceLift is in beta on TestFlight. There is no App Store date. The Apple Watch app is in the works as a
-                  native SwiftUI companion to the iPhone app. Join the waitlist for beta access. Joining is a vote, not a
+                  VoiceLift is in beta on TestFlight for iPhone and Apple Watch. There is no App Store date. The Watch app
+                  is a native SwiftUI companion to the iPhone app. Request an invite by email. Joining is a vote, not a
                   purchase. The free beta includes up to 500 voice logs a month. Longer-term pricing is undecided, with no
                   lifetime or founding-member offers.
                 </dd>
@@ -606,10 +610,18 @@ export default function Home() {
           <div className="wrap">
             <div className="wl">
               <p className="k">Early access</p>
-              <h2 id="h-join">Join the Apple Watch waitlist.</h2>
+              <h2 id="h-join">Join the TestFlight beta.</h2>
               <p className="lede">
-                Join the waitlist for beta access. The Apple Watch app is still in the works.
+                {testFlightUrl
+                  ? 'Open TestFlight for the iPhone app and the Apple Watch app, or leave your email and we will send the link.'
+                  : 'Leave your email and we will send a TestFlight invite for the iPhone app and the Apple Watch app.'}
               </p>
+              {testFlightUrl ? (
+                <div className="tf-final-cta">
+                  <TestFlightCta className="btn" data-cta="bottom" />
+                  <p className="fine">Or email yourself the link.</p>
+                </div>
+              ) : null}
               <WaitlistForm variant={variant} formLocation="final" location="bottom" showPriority />
             </div>
           </div>
@@ -618,12 +630,10 @@ export default function Home() {
       <SiteFooter />
       <div className="sticky" id="sticky">
         <div className="t">
-          <b>Watch app in development</b>
-          Email only. No spam.
+          <b>Now on TestFlight</b>
+          iPhone and Apple Watch.
         </div>
-        <a className="btn" href="#waitlist" data-cta="sticky">
-          Join the waitlist
-        </a>
+        <TestFlightCta className="btn" data-cta="sticky" />
       </div>
     </div>
   )

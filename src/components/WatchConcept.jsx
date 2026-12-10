@@ -11,7 +11,7 @@ function Bars() {
 
 const SCREENS = {
   say: {
-    label: 'Watch preview of an Apple Watch screen. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
+    label: 'VoiceLift on Apple Watch. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
     body: (
       <>
         <div className="top">
@@ -39,7 +39,7 @@ const SCREENS = {
     ),
   },
   rest: {
-    label: 'Watch preview of an Apple Watch rest timer reading 1:30, set 1 logged, next set 2.',
+    label: 'Apple Watch rest timer from the TestFlight beta, reading 1:30, set 1 logged, next set 2.',
     body: (
       <>
         <div className="top">
@@ -58,7 +58,7 @@ const SCREENS = {
     ),
   },
   summary: {
-    label: 'Watch preview of an Apple Watch summary: Bench Press, three sets, saved to Apple Health.',
+    label: 'Apple Watch summary from the TestFlight beta: Bench Press, three sets, saved to Apple Health.',
     body: (
       <>
         <div className="top">
@@ -105,9 +105,6 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
     <div className={className}>
       <p className="sr-only">{spec.label}</p>
       <div className="watch-fit">
-        <div className="badge">
-          <span>Watch preview</span>
-        </div>
         <WatchChrome aria-hidden="true">{spec.body}</WatchChrome>
       </div>
     </div>
@@ -119,9 +116,6 @@ export function WatchShot({ src, alt, variant = '', loading }) {
   return (
     <div className={className}>
       <div className="watch-fit">
-        <div className="badge">
-          <span>Watch preview</span>
-        </div>
         <WatchChrome photo>
           <img
             src={src}

@@ -41,6 +41,58 @@ a { color: inherit; }
 }
 .skip:focus { left: 8px; }
 
+.tf-banner {
+  background: #0a0a0a;
+  border-bottom: 1px solid var(--volt);
+  color: var(--text);
+}
+.tf-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.tf-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tf-banner a {
+  color: var(--volt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tf-banner-dismiss {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tf-banner-dismiss:hover { color: var(--volt); }
+html.tf-banner-off .tf-banner { display: none; }
+.tf-banner .wrap {
+  padding-left: 0;
+  padding-right: 0;
+}
+.tf-hero-cta { margin-top: 30px; }
+.tf-hero-cta .btn { display: inline-flex; }
+.tf-hero-or { margin-top: 12px; }
+.tf-hero-cta + .waitlist-form .form { margin-top: 12px; }
+.tf-final-cta { margin: 20px 0 4px; }
+.tf-final-cta .fine { margin-top: 10px; }
+
 .wrap { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
 .k { font-size: 12px; letter-spacing: 0.14em; font-weight: 700; color: var(--muted); text-transform: uppercase; }
 .pill {
@@ -874,7 +926,8 @@ a { color: inherit; }
 
 @media (max-width: 1180px) {
   .hero { height: auto; padding-bottom: 0; }
-  .nav .wrap { padding-left: 40px; padding-right: 40px; }
+  .nav .wrap,
+  .tf-banner .wrap { padding-left: 40px; padding-right: 40px; }
   .hero-l { position: relative; left: 0; top: 0; width: auto; padding: 40px 40px 0; }
   .hero-r {
     position: relative;
@@ -907,7 +960,8 @@ a { color: inherit; }
   .lede { font-size: 16px; }
   .nav,
   .nav .wrap { height: 56px; }
-  .nav .wrap { padding-left: var(--gutter-m); padding-right: var(--gutter-m); }
+  .nav .wrap,
+  .tf-banner .wrap { padding-left: var(--gutter-m); padding-right: var(--gutter-m); }
   .nl { display: none; }
   .nav-toggle { display: inline-flex; }
   .nav-drawer.open {
@@ -933,6 +987,7 @@ a { color: inherit; }
     margin: 8px 16px 4px;
     color: var(--volt-ink);
   }
+  .tf-banner p { font-size: 12px; }
   .hero-l { padding: 24px 20px 0; }
   .hero-eyebrow {
     font-size: 10px;

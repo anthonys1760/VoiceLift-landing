@@ -154,7 +154,7 @@ try {
 
   writeHtml('index.html', injectApp(indexHtml, render('/')))
 
-  const privacyDescription = 'What the VoiceLift waitlist collects, who processes it, how long it is kept, and how to delete it.'
+  const privacyDescription = 'What the VoiceLift TestFlight invite form collects, who processes it, how long it is kept, and how to delete it.'
   const privacyHtml = withRouteMeta(indexHtml, {
     title: 'Privacy | VoiceLift',
     description: privacyDescription,

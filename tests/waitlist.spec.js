@@ -88,7 +88,7 @@ test('hero form posts to Formspree, shows success on 200, and keeps input on 500
   await submit.click()
 
   await expect(submit).toBeDisabled()
-  await expect(submit).toHaveText('Joining…')
+  await expect(submit).toHaveText('Sending…')
   release()
 
   await expect(page.locator('.hero .success-panel')).toContainText('You’re on the list.')

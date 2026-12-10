@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { getFormRenderedAt, readFirstTouch } from '../lib/attribution'
 import { track } from '../lib/analytics'
+import { useTestFlightUrl } from '../lib/testflight'
 import { postWaitlist } from '../lib/waitlist'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -35,6 +36,8 @@ export default function WaitlistForm({
   const [usesWatch, setUsesWatch] = useState(true)
   const [usesMotra, setUsesMotra] = useState(false)
   const [watchPriority, setWatchPriority] = useState('')
+  const testFlightUrl = useTestFlightUrl()
+  const emailCta = testFlightUrl ? 'Email me the link' : 'Request invite'
 
   useEffect(() => {
     if (success) successRef.current?.focus()
@@ -150,7 +153,7 @@ export default function WaitlistForm({
           aria-describedby={emailError ? emailErrorId : undefined}
         />
         <button className="btn" type="submit" data-cta={location} disabled={submitting}>
-          {submitting ? 'Joining…' : 'Join Waitlist'}
+          {submitting ? 'Sending…' : emailCta}
         </button>
       </div>
 
