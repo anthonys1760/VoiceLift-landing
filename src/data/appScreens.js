@@ -9,6 +9,6 @@ export const screens = {
   feed: publicUrl('screens/feed.webp'),
   trendsMuscleGroups: publicUrl('screens/trends-muscle-groups.webp'),
   watchHome: publicUrl('screens/watch-home.webp'),
-  watchControls: publicUrl('screens/watch-controls.webp'),
+  watchRestTimer: publicUrl('screens/watch-rest-timer.webp'),
   watchRecovery: publicUrl('screens/watch-recovery.webp'),
 }

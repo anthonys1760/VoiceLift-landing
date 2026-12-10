@@ -157,7 +157,7 @@ export default function Home() {
                 <span className="pill">In development</span>
               </div>
               <div className="it">
-                Rest timer &amp; haptics
+                Rest timer
                 <span className="pill">In development</span>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function Home() {
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Have Apple Watch apps</td>
                 </tr>
                 <tr>
-                  <th scope="row">Rest timer + haptics on wrist</th>
+                  <th scope="row">Rest timer on Watch</th>
                   <td className="vl" data-l="VoiceLift on Watch">
                     In development
                   </td>
@@ -338,14 +338,17 @@ export default function Home() {
                 <span className="k">02 · Rest timer</span>
                 <div className="wz">
                   <WatchShot
-                    src={screens.watchControls}
-                    alt="Apple Watch preview, in development: Controls with Add, a Rest 0:30 button, Today, and Settings."
+                    src={screens.watchRestTimer}
+                    alt="VoiceLift Apple Watch preview, in development: rest timer counting down from 0:30 with 15 second adjust, Skip and Done."
                     variant="beat"
                     loading="lazy"
                   />
                 </div>
-                <h3>Rest, with a haptic</h3>
-                <p>The timer starts when the set is logged and taps your wrist when it’s time to go again.</p>
+                <h3>Countdown after each set</h3>
+                <p>
+                  Apple Watch preview, in development. After a set, a countdown starts from your rest length.
+                  Adjust by 15 seconds either way, or tap Skip or Done.
+                </p>
               </article>
               <article className="beat">
                 <span className="k">03 · Recovery</span>
