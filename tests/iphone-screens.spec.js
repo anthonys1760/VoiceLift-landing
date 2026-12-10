@@ -33,6 +33,8 @@ test('iPhone screenshots load and paint a visible box', async ({ page }) => {
     expect(box, `${name} should have a bounding box`).toBeTruthy()
     expect(box.width, `${name} width`).toBeGreaterThan(80)
     expect(box.height, `${name} height`).toBeGreaterThan(160)
+    const inFrame = await img.evaluate((el) => Boolean(el.closest('.iphone-screen')))
+    expect(inFrame, `${name} sits in the iPhone frame`).toBe(true)
   }
 })
 

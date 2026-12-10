@@ -4,8 +4,9 @@ import { hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WaitlistForm from '../components/WaitlistForm'
+import PhoneShot from '../components/PhoneShot'
 import { WatchShot } from '../components/WatchConcept'
-import { PHONE_H, PHONE_W, screens } from '../data/appScreens'
+import { screens } from '../data/appScreens'
 import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
@@ -384,15 +385,11 @@ export default function Home() {
               </div>
               <div className="lockup">
                 <div className="glow" aria-hidden="true" />
-                <img
-                  className="ph"
-                  data-screen="iphone-trends"
+                <PhoneShot
+                  className="iphone--lockup"
+                  screen="iphone-trends"
                   src={screens.trendsMuscleGroups}
-                  width={PHONE_W}
-                  height={PHONE_H}
                   alt="VoiceLift iPhone TestFlight beta, Trends: muscle-group radar for the last 7 days."
-                  loading="lazy"
-                  decoding="async"
                 />
                 <WatchShot
                   src={screens.watchRecovery}
@@ -403,51 +400,33 @@ export default function Home() {
             </div>
             <div className="three">
               <figure>
-                <div className="phone-shot">
-                  <img
-                    data-screen="iphone-workout"
-                    src={screens.workoutHome}
-                    width={PHONE_W}
-                    height={PHONE_H}
-                    alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <PhoneShot
+                  screen="iphone-workout"
+                  src={screens.workoutHome}
+                  alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
+                />
                 <figcaption>
                   Workout
                   <span>Tap or Hold to Speak, plus recovery.</span>
                 </figcaption>
               </figure>
               <figure>
-                <div className="phone-shot">
-                  <img
-                    data-screen="iphone-library"
-                    src={screens.exerciseLibrary}
-                    width={PHONE_W}
-                    height={PHONE_H}
-                    alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <PhoneShot
+                  screen="iphone-library"
+                  src={screens.exerciseLibrary}
+                  alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
+                />
                 <figcaption>
                   Exercise library
                   <span>Search lifts by muscle or equipment.</span>
                 </figcaption>
               </figure>
               <figure>
-                <div className="phone-shot">
-                  <img
-                    data-screen="iphone-feed"
-                    src={screens.feed}
-                    width={PHONE_W}
-                    height={PHONE_H}
-                    alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <PhoneShot
+                  screen="iphone-feed"
+                  src={screens.feed}
+                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
+                />
                 <figcaption>
                   Feed
                   <span>Sessions, volume, and muscles worked.</span>
