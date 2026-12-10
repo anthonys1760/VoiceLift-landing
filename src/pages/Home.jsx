@@ -326,11 +326,27 @@ export default function Home() {
             </p>
             <div className="beats">
               <article className="beat">
-                <span className="k">01 · Start</span>
+                <span className="k">01 · Say it</span>
+                <div className="wz">
+                  <WatchShot
+                    src={screens.watchSayIt}
+                    alt="VoiceLift Apple Watch Say it from the TestFlight beta: Tap to talk, with the example Bench press, 135 pounds, 8 reps."
+                    variant="beat"
+                    loading="lazy"
+                  />
+                </div>
+                <h3>Say the set on your wrist</h3>
+                <p>
+                  Tap to talk and say the lift, the weight, and the reps. An example on screen is Bench press, 135
+                  pounds, 8 reps.
+                </p>
+              </article>
+              <article className="beat">
+                <span className="k">02 · Start</span>
                 <div className="wz">
                   <WatchShot
                     src={screens.watchHome}
-                    alt="VoiceLift Apple Watch home from the TestFlight beta: weekly workout bars, Start, and a mic control."
+                    alt="VoiceLift Apple Watch home from the TestFlight beta: three workouts this week, Start, a mic, and an exercise list."
                     variant="beat"
                     loading="lazy"
                   />
@@ -341,27 +357,26 @@ export default function Home() {
                 </p>
               </article>
               <article className="beat">
-                <span className="k">02 · Rest timer</span>
+                <span className="k">03 · Rest timer</span>
                 <div className="wz">
                   <WatchShot
                     src={screens.watchRestTimer}
-                    alt="VoiceLift Apple Watch rest timer from the TestFlight beta: countdown from 0:30 with 15 second adjust, Skip and Done."
+                    alt="VoiceLift Apple Watch rest timer from the TestFlight beta: Bench Press rest at 3:56, Add Set, and set 1 as 8 x 185 lb."
                     variant="beat"
                     loading="lazy"
                   />
                 </div>
                 <h3>Countdown after each set</h3>
                 <p>
-                  After a set, a countdown starts from your rest length. Adjust by 15 seconds either way, or tap Skip
-                  or Done.
+                  After you log a set, rest counts down on the exercise page. Tap to adjust, or add another set.
                 </p>
               </article>
               <article className="beat">
-                <span className="k">03 · Recovery</span>
+                <span className="k">04 · Recovery</span>
                 <div className="wz">
                   <WatchShot
                     src={screens.watchRecovery}
-                    alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle groups with freshness percentages."
+                    alt="VoiceLift Apple Watch Recovery from the TestFlight beta: nine fresh muscle groups with percentage bars."
                     variant="beat"
                     loading="lazy"
                   />
@@ -401,7 +416,7 @@ export default function Home() {
                 />
                 <WatchShot
                   src={screens.watchRecovery}
-                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle group bars."
+                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: nine fresh muscle groups with percentage bars."
                   loading="lazy"
                 />
               </div>
