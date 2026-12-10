@@ -114,9 +114,6 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
   )
 }
 
-const WATCH_W = 416
-const WATCH_H = 496
-
 export function WatchShot({ src, alt, variant = '', loading }) {
   const className = variant === 'beat' ? 'watch watch--beat' : 'watch'
   return (
@@ -128,8 +125,8 @@ export function WatchShot({ src, alt, variant = '', loading }) {
         <WatchChrome photo>
           <img
             src={src}
-            width={WATCH_W}
-            height={WATCH_H}
+            width={416}
+            height={496}
             alt={alt}
             loading={loading}
             decoding="async"

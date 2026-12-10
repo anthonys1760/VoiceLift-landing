@@ -4,7 +4,7 @@ import App from './App'
 
 export function render(url) {
   return renderToString(
-    <StaticRouter location={url}>
+    <StaticRouter location={url} basename={import.meta.env.BASE_URL}>
       <App />
     </StaticRouter>,
   )

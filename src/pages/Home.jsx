@@ -5,12 +5,10 @@ import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WaitlistForm from '../components/WaitlistForm'
 import { WatchShot } from '../components/WatchConcept'
+import { PHONE_H, PHONE_W, screens } from '../data/appScreens'
 import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
-
-const PHONE_W = 720
-const PHONE_H = 1564
 
 export default function Home() {
   const location = useLocation()
@@ -146,7 +144,7 @@ export default function Home() {
               <span>225 for 5</span>
             </div>
             <WatchShot
-              src="/screens/watch-home.webp"
+              src={screens.watchHome}
               alt="Apple Watch preview, in development: VoiceLift home with workouts this week, Start, and a mic control."
             />
             <p className="cap">Apple Watch preview, in development.</p>
@@ -323,7 +321,7 @@ export default function Home() {
                 <span className="k">01 · Start</span>
                 <div className="wz">
                   <WatchShot
-                    src="/screens/watch-home.webp"
+                    src={screens.watchHome}
                     alt="Apple Watch preview, in development: weekly workout bars, Start, and a mic control."
                     variant="beat"
                     loading="lazy"
@@ -339,7 +337,7 @@ export default function Home() {
                 <span className="k">02 · Rest timer</span>
                 <div className="wz">
                   <WatchShot
-                    src="/screens/watch-controls.webp"
+                    src={screens.watchControls}
                     alt="Apple Watch preview, in development: Controls with Add, a Rest 0:30 button, Today, and Settings."
                     variant="beat"
                     loading="lazy"
@@ -352,7 +350,7 @@ export default function Home() {
                 <span className="k">03 · Recovery</span>
                 <div className="wz">
                   <WatchShot
-                    src="/screens/watch-recovery.webp"
+                    src={screens.watchRecovery}
                     alt="Apple Watch preview, in development: Recovery list of muscle groups with freshness percentages."
                     variant="beat"
                     loading="lazy"
@@ -388,7 +386,8 @@ export default function Home() {
                 <div className="glow" aria-hidden="true" />
                 <img
                   className="ph"
-                  src="/screens/trends-muscle-groups.webp"
+                  data-screen="iphone-trends"
+                  src={screens.trendsMuscleGroups}
                   width={PHONE_W}
                   height={PHONE_H}
                   alt="VoiceLift iPhone TestFlight beta, Trends: muscle-group radar for the last 7 days."
@@ -396,7 +395,7 @@ export default function Home() {
                   decoding="async"
                 />
                 <WatchShot
-                  src="/screens/watch-recovery.webp"
+                  src={screens.watchRecovery}
                   alt="Apple Watch preview, in development: Recovery muscle-group bars."
                   loading="lazy"
                 />
@@ -404,42 +403,51 @@ export default function Home() {
             </div>
             <div className="three">
               <figure>
-                <img
-                  src="/screens/workout-home.webp"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="phone-shot">
+                  <img
+                    data-screen="iphone-workout"
+                    src={screens.workoutHome}
+                    width={PHONE_W}
+                    height={PHONE_H}
+                    alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <figcaption>
                   Workout
                   <span>Tap or Hold to Speak, plus recovery.</span>
                 </figcaption>
               </figure>
               <figure>
-                <img
-                  src="/screens/exercise-library.webp"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="phone-shot">
+                  <img
+                    data-screen="iphone-library"
+                    src={screens.exerciseLibrary}
+                    width={PHONE_W}
+                    height={PHONE_H}
+                    alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <figcaption>
                   Exercise library
                   <span>Search lifts by muscle or equipment.</span>
                 </figcaption>
               </figure>
               <figure>
-                <img
-                  src="/screens/feed.webp"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="phone-shot">
+                  <img
+                    data-screen="iphone-feed"
+                    src={screens.feed}
+                    width={PHONE_W}
+                    height={PHONE_H}
+                    alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <figcaption>
                   Feed
                   <span>Sessions, volume, and muscles worked.</span>
