@@ -11,7 +11,7 @@ function Bars() {
 
 const SCREENS = {
   say: {
-    label: 'Apple Watch screen from the TestFlight beta. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
+    label: 'VoiceLift on Apple Watch. You say 225 for 5 and it shows Bench Press, 225 pounds for 5 reps, with Edit and Log set.',
     body: (
       <>
         <div className="top">

@@ -6,7 +6,7 @@ import SiteHeader from '../components/SiteHeader'
 import TestFlightCta from '../components/TestFlightCta'
 import WaitlistForm from '../components/WaitlistForm'
 import PhoneShot from '../components/PhoneShot'
-import { WatchShot } from '../components/WatchConcept'
+import WatchConcept, { WatchShot } from '../components/WatchConcept'
 import { screens } from '../data/appScreens'
 import { useTestFlightUrl } from '../lib/testflight'
 import { getFeaturedPosts } from '../data/blogPosts'
@@ -153,11 +153,8 @@ export default function Home() {
               <b>YOU SAY</b>
               <span>225 for 5</span>
             </div>
-            <WatchShot
-              src={screens.watchHome}
-              alt="VoiceLift Apple Watch home from the TestFlight beta: workouts this week, Start, and a mic control."
-            />
-            <p className="cap">Apple Watch screen from the TestFlight beta.</p>
+            <WatchConcept screen="say" />
+            <p className="cap">Say the set on Apple Watch. Check it, then log it.</p>
           </div>
           <div className="strip" aria-label="What’s in the TestFlight beta">
             <div className="wrap">
