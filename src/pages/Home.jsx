@@ -4,13 +4,12 @@ import { hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WaitlistForm from '../components/WaitlistForm'
-import WatchConcept from '../components/WatchConcept'
+import PhoneShot from '../components/PhoneShot'
+import { WatchShot } from '../components/WatchConcept'
+import { screens } from '../data/appScreens'
 import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
-
-const PHONE_W = 828
-const PHONE_H = 1736
 
 export default function Home() {
   const location = useLocation()
@@ -145,8 +144,11 @@ export default function Home() {
               <b>YOU SAY</b>
               <span>225 for 5</span>
             </div>
-            <WatchConcept screen="say" />
-            <p className="cap">Watch preview. Not a screenshot of shipped software.</p>
+            <WatchShot
+              src={screens.watchHome}
+              alt="Apple Watch preview, in development: VoiceLift home with workouts this week, Start, and a mic control."
+            />
+            <p className="cap">Apple Watch preview, in development.</p>
           </div>
           <div className="strip" aria-label="What’s in development">
             <div className="wrap">
@@ -155,7 +157,7 @@ export default function Home() {
                 <span className="pill">In development</span>
               </div>
               <div className="it">
-                Rest timer &amp; haptics
+                Rest timer
                 <span className="pill">In development</span>
               </div>
             </div>
@@ -272,7 +274,7 @@ export default function Home() {
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Have Apple Watch apps</td>
                 </tr>
                 <tr>
-                  <th scope="row">Rest timer + haptics on wrist</th>
+                  <th scope="row">Rest timer on Watch</th>
                   <td className="vl" data-l="VoiceLift on Watch">
                     In development
                   </td>
@@ -313,35 +315,53 @@ export default function Home() {
               Say &ldquo;225 for 5.&rdquo; One tap to fix.
             </h2>
             <p className="lede">
-              Every Watch screen below is a preview. The Apple Watch app is in the works, not software you can install.
+              Every Watch screen below is a preview. The Apple Watch app is in development, not software you can install.
             </p>
             <div className="beats">
               <article className="beat">
-                <span className="k">01 · Voice log</span>
+                <span className="k">01 · Start</span>
                 <div className="wz">
-                  <WatchConcept screen="say" variant="beat" />
+                  <WatchShot
+                    src={screens.watchHome}
+                    alt="Apple Watch preview, in development: weekly workout bars, Start, and a mic control."
+                    variant="beat"
+                    loading="lazy"
+                  />
                 </div>
-                <h3>Say it</h3>
+                <h3>Start on the wrist</h3>
                 <p>
-                  You say &ldquo;225 for 5.&rdquo; Lift, weight, and reps land as one set. Check it, and use one tap to fix if
-                  something is wrong.
+                  Apple Watch preview, in development. Start a session from the watch. Voice logging on Watch is still in
+                  the works.
                 </p>
               </article>
               <article className="beat">
                 <span className="k">02 · Rest timer</span>
                 <div className="wz">
-                  <WatchConcept screen="rest" variant="beat" />
+                  <WatchShot
+                    src={screens.watchRestTimer}
+                    alt="VoiceLift Apple Watch preview, in development: rest timer counting down from 0:30 with 15 second adjust, Skip and Done."
+                    variant="beat"
+                    loading="lazy"
+                  />
                 </div>
-                <h3>Rest, with a haptic</h3>
-                <p>The timer starts when the set is logged and taps your wrist when it’s time to go again.</p>
+                <h3>Countdown after each set</h3>
+                <p>
+                  Apple Watch preview, in development. After a set, a countdown starts from your rest length.
+                  Adjust by 15 seconds either way, or tap Skip or Done.
+                </p>
               </article>
               <article className="beat">
-                <span className="k">03 · Apple Health</span>
+                <span className="k">03 · Recovery</span>
                 <div className="wz">
-                  <WatchConcept screen="summary" variant="beat" />
+                  <WatchShot
+                    src={screens.watchRecovery}
+                    alt="Apple Watch preview, in development: Recovery list of muscle groups with freshness percentages."
+                    variant="beat"
+                    loading="lazy"
+                  />
                 </div>
-                <h3>Saved to Apple Health</h3>
-                <p>Your session lands as an Apple Health workout. Sets sync to the iPhone app when it’s in range.</p>
+                <h3>Recovery on the wrist</h3>
+                <p>Apple Watch preview, in development. See which muscle groups are still fresh.</p>
               </article>
             </div>
           </div>
@@ -351,14 +371,15 @@ export default function Home() {
           <div className="wrap">
             <div className="ip-lock">
               <div>
-                <span className="pill redesign">Redesign preview</span>
+                <span className="pill redesign">TestFlight beta</span>
                 <h2 id="h-iphone">
                   The phone these sets
                   <br />
                   will sync to.
                 </h2>
                 <p className="lede">
-                  Listen, confirm with the muscles worked, then see it in your feed. Watch sync is in development.
+                  Workout home with Tap or Hold to Speak, the exercise library, then your feed. Watch sync is in
+                  development.
                 </p>
                 <div className="sync">
                   <span className="pill">Watch sync · In development</span>
@@ -367,65 +388,57 @@ export default function Home() {
               </div>
               <div className="lockup">
                 <div className="glow" aria-hidden="true" />
-                <img
-                  className="ph"
-                  src="/phone-trends.png"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="Redesign preview of the VoiceLift iPhone Trends screen: sample bench press history. Not an App Store build."
-                  loading="lazy"
-                  decoding="async"
+                <PhoneShot
+                  className="iphone--lockup"
+                  screen="iphone-trends"
+                  src={screens.trendsMuscleGroups}
+                  alt="VoiceLift iPhone TestFlight beta, Trends: muscle-group radar for the last 7 days."
                 />
-                <WatchConcept screen="summary" />
+                <WatchShot
+                  src={screens.watchRecovery}
+                  alt="Apple Watch preview, in development: Recovery muscle-group bars."
+                  loading="lazy"
+                />
               </div>
             </div>
             <div className="three">
               <figure>
-                <img
-                  src="/phone-listen.png"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="Redesign preview, Voice Listen: sample 225 lb × 5 with one thumb-zone mic. Not an App Store build."
-                  loading="lazy"
-                  decoding="async"
+                <PhoneShot
+                  screen="iphone-workout"
+                  src={screens.workoutHome}
+                  alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
                 />
                 <figcaption>
-                  Voice Listen
-                  <span>225 lb × 5, one thumb-zone mic.</span>
+                  Workout
+                  <span>Tap or Hold to Speak, plus recovery.</span>
                 </figcaption>
               </figure>
               <figure>
-                <img
-                  src="/phone-confirm.png"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="Redesign preview, Parsed Confirm: Barbell Bench Press 225 lb × 5 with chest, front delts, and triceps highlighted. Not an App Store build."
-                  loading="lazy"
-                  decoding="async"
+                <PhoneShot
+                  screen="iphone-library"
+                  src={screens.exerciseLibrary}
+                  alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
                 />
                 <figcaption>
-                  Confirm + muscles worked
-                  <span>Chest primary; front delts and triceps secondary.</span>
+                  Exercise library
+                  <span>Search lifts by muscle or equipment.</span>
                 </figcaption>
               </figure>
               <figure>
-                <img
-                  src="/phone-feed.png"
-                  width={PHONE_W}
-                  height={PHONE_H}
-                  alt="Redesign preview, Workout Feed: sample lifts and weekly volume. Not an App Store build."
-                  loading="lazy"
-                  decoding="async"
+                <PhoneShot
+                  screen="iphone-feed"
+                  src={screens.feed}
+                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper-body session with muscle maps."
                 />
                 <figcaption>
-                  Workout Feed
-                  <span>Today’s lifts and the week’s volume.</span>
+                  Feed
+                  <span>Sessions, volume, and muscles worked.</span>
                 </figcaption>
               </figure>
             </div>
             <p className="src center">
-              Redesign screens, sample data. Not yet in an App Store build. Muscle diagram geometry:
-              react-native-body-highlighter (MIT).
+              iPhone screens from the TestFlight beta. Apple Watch shots are a preview, in development. Muscle diagram
+              geometry: react-native-body-highlighter (MIT).
             </p>
           </div>
         </section>

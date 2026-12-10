@@ -421,7 +421,7 @@ a { color: inherit; }
   transform: scale(var(--z));
   transform-origin: top left;
 }
-.watch--beat { --z: 0.82; }
+.watch--beat { --z: 0.9; }
 .watch .band {
   position: absolute;
   left: 62px;
@@ -483,12 +483,32 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   border-radius: 64px;
-  padding: 26px 22px 22px;
+  padding: 28px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   color: #fff;
   text-align: left;
+}
+.scr--photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 20px 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.scr--photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 416 / 496;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  flex: none;
+  border-radius: 36px;
 }
 .scr .top { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; flex: none; }
 .scr .top b { color: var(--volt); }
@@ -497,7 +517,7 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
   min-height: 0;
 }
 .scr:has(.scr-mid) .act { margin-top: 0; flex: none; }
@@ -507,11 +527,11 @@ a { color: inherit; }
 .heard--next { justify-content: center; letter-spacing: 0.06em; font-size: 14px; color: #cfcfd4; }
 .q { font-size: 26px; font-weight: 700; line-height: 1.1; }
 .q--summary { font-size: 24px; }
-.wcard { background: var(--watch-card); border-radius: 18px; padding: 12px 14px; }
+.wcard { background: var(--watch-card); border-radius: 18px; padding: 16px 16px; }
 .wcard small { font-size: 13px; font-weight: 600; display: block; }
 .wcard .n { font-size: 30px; font-weight: 800; margin-top: 2px; white-space: nowrap; }
 .wcard .n em { font-size: 13px; color: #9a9a9f; font-style: normal; font-weight: 600; margin: 0 4px 0 2px; }
-.act { display: flex; gap: 8px; margin-top: auto; }
+.act { display: flex; gap: 10px; margin-top: auto; }
 .act span {
   flex: 1;
   padding: 10px 0;
@@ -598,7 +618,7 @@ a { color: inherit; }
   padding: 28px 24px 26px;
   text-align: center;
 }
-.beat .wz { height: 460px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.beat .wz { height: 500px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
 .beat .k { display: block; margin-bottom: 12px; }
 .beat h3 { font-size: 20px; margin-top: 10px; }
 .beat p { color: var(--muted); font-size: 15px; margin-top: 6px; }
@@ -606,18 +626,7 @@ a { color: inherit; }
 /* iphone */
 .vl-home #iphone { background: #0d0d0e; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .ip-lock { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.lockup { position: relative; height: 660px; }
-.lockup img.ph {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  width: 300px;
-  height: auto;
-  aspect-ratio: 828 / 1736;
-  object-fit: contain;
-  z-index: 1;
-  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.72));
-}
+.lockup { position: relative; height: 680px; }
 .lockup .watch {
   position: absolute;
   --z: 0.58;
@@ -642,13 +651,104 @@ a { color: inherit; }
 .sync { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
 .three figure { text-align: center; }
-.three img {
+.three .iphone {
   width: 100%;
-  max-width: 330px;
-  height: auto;
-  aspect-ratio: 828 / 1736;
+  max-width: 318px;
+  margin: 0 auto;
+}
+
+/* iPhone 16 Pro frame: dark titanium, thin bezel, no extra Dynamic Island */
+.iphone {
+  --ip-bezel: 7px;
+  --ip-radius: 48px;
+  --ip-screen-radius: 42px;
+  position: relative;
+  z-index: 1;
+}
+.iphone-fit {
+  position: relative;
+  padding: 0 9px;
+}
+.iphone-case {
+  position: relative;
+  border-radius: var(--ip-radius);
+  padding: var(--ip-bezel);
+  background:
+    linear-gradient(145deg, #7a7a82 0%, #3c3c42 18%, #161618 46%, #2a2a30 72%, #4a4a52 100%);
+  box-shadow:
+    0 0 0 1px rgba(232, 255, 71, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 28px 70px rgba(0, 0, 0, 0.85);
+}
+.iphone-bezel {
+  pointer-events: none;
+  position: absolute;
+  inset: 3px;
+  border-radius: calc(var(--ip-radius) - 3px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 8px 10px rgba(255, 255, 255, 0.05);
+}
+.iphone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ip-screen-radius);
+  background: #000;
+  box-shadow: inset 0 0 0 1.5px #050505;
+  aspect-ratio: 720 / 1564;
+}
+.iphone-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 24px 40px #000);
+  object-position: center top;
+  border-radius: inherit;
+}
+.iphone-action,
+.iphone-vol,
+.iphone-power {
+  position: absolute;
+  z-index: 2;
+  background: linear-gradient(180deg, #6a6a72, #2a2a30 40%, #1a1a1e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.iphone-action {
+  left: 1px;
+  top: 14%;
+  width: 5px;
+  height: 22px;
+  border-radius: 2px 0 0 2px;
+}
+.iphone-vol {
+  left: 1px;
+  width: 5px;
+  height: 32px;
+  border-radius: 2px 0 0 2px;
+}
+.iphone-vol-up { top: 24%; }
+.iphone-vol-down { top: 32.5%; }
+.iphone-power {
+  right: 1px;
+  top: 26%;
+  width: 5px;
+  height: 56px;
+  border-radius: 0 2px 2px 0;
+}
+.lockup .iphone--lockup {
+  --ip-bezel: 6px;
+  --ip-radius: 44px;
+  --ip-screen-radius: 38px;
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  width: 292px;
+  z-index: 1;
 }
 .three figcaption { margin-top: 14px; font-weight: 700; font-size: 17px; }
 .three figcaption span { display: block; color: var(--muted); font-weight: 500; font-size: 14px; margin-top: 3px; }
@@ -897,18 +997,26 @@ a { color: inherit; }
   .tl,
   .steps,
   .faq { grid-template-columns: 1fr; gap: 16px; }
-  .beat .wz { height: 450px; }
+  .beat .wz { height: 490px; }
   .ip-lock,
   .priv { grid-template-columns: 1fr; gap: 24px; }
-  .lockup { height: 500px; }
-  .lockup img.ph { width: 220px; right: 0; bottom: 0; }
+  .vl-home #iphone { padding-bottom: 96px; }
+  .lockup { height: 560px; }
+  .lockup .iphone--lockup {
+    --ip-bezel: 5px;
+    --ip-radius: 32px;
+    --ip-screen-radius: 26px;
+    width: 214px;
+    right: 0;
+    bottom: 0;
+  }
   .lockup .watch {
     --z: 0.42;
     right: calc(452px * var(--z));
     bottom: 0;
   }
   .lockup .glow { width: 340px; height: 340px; right: 0; left: auto; bottom: 20px; }
-  .three img { max-width: 250px; }
+  .three .iphone { max-width: 260px; }
   .wl { padding: 32px 20px; border-radius: 20px; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; }
   .footer-col { align-items: flex-start; }

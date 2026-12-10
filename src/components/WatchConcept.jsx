@@ -84,6 +84,20 @@ const SCREENS = {
   },
 }
 
+function WatchChrome({ children, photo = false, 'aria-hidden': ariaHidden }) {
+  return (
+    <div className="watch-chrome" aria-hidden={ariaHidden || undefined}>
+      <div className="band t" aria-hidden="true" />
+      <div className="band b" aria-hidden="true" />
+      <div className="case">
+        <div className="crown" aria-hidden="true" />
+        <div className="sidebtn" aria-hidden="true" />
+        <div className={photo ? 'scr scr--photo' : 'scr'}>{children}</div>
+      </div>
+    </div>
+  )
+}
+
 export default function WatchConcept({ screen = 'say', variant = '' }) {
   const spec = SCREENS[screen]
   const className = variant === 'beat' ? 'watch watch--beat' : 'watch'
@@ -94,15 +108,30 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
         <div className="badge">
           <span>Watch preview</span>
         </div>
-        <div className="watch-chrome" aria-hidden="true">
-          <div className="band t" />
-          <div className="band b" />
-          <div className="case">
-            <div className="crown" />
-            <div className="sidebtn" />
-            <div className="scr">{spec.body}</div>
-          </div>
+        <WatchChrome aria-hidden="true">{spec.body}</WatchChrome>
+      </div>
+    </div>
+  )
+}
+
+export function WatchShot({ src, alt, variant = '', loading }) {
+  const className = variant === 'beat' ? 'watch watch--beat' : 'watch'
+  return (
+    <div className={className}>
+      <div className="watch-fit">
+        <div className="badge">
+          <span>Watch preview</span>
         </div>
+        <WatchChrome photo>
+          <img
+            src={src}
+            width={416}
+            height={496}
+            alt={alt}
+            loading={loading}
+            decoding="async"
+          />
+        </WatchChrome>
       </div>
     </div>
   )
