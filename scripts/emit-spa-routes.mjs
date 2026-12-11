@@ -236,10 +236,24 @@ const rss = rssXml(blogPosts)
 writeFileSync(join(dist, 'rss.xml'), rss)
 writeFileSync(join(root, 'public', 'rss.xml'), rss)
 
-const required = ['404.html', 'privacy/index.html', 'blog/index.html', 'favicon.ico', 'og-image.png', 'sitemap.xml', 'rss.xml']
+const required = [
+  '404.html',
+  'privacy/index.html',
+  'blog/index.html',
+  'favicon.ico',
+  'og-image.png',
+  'sitemap.xml',
+  'rss.xml',
+  // Static MCP OAuth consent page from public/oauth/consent.html (not a SPA route; keep out of sitemap).
+  'oauth/consent.html',
+]
 for (const post of blogPosts) required.push(join('blog', post.slug, 'index.html'))
 for (const relativePath of required) {
   readFileSync(join(dist, relativePath))
+}
+
+if (sitemap.includes('/oauth/consent')) {
+  throw new Error('sitemap.xml must not include /oauth/consent')
 }
 
 console.log(`Wrote dist/404.html, dist/blog/index.html, and ${blogPosts.length} post pages`)
