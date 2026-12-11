@@ -292,6 +292,14 @@ export default function Home() {
                   <td data-l="Motra">Yes, core feature</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
                 </tr>
+                <tr>
+                  <th scope="row">Create workout templates from your AI</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    <span className="pill plan">Planned · On the roadmap</span>
+                  </td>
+                  <td data-l="Motra">No</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
+                </tr>
               </tbody>
             </table>
             <p className="src">
@@ -566,6 +574,13 @@ export default function Home() {
                 <dd>
                   Not in the current beta. You say or pick the lift today, and automatic exercise detection is on the
                   roadmap.
+                </dd>
+              </div>
+              <div>
+                <dt>Can my AI create workout templates?</dt>
+                <dd>
+                  Not in the current beta. VoiceLift MCP is read only today, and creating workout templates from your AI
+                  is on the roadmap.
                 </dd>
               </div>
               <div>

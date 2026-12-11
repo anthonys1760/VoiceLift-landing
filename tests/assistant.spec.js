@@ -64,11 +64,12 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('.lede .assist-brand')).toHaveText('VoiceLift MCP')
   await expect(section.locator('.lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
   await expect(section.locator('.lede .assist-brand')).toHaveCSS('font-weight', '700')
+  await expect(section.locator('.lede')).toContainText('MCP is read only today.')
   await expect(section.locator('.lede')).toContainText(
-    'Logging sets and building templates from your AI is on the roadmap.',
+    'Creating workout templates from your AI is on the roadmap.',
   )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
-    'Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.',
+    'Read only for now: it answers questions today over OAuth 2.1. Creating workout templates from your AI is on the roadmap.',
   )
   await expect(section.locator('#assistant-form')).toHaveCount(0)
   await expect(section.locator('.assist-code').first()).toHaveText(MCP_URL)
