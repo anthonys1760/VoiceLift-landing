@@ -662,7 +662,7 @@ html.tf-banner-off .tf-banner { display: none; }
 
 /* beats */
 .vl-home #watch { padding-top: 0; }
-.beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+.beats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
 .beat {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1119,6 +1119,7 @@ html.tf-banner-off .tf-banner { display: none; }
     justify-content: stretch;
   }
   .strip .it { width: auto; min-width: 0; }
+  .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
