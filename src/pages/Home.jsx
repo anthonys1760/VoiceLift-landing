@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import TestFlightCta from '../components/TestFlightCta'
 import WaitlistForm from '../components/WaitlistForm'
+import AssistantSection from '../components/AssistantSection'
 import PhoneShot from '../components/PhoneShot'
 import WatchConcept, { WatchShot } from '../components/WatchConcept'
 import { screens } from '../data/appScreens'
@@ -82,7 +83,7 @@ export default function Home() {
       },
       { threshold: 0.5 },
     )
-    for (const name of ['familiar', 'founder', 'compare', 'watch', 'iphone', 'motra', 'faq']) {
+    for (const name of ['familiar', 'founder', 'compare', 'watch', 'iphone', 'assistant', 'motra', 'faq']) {
       const el = document.getElementById(name)
       if (el) observer.observe(el)
     }
@@ -447,6 +448,8 @@ export default function Home() {
             </p>
           </div>
         </section>
+
+        <AssistantSection variant={variant} />
 
         <section id="motra" data-section="motra" aria-labelledby="h-motra">
           <div className="wrap">
