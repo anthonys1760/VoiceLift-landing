@@ -831,7 +831,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 48px;
-  align-items: start;
+  align-items: center;
   width: 100%;
 }
 .assist-copy .pill {
@@ -876,9 +876,11 @@ a { color: inherit; }
 .assist-proof {
   list-style: none;
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 28px;
-  max-width: 520px;
+  width: 100%;
+  max-width: none;
 }
 .assist-proof li {
   display: grid;
@@ -1157,7 +1159,12 @@ a { color: inherit; }
   .assist .lede { order: 3; }
   .assist-supported { order: 4; max-width: none; }
   .assist-mock { order: 5; }
-  .assist-proof { order: 6; max-width: none; }
+  .assist-proof {
+    order: 6;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
   .assist-cta { order: 7; max-width: 100%; margin-top: 0; }
   .assist-setup {
     display: grid;

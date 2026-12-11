@@ -144,24 +144,37 @@ test('assistant section is two columns on desktop and stacked in spec order on m
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
-  const desktop = await page.locator('#assistant .assist-main').evaluate((el) => {
-    const copy = el.querySelector('.assist-copy').getBoundingClientRect()
-    const mock = el.querySelector('.assist-mock').getBoundingClientRect()
-    const setup = document.querySelector('#assistant .assist-setup').getBoundingClientRect()
+  const desktop = await page.locator('#assistant').evaluate((section) => {
+    const copy = section.querySelector('.assist-copy').getBoundingClientRect()
+    const mock = section.querySelector('.assist-mock').getBoundingClientRect()
+    const proof = section.querySelector('.assist-proof').getBoundingClientRect()
+    const items = [...section.querySelectorAll('.assist-proof li')].map((el) => el.getBoundingClientRect())
+    const setup = section.querySelector('.assist-setup').getBoundingClientRect()
     return {
       copyX: copy.x,
       mockX: mock.x,
-      copyY: copy.y,
-      mockY: mock.y,
+      copyMidY: (copy.top + copy.bottom) / 2,
+      mockMidY: (mock.top + mock.bottom) / 2,
       copyBottom: copy.bottom,
+      mockBottom: mock.bottom,
+      proofTop: proof.top,
+      proofLeft: proof.x,
+      itemXs: items.map((box) => box.x),
+      itemYs: items.map((box) => box.y),
       setupTop: setup.top,
       setupLeft: setup.x,
       copyLeft: copy.x,
     }
   })
   expect(desktop.mockX).toBeGreaterThan(desktop.copyX)
-  expect(Math.abs(desktop.copyY - desktop.mockY)).toBeLessThan(8)
-  expect(desktop.setupTop).toBeGreaterThan(desktop.copyBottom)
+  expect(Math.abs(desktop.copyMidY - desktop.mockMidY)).toBeLessThan(8)
+  expect(desktop.proofTop).toBeGreaterThan(desktop.copyBottom)
+  expect(desktop.proofTop).toBeGreaterThan(desktop.mockBottom)
+  expect(desktop.itemXs[1]).toBeGreaterThan(desktop.itemXs[0])
+  expect(desktop.itemXs[2]).toBeGreaterThan(desktop.itemXs[1])
+  expect(Math.abs(desktop.itemYs[0] - desktop.itemYs[1])).toBeLessThan(8)
+  expect(Math.abs(desktop.itemYs[1] - desktop.itemYs[2])).toBeLessThan(8)
+  expect(desktop.setupTop).toBeGreaterThan(desktop.proofTop)
   expect(Math.abs(desktop.setupLeft - desktop.copyLeft)).toBeLessThan(2)
 
   await page.setViewportSize({ width: 390, height: 844 })

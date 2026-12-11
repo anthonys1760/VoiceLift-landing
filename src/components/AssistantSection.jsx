@@ -310,23 +310,23 @@ export default function AssistantSection() {
                 ))}
               </ul>
             </div>
-            <ul className="assist-proof">
-              <li>
-                <LockIcon />
-                <span>Private to you: you sign in, and it only sees your own workouts.</span>
-              </li>
-              <li>
-                <EyeIcon />
-                <span>Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.</span>
-              </li>
-              <li>
-                <CheckIcon />
-                <span>Live now: connect Claude, Grok Bot, or another OAuth 2.1 MCP client in a few steps.</span>
-              </li>
-            </ul>
           </div>
           <MockExchange />
         </div>
+        <ul className="assist-proof">
+          <li>
+            <LockIcon />
+            <span>Private to you: you sign in, and it only sees your own workouts.</span>
+          </li>
+          <li>
+            <EyeIcon />
+            <span>Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.</span>
+          </li>
+          <li>
+            <CheckIcon />
+            <span>Live now: connect Claude, Grok Bot, or another OAuth 2.1 MCP client in a few steps.</span>
+          </li>
+        </ul>
         <div className="assist-cta">
           <ClaudeSetup />
           <p className="src">VoiceLift is not affiliated with Anthropic or xAI.</p>
