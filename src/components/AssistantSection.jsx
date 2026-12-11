@@ -113,11 +113,7 @@ function MockExchange() {
 
 function InlineCode({ children, block = false }) {
   if (block) {
-    return (
-      <span className="assist-code-wrap">
-        <code className="assist-code assist-code--block">{children}</code>
-      </span>
-    )
+    return <code className="assist-code assist-code--block">{children}</code>
   }
   return <code className="assist-code assist-code--inline">{children}</code>
 }
@@ -176,13 +172,18 @@ function CopyField({ label, value, id }) {
         {label}
       </p>
       <div className="assist-copy-box">
-        <span className="assist-code-wrap">
-          <code className="assist-code" aria-labelledby={id}>
-            {value}
-          </code>
-        </span>
+        <code className="assist-code assist-code--url" aria-labelledby={id}>
+          {value}
+        </code>
         <button type="button" className="assist-copy-btn" onClick={onCopy} aria-live="polite">
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? (
+            'Copied'
+          ) : (
+            <>
+              <span className="assist-copy-short">Copy</span>
+              <span className="assist-copy-long">Copy server URL</span>
+            </>
+          )}
         </button>
       </div>
     </div>
@@ -197,9 +198,7 @@ function SetupPanel({ tab }) {
         <li>
           Click Add custom connector and name it <InlineCode>VoiceLift</InlineCode>.
         </li>
-        <li>
-          Paste <InlineCode block>{MCP_SERVER_URL}</InlineCode> as the remote MCP server URL.
-        </li>
+        <li>Paste the server URL from above as the remote MCP server URL.</li>
         <li>Leave OAuth Client ID and Secret blank, click Add, then click Connect.</li>
         <li>
           Sign in with your VoiceLift account and approve read only access on <InlineCode>voicelift.app</InlineCode>.
@@ -223,7 +222,7 @@ function SetupPanel({ tab }) {
     return (
       <ol className="assist-steps">
         <li>
-          Paste <InlineCode block>{MCP_SERVER_URL}</InlineCode> in any Grok Bot chat and ask your bot to add VoiceLift MCP.
+          Paste the server URL from above in any Grok Bot chat and ask your bot to add VoiceLift MCP.
         </li>
         <li>
           Confirm adding the server, then sign in on the connect card through <InlineCode>voicelift.app</InlineCode>.
@@ -234,9 +233,7 @@ function SetupPanel({ tab }) {
   }
   return (
     <ol className="assist-steps">
-      <li>
-        Add <InlineCode block>{MCP_SERVER_URL}</InlineCode> as a remote HTTP MCP server.
-      </li>
+        <li>Add the server URL from above as a remote HTTP MCP server.</li>
       <li>
         Sign in through OAuth 2.1 (Dynamic Client Registration is enabled, so no Client ID or Secret is required).
       </li>
@@ -249,38 +246,41 @@ function ClaudeSetup() {
 
   return (
     <div className="assist-setup">
-      <h3 className="assist-setup-title">Connect to Claude, Grok Bot, or any MCP client</h3>
-      <CopyField id="mcp-server-url-label" label="Server URL" value={MCP_SERVER_URL} />
+      <div className="assist-setup-lead">
+        <h3 className="assist-setup-title">Connect to Claude, Grok Bot, or any MCP client</h3>
+        <CopyField id="mcp-server-url-label" label="Server URL" value={MCP_SERVER_URL} />
+      </div>
+      <div className="assist-setup-guide">
+        <div className="assist-tabs" role="tablist" aria-label="Setup instructions">
+          {SETUP_TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={item.tabId}
+              aria-selected={tab === item.id}
+              aria-controls={item.panelId}
+              className={tab === item.id ? 'is-on' : undefined}
+              onClick={() => setTab(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
-      <div className="assist-tabs" role="tablist" aria-label="Setup instructions">
         {SETUP_TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={item.tabId}
-            aria-selected={tab === item.id}
-            aria-controls={item.panelId}
-            className={tab === item.id ? 'is-on' : undefined}
-            onClick={() => setTab(item.id)}
+          <div
+            key={item.panelId}
+            className="assist-panel"
+            role="tabpanel"
+            id={item.panelId}
+            aria-labelledby={item.tabId}
+            hidden={tab !== item.id}
           >
-            {item.label}
-          </button>
+            <SetupPanel tab={item.id} />
+          </div>
         ))}
       </div>
-
-      {SETUP_TABS.map((item) => (
-        <div
-          key={item.panelId}
-          className="assist-panel"
-          role="tabpanel"
-          id={item.panelId}
-          aria-labelledby={item.tabId}
-          hidden={tab !== item.id}
-        >
-          <SetupPanel tab={item.id} />
-        </div>
-      ))}
     </div>
   )
 }
@@ -289,46 +289,48 @@ export default function AssistantSection() {
   return (
     <section id="assistant" data-section="assistant" aria-labelledby="h-assistant">
       <div className="wrap assist">
-        <div className="assist-copy">
-          <span className="pill">Live now</span>
-          <h2 id="h-assistant">Ask your AI about your lifts.</h2>
-          <p className="lede">
-            Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
-            client, then ask about your training in plain words. It reads your real logged sets and answers from them.
-            Logging sets and building templates from your AI is on the roadmap.
-          </p>
-          <div className="assist-supported">
-            <p className="assist-supported-label" id="assist-supported-label">
-              Supported AI assistants
+        <div className="assist-main">
+          <div className="assist-copy">
+            <span className="pill">Live now</span>
+            <h2 id="h-assistant">Ask your AI about your lifts.</h2>
+            <p className="lede">
+              Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
+              client, then ask about your training in plain words. It reads your real logged sets and answers from them.
+              Logging sets and building templates from your AI is on the roadmap.
             </p>
-            <ul className="assist-chips" aria-labelledby="assist-supported-label">
-              {SUPPORTED_ASSISTANTS.map((name) => (
-                <li key={name}>
-                  <span className="assist-chip">{name}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="assist-supported">
+              <p className="assist-supported-label" id="assist-supported-label">
+                Supported AI assistants
+              </p>
+              <ul className="assist-chips" aria-labelledby="assist-supported-label">
+                {SUPPORTED_ASSISTANTS.map((name) => (
+                  <li key={name}>
+                    <span className="assist-chip">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <ul className="assist-proof">
-            <li>
-              <LockIcon />
-              <span>Private to you: you sign in, and it only sees your own workouts.</span>
-            </li>
-            <li>
-              <EyeIcon />
-              <span>Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.</span>
-            </li>
-            <li>
-              <CheckIcon />
-              <span>Live now: connect Claude, Grok Bot, or another OAuth 2.1 MCP client in a few steps.</span>
-            </li>
-          </ul>
-          <div className="assist-cta">
-            <ClaudeSetup />
-            <p className="src">VoiceLift is not affiliated with Anthropic or xAI.</p>
-          </div>
+          <MockExchange />
         </div>
-        <MockExchange />
+        <ul className="assist-proof">
+          <li>
+            <LockIcon />
+            <span>Private to you: you sign in, and it only sees your own workouts.</span>
+          </li>
+          <li>
+            <EyeIcon />
+            <span>Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.</span>
+          </li>
+          <li>
+            <CheckIcon />
+            <span>Live now: connect Claude, Grok Bot, or another OAuth 2.1 MCP client in a few steps.</span>
+          </li>
+        </ul>
+        <div className="assist-cta">
+          <ClaudeSetup />
+          <p className="src">VoiceLift is not affiliated with Anthropic or xAI.</p>
+        </div>
       </div>
     </section>
   )
