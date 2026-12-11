@@ -37,7 +37,7 @@ export default function Home() {
       if (!el || cancelled) return true
       el.scrollIntoView()
       const top = el.getBoundingClientRect().top
-      return top >= 0 && top < 160
+      return top >= 0 && top < 220
     }
     const tick = () => {
       if (cancelled) return
@@ -449,7 +449,7 @@ export default function Home() {
           </div>
         </section>
 
-        <AssistantSection variant={variant} />
+        <AssistantSection />
 
         <section id="motra" data-section="motra" aria-labelledby="h-motra">
           <div className="wrap">

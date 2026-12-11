@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-const FORMSPREE_URL = 'https://formspree.io/f/mqpbzldn'
+const MCP_URL = 'https://bucklibqqypatjhvwcjr.supabase.co/functions/v1/mcp'
+const CLAUDE_CODE_CMD = `claude mcp add --transport http voicelift ${MCP_URL}`
 
 async function stubAnalytics(page) {
   await page.route('https://www.googletagmanager.com/**', (route) =>
@@ -8,29 +9,40 @@ async function stubAnalytics(page) {
   )
 }
 
-async function mockFormspree(page) {
-  const requests = []
-  await page.route('https://formspree.io/**', async (route) => {
-    const request = route.request()
-    requests.push({
-      url: request.url().split('?')[0],
-      method: request.method(),
-      body: request.postDataJSON(),
-    })
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ ok: true }),
-    })
-  })
-  return requests
+async function pageOverflowsX(page) {
+  return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
 }
 
 test.beforeEach(async ({ page }) => {
   await stubAnalytics(page)
 })
 
-test('assistant section sits between phone and Motra and uses exact copy', async ({ page }) => {
+test('top announcement banner is visible and links to the assistant section', async ({ page }) => {
+  await page.goto('/')
+  const banner = page.locator('.mcp-banner')
+  await expect(banner).toBeVisible()
+  await expect(banner.locator('.pill')).toHaveText('Live')
+  await expect(banner).toContainText(
+    'VoiceLift MCP is live. Connect your training history to Claude, Grok Bot, or any OAuth 2.1 MCP client.',
+  )
+  const cta = banner.getByRole('link', { name: 'Connect now' })
+  await expect(cta).toHaveAttribute('href', /#assistant$/)
+
+  await cta.click()
+  await expect.poll(async () => page.evaluate(() => window.location.hash)).toBe('#assistant')
+  const assistant = page.locator('#assistant')
+  await expect(assistant).toBeInViewport()
+  const overlap = await page.evaluate(() => {
+    const chrome = document.querySelector('.site-chrome')
+    const section = document.getElementById('assistant')
+    const c = chrome.getBoundingClientRect()
+    const s = section.getBoundingClientRect()
+    return s.top < c.bottom - 1
+  })
+  expect(overlap).toBe(false)
+})
+
+test('assistant section sits between phone and Motra and uses live copy', async ({ page }) => {
   await page.goto('/')
   const order = await page.evaluate(() => {
     const sections = [...document.querySelectorAll('main > section, main > header')]
@@ -41,44 +53,85 @@ test('assistant section sits between phone and Motra and uses exact copy', async
   expect(order.indexOf('motra')).toBe(order.indexOf('assistant') + 1)
 
   const section = page.locator('#assistant')
-  await expect(section.locator('.pill')).toHaveText('Coming soon')
+  await expect(section.locator('.pill')).toHaveText('Live now')
+  await expect(section).not.toContainText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
   await expect(section.locator('.lede')).toContainText('VoiceLift MCP')
   await expect(section.locator('.lede .assist-brand')).toHaveText('VoiceLift MCP')
   await expect(section.locator('.lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
+  await expect(section.locator('.lede .assist-brand')).toHaveCSS('font-weight', '700')
   await expect(section.locator('.lede')).toContainText(
     'Logging sets and building templates from your AI is on the roadmap.',
   )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
-    'Read only for now: it answers questions today. Write access is on the roadmap.',
+    'Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.',
   )
-  await expect(section.locator('#assistant-form button[type="submit"]')).toHaveText('Get notified.')
-  await expect(section.locator('.fine')).toHaveText(
-    'Email only. One note when the AI connection opens up. No spam.',
-  )
-  await expect(section.locator('.src')).toHaveText(
-    'In development. VoiceLift is not affiliated with Anthropic.',
-  )
+  await expect(section.locator('#assistant-form')).toHaveCount(0)
+  await expect(section.locator('.assist-code').first()).toHaveText(MCP_URL)
+  await expect(section.locator('.src')).toHaveText('VoiceLift is not affiliated with Anthropic or xAI.')
   await expect(page.locator('.nl a[href="/#assistant"]')).toHaveText('AI assistant')
 })
 
-test('assistant waitlist form posts to Formspree with an assistant source tag', async ({ page }) => {
-  const requests = await mockFormspree(page)
+test('assistant section lists supported AI assistants without claiming ChatGPT', async ({ page }) => {
   await page.goto('/')
-  const form = page.locator('#assistant-form')
-  await form.locator('input[name="email"]').fill('assistant@example.com')
-  await form.locator('button[type="submit"]').click()
+  const section = page.locator('#assistant')
+  await expect(section.locator('.assist-supported-label')).toHaveText('Supported AI assistants')
+  await expect(section.locator('.assist-chips .assist-chip')).toHaveText([
+    'Claude.ai',
+    'Claude Desktop',
+    'Claude Code',
+    'Grok Bot',
+    'Any OAuth 2.1 MCP client',
+  ])
+  await expect(section).not.toContainText('ChatGPT')
+})
 
-  await expect(page.locator('#assistant .success-panel')).toContainText('You’re on the list.')
-  expect(requests).toHaveLength(1)
-  expect(requests[0].url).toBe(FORMSPREE_URL)
-  expect(requests[0].method).toBe('POST')
-  expect(requests[0].body).toMatchObject({
-    email: 'assistant@example.com',
-    location: 'assistant',
-    source: 'assistant',
-    form_location: 'assistant',
-  })
+test('assistant copy button copies the MCP URL and shows Copied', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#assistant')
+  const copyBtn = section.locator('.assist-copy-btn')
+  await expect(copyBtn).toHaveText('Copy')
+  await copyBtn.click()
+  await expect(copyBtn).toHaveText('Copied')
+  await expect(copyBtn).toHaveText('Copy', { timeout: 4000 })
+})
+
+test('assistant setup tabs switch Claude, Grok Bot, and other MCP client steps', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#assistant')
+  const desktop = section.locator('#panel-claude-desktop')
+  const code = section.locator('#panel-claude-code')
+  const grok = section.locator('#panel-grok-bot')
+  const other = section.locator('#panel-other-mcp')
+
+  await expect(section.getByRole('tab', { name: 'Claude.ai & Desktop' })).toHaveAttribute('aria-selected', 'true')
+  await expect(desktop).toBeVisible()
+  await expect(desktop).toContainText('Open Settings and go to Connectors.')
+  await expect(desktop.locator('code').nth(1)).toHaveText(MCP_URL)
+  await expect(code).toBeHidden()
+  await expect(grok).toBeHidden()
+  await expect(other).toBeHidden()
+
+  await section.getByRole('tab', { name: 'Claude Code' }).click()
+  await expect(code).toBeVisible()
+  await expect(desktop).toBeHidden()
+  await expect(code.locator('code').first()).toHaveText(CLAUDE_CODE_CMD)
+  await expect(code).toContainText('Run /mcp inside Claude Code and approve access in your browser.')
+
+  await section.getByRole('tab', { name: 'Grok Bot' }).click()
+  await expect(grok).toBeVisible()
+  await expect(code).toBeHidden()
+  await expect(grok.locator('code').first()).toHaveText(MCP_URL)
+  await expect(grok).toContainText('ask your bot to add VoiceLift MCP')
+  await expect(grok).toContainText('Your VoiceLift tools are now available across your bots.')
+
+  await section.getByRole('tab', { name: 'Other MCP clients' }).click()
+  await expect(other).toBeVisible()
+  await expect(grok).toBeHidden()
+  await expect(other.locator('code').first()).toHaveText(MCP_URL)
+  await expect(other).toContainText(
+    'Sign in through OAuth 2.1 (Dynamic Client Registration is enabled, so no Client ID or Secret is required).',
+  )
 })
 
 test('assistant section is two columns on desktop and stacked in spec order on mobile', async ({
@@ -90,7 +143,6 @@ test('assistant section is two columns on desktop and stacked in spec order on m
     const copy = el.querySelector('.assist-copy').getBoundingClientRect()
     const mock = el.querySelector('.assist-mock').getBoundingClientRect()
     return {
-      columns: getComputedStyle(el).gridTemplateColumns,
       copyX: copy.x,
       mockX: mock.x,
       copyY: copy.y,
@@ -107,6 +159,7 @@ test('assistant section is two columns on desktop and stacked in spec order on m
       pill: pick('.pill'),
       h2: pick('h2'),
       body: pick('.lede'),
+      supported: pick('.assist-supported'),
       mock: pick('.assist-mock'),
       proof: pick('.assist-proof'),
       cta: pick('.assist-cta'),
@@ -114,29 +167,10 @@ test('assistant section is two columns on desktop and stacked in spec order on m
   })
   expect(tops.pill).toBeLessThan(tops.h2)
   expect(tops.h2).toBeLessThan(tops.body)
-  expect(tops.body).toBeLessThan(tops.mock)
+  expect(tops.body).toBeLessThan(tops.supported)
+  expect(tops.supported).toBeLessThan(tops.mock)
   expect(tops.mock).toBeLessThan(tops.proof)
   expect(tops.proof).toBeLessThan(tops.cta)
-
-  const formMetrics = await page.locator('#assistant .form').evaluate((el) => {
-    const input = el.querySelector('input.in').getBoundingClientRect()
-    const btn = el.querySelector('.btn').getBoundingClientRect()
-    const form = el.getBoundingClientRect()
-    const cs = getComputedStyle(el)
-    return {
-      flexDirection: cs.flexDirection,
-      formHeight: form.height,
-      inputHeight: input.height,
-      buttonHeight: btn.height,
-      inputX: input.x,
-      buttonX: btn.x,
-    }
-  })
-  expect(formMetrics.flexDirection).toBe('row')
-  expect(formMetrics.buttonX).toBeGreaterThan(formMetrics.inputX)
-  expect(formMetrics.inputHeight).toBeGreaterThanOrEqual(40)
-  expect(formMetrics.buttonHeight).toBeGreaterThanOrEqual(40)
-  expect(Math.abs(formMetrics.inputHeight - formMetrics.buttonHeight)).toBeLessThanOrEqual(8)
 })
 
 test('assistant mock card is decorative HTML with an accessible label', async ({ page }) => {
@@ -149,4 +183,15 @@ test('assistant mock card is decorative HTML with an accessible label', async ({
   )
   await expect(mock.locator('.assist-card')).toHaveAttribute('aria-hidden', 'true')
   await expect(page.locator('#assistant')).not.toContainText('ChatGPT')
+})
+
+test('landing page has no horizontal overflow on desktop and mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  expect(await pageOverflowsX(page)).toBe(false)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await pageOverflowsX(page)).toBe(false)
+  const bannerBox = await page.locator('.mcp-banner').boundingBox()
+  expect(bannerBox.width).toBeLessThanOrEqual(390)
 })

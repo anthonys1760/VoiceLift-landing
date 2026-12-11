@@ -31,8 +31,7 @@ export default function Privacy() {
               referred you
             </li>
             <li>
-              Where you submitted from (hero, AI assistant section, or bottom), plus a landing_variant label for this
-              page
+              Where you submitted from (hero or bottom), plus a landing_variant label for this page
             </li>
             <li>
               A hidden honeypot field (labeled company website) used only to catch spam bots; humans leave it blank
