@@ -834,7 +834,12 @@ a { color: inherit; }
   align-items: start;
   width: 100%;
 }
-.assist-copy .pill { margin-bottom: 4px; }
+.assist-copy .pill {
+  margin-bottom: 4px;
+  width: fit-content;
+  align-self: flex-start;
+  justify-self: start;
+}
 .assist-copy h2 { margin-top: 16px; }
 .assist-brand {
   color: var(--volt);
@@ -1142,7 +1147,12 @@ a { color: inherit; }
   .assist-copy {
     display: contents;
   }
-  .assist .pill { order: 1; }
+  .assist .pill {
+    order: 1;
+    width: fit-content;
+    align-self: flex-start;
+    justify-self: start;
+  }
   .assist h2 { order: 2; }
   .assist .lede { order: 3; }
   .assist-supported { order: 4; max-width: none; }

@@ -183,6 +183,9 @@ test('assistant section is two columns on desktop and stacked in spec order on m
   expect(tops.supported).toBeLessThan(tops.mock)
   expect(tops.mock).toBeLessThan(tops.proof)
   expect(tops.proof).toBeLessThan(tops.cta)
+
+  const pillBox = await page.locator('#assistant .pill').boundingBox()
+  expect(pillBox.width).toBeLessThan(200)
 })
 
 test('assistant mock card is decorative HTML with an accessible label', async ({ page }) => {
