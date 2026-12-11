@@ -805,6 +805,10 @@ a { color: inherit; }
   max-width: 100%;
   box-sizing: border-box;
 }
+#assistant .wrap,
+#assistant .assist {
+  max-width: var(--container);
+}
 .assist {
   display: flex;
   flex-direction: column;
