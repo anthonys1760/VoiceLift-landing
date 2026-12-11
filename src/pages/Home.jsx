@@ -157,18 +157,6 @@ export default function Home() {
             <WatchConcept screen="say" />
             <p className="cap">Say the set on Apple Watch. Check it, then log it.</p>
           </div>
-          <div className="strip" aria-label="What’s in the TestFlight beta">
-            <div className="wrap">
-              <div className="it">
-                Voice + weight &amp; reps
-                <span className="pill">TestFlight</span>
-              </div>
-              <div className="it">
-                Rest timer
-                <span className="pill">TestFlight</span>
-              </div>
-            </div>
-          </div>
         </header>
 
         <section id="familiar" data-section="familiar" aria-labelledby="h-familiar">
