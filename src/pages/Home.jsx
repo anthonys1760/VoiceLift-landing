@@ -285,9 +285,9 @@ export default function Home() {
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
                 </tr>
                 <tr>
-                  <th scope="row">Auto-rep counting</th>
+                  <th scope="row">Auto rep counting and exercise detection</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Not in the beta
+                    <span className="pill plan">Planned · On the roadmap</span>
                   </td>
                   <td data-l="Motra">Yes, core feature</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
@@ -557,12 +557,16 @@ export default function Home() {
               <div>
                 <dt>Will it count my reps automatically?</dt>
                 <dd>
-                  No. You say or confirm the reps. Automatic rep counting isn&apos;t in the beta.
+                  Not in the current beta. You say or confirm the reps today, and automatic rep counting is on the
+                  roadmap.
                 </dd>
               </div>
               <div>
                 <dt>Will it detect which exercise I’m doing?</dt>
-                <dd>No. You say or pick the lift. We’re not promising automatic exercise detection.</dd>
+                <dd>
+                  Not in the current beta. You say or pick the lift today, and automatic exercise detection is on the
+                  roadmap.
+                </dd>
               </div>
               <div>
                 <dt>When does it ship, and what will it cost?</dt>
