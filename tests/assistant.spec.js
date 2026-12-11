@@ -44,6 +44,8 @@ test('assistant section sits between phone and Motra and uses exact copy', async
   await expect(section.locator('.pill')).toHaveText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
   await expect(section.locator('.lede')).toContainText('VoiceLift MCP')
+  await expect(section.locator('.lede .assist-brand')).toHaveText('VoiceLift MCP')
+  await expect(section.locator('.lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
   await expect(section.locator('.lede')).toContainText(
     'Logging sets and building templates from your AI is on the roadmap.',
   )

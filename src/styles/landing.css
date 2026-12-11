@@ -814,6 +814,10 @@ html.tf-banner-off .tf-banner { display: none; }
 }
 .assist-copy .pill { margin-bottom: 4px; }
 .assist-copy h2 { margin-top: 16px; }
+.assist-brand {
+  color: var(--volt);
+  font-weight: 700;
+}
 .assist-proof {
   list-style: none;
   display: grid;
