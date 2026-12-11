@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Connect an app to VoiceLift</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f6f7f2; color: #14210b; }
+    main { max-width: 32rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    p, li { line-height: 1.45; }
+    form, section { background: #fff; border: 1px solid #d9decb; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+    label { display: block; font-size: 0.9rem; margin-top: 0.75rem; }
+    input { width: 100%; box-sizing: border-box; margin-top: 0.25rem; padding: 0.6rem; font: inherit; border: 1px solid #b7c09a; border-radius: 8px; }
+    button { font: inherit; margin-top: 0.75rem; margin-right: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #14210b; background: #d6f25c; color: #14210b; }
+    button.secondary { background: #fff; }
+    .error { color: #8a1c1c; }
+    code { font-family: ui-monospace, monospace; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Connect an app to VoiceLift</h1>
+    <p id="status">Checking this request.</p>
+    <section id="consent" hidden>
+      <p><strong id="client-name">This app</strong> is asking to read your VoiceLift workouts.</p>
+      <p>If you approve, this app can read your logged sets, exercise names, notes, and templates. VoiceLift cannot control what that app does with them after you connect it.</p>
+      <p>Redirect: <code id="redirect-uri"></code></p>
+      <p>Scopes: <code id="scopes"></code></p>
+      <button type="button" id="approve">Approve</button>
+      <button type="button" class="secondary" id="deny">Deny</button>
+    </section>
+    <form id="sign-in" hidden>
+      <p>Sign in with the email and password for your VoiceLift account.</p>
+      <label>Email <input id="email" type="email" autocomplete="username" required /></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <section id="grants" hidden>
+      <h2>Connected apps</h2>
+      <ul id="grant-list"></ul>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script type="module">
+    const SUPABASE_URL = 'https://bucklibqqypatjhvwcjr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_32dPJxq5X5VLpkIiaXVmXg_bHU5HQlo';
+
+    const status = document.querySelector('#status');
+    const errorBox = document.querySelector('#error');
+    const consent = document.querySelector('#consent');
+    const signIn = document.querySelector('#sign-in');
+    const grants = document.querySelector('#grants');
+    const params = new URLSearchParams(location.search);
+    const authorizationId = params.get('authorization_id');
+
+    function fail(message) {
+      errorBox.hidden = false;
+      errorBox.textContent = message;
+    }
+
+    if (!SUPABASE_PUBLISHABLE_KEY) {
+      status.textContent = 'This page needs the VoiceLift publishable key on the hosted copy.';
+    } else {
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.99.3');
+      const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      });
+
+      async function showGrants() {
+        if (!supabase.auth.oauth?.listGrants) return;
+        const listed = await supabase.auth.oauth.listGrants();
+        if (listed.error || !Array.isArray(listed.data)) return;
+        const list = document.querySelector('#grant-list');
+        list.replaceChildren();
+        for (const grant of listed.data) {
+          const item = document.createElement('li');
+          item.textContent = `${grant.client?.name || 'App'} · ${(grant.scopes || []).join(' ') || 'no scopes listed'}`;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'secondary';
+          button.textContent = 'Revoke';
+          button.addEventListener('click', async () => {
+            const revoked = await supabase.auth.oauth.revokeGrant({ clientId: grant.client.id });
+            if (revoked.error) fail(revoked.error.message);
+            else showGrants();
+          });
+          item.append(button);
+          list.append(item);
+        }
+        grants.hidden = listed.data.length === 0;
+      }
+
+      async function showRequest() {
+        if (!authorizationId) {
+          status.textContent = 'No authorization request is open. You can still review connected apps.';
+          await showGrants();
+          return;
+        }
+        const details = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
+        if (details.error) {
+          fail(details.error.message);
+          return;
+        }
+        if (!('authorization_id' in details.data)) {
+          location.href = details.data.redirect_url;
+          return;
+        }
+        status.textContent = 'Review this app before you connect it.';
+        document.querySelector('#client-name').textContent = details.data.client?.name || 'This app';
+        document.querySelector('#redirect-uri').textContent = details.data.redirect_uri || '';
+        document.querySelector('#scopes').textContent = details.data.scope || 'openid';
+        consent.hidden = false;
+      }
+
+      async function signedIn() {
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) {
+          status.textContent = 'Sign in to continue.';
+          signIn.hidden = false;
+          return;
+        }
+        signIn.hidden = true;
+        await showRequest();
+        await showGrants();
+      }
+
+      signIn.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = document.querySelector('#email').value;
+        const password = document.querySelector('#password').value;
+        const result = await supabase.auth.signInWithPassword({ email, password });
+        if (result.error) fail(result.error.message);
+        else signedIn();
+      });
+
+      document.querySelector('#approve').addEventListener('click', async () => {
+        const result = await supabase.auth.oauth.approveAuthorization(authorizationId);
+        if (result.error) fail(result.error.message);
+        else if (result.data?.redirect_url) location.href = result.data.redirect_url;
+      });
+
+      document.querySelector('#deny').addEventListener('click', async () => {
+        const result = await supabase.auth.oauth.denyAuthorization(authorizationId);
+        if (result.error) fail(result.error.message);
+        else if (result.data?.redirect_url) location.href = result.data.redirect_url;
+      });
+
+      signedIn();
+    }
+  </script>
+</body>
+</html>
