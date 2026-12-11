@@ -83,9 +83,9 @@ export default function AssistantSection({ variant }) {
           <span className="pill">Coming soon</span>
           <h2 id="h-assistant">Ask your AI about your lifts.</h2>
           <p className="lede">
-            Connect VoiceLift to Claude and other AI assistants, then ask about your training in plain words. It reads
-            your real logged sets and answers from them. Logging sets and building templates from your AI is on the
-            roadmap.
+            Connect VoiceLift MCP to Claude and other AI assistants, then ask about your training in plain words. It
+            reads your real logged sets and answers from them. Logging sets and building templates from your AI is on
+            the roadmap.
           </p>
           <ul className="assist-proof">
             <li>

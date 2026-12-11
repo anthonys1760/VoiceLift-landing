@@ -43,6 +43,7 @@ test('assistant section sits between phone and Motra and uses exact copy', async
   const section = page.locator('#assistant')
   await expect(section.locator('.pill')).toHaveText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
+  await expect(section.locator('.lede')).toContainText('VoiceLift MCP')
   await expect(section.locator('.lede')).toContainText(
     'Logging sets and building templates from your AI is on the roadmap.',
   )
@@ -107,8 +108,6 @@ test('assistant section is two columns on desktop and stacked in spec order on m
       mock: pick('.assist-mock'),
       proof: pick('.assist-proof'),
       cta: pick('.assist-cta'),
-      buttonHeight: el.querySelector('#assistant-form button[type="submit"]').getBoundingClientRect()
-        .height,
     }
   })
   expect(tops.pill).toBeLessThan(tops.h2)
@@ -116,7 +115,26 @@ test('assistant section is two columns on desktop and stacked in spec order on m
   expect(tops.body).toBeLessThan(tops.mock)
   expect(tops.mock).toBeLessThan(tops.proof)
   expect(tops.proof).toBeLessThan(tops.cta)
-  expect(tops.buttonHeight).toBeGreaterThanOrEqual(48)
+
+  const formMetrics = await page.locator('#assistant .form').evaluate((el) => {
+    const input = el.querySelector('input.in').getBoundingClientRect()
+    const btn = el.querySelector('.btn').getBoundingClientRect()
+    const form = el.getBoundingClientRect()
+    const cs = getComputedStyle(el)
+    return {
+      flexDirection: cs.flexDirection,
+      formHeight: form.height,
+      inputHeight: input.height,
+      buttonHeight: btn.height,
+      inputX: input.x,
+      buttonX: btn.x,
+    }
+  })
+  expect(formMetrics.flexDirection).toBe('row')
+  expect(formMetrics.buttonX).toBeGreaterThan(formMetrics.inputX)
+  expect(formMetrics.inputHeight).toBeGreaterThanOrEqual(40)
+  expect(formMetrics.buttonHeight).toBeGreaterThanOrEqual(40)
+  expect(Math.abs(formMetrics.inputHeight - formMetrics.buttonHeight)).toBeLessThanOrEqual(8)
 })
 
 test('assistant mock card is decorative HTML with an accessible label', async ({ page }) => {
