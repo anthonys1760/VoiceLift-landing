@@ -7,6 +7,7 @@ export function hashToSectionId(hash) {
 
 export const HOME_SECTION_LINKS = [
   { hash: 'watch', label: 'How it works' },
+  { hash: 'assistant', label: 'AI assistant' },
   { hash: 'motra', label: 'Motra switch' },
   { hash: 'faq', label: 'FAQ' },
 ]

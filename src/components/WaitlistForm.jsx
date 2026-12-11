@@ -23,6 +23,10 @@ export default function WaitlistForm({
   location = 'bottom',
   showPriority = false,
   formId,
+  submitLabel,
+  microcopy,
+  successCopy,
+  compact = false,
 }) {
   const touch = readFirstTouch()
   const renderedAt = getFormRenderedAt()
@@ -37,7 +41,9 @@ export default function WaitlistForm({
   const [usesMotra, setUsesMotra] = useState(false)
   const [watchPriority, setWatchPriority] = useState('')
   const testFlightUrl = useTestFlightUrl()
-  const emailCta = testFlightUrl ? 'Email me the link' : 'Request invite'
+  const emailCta = submitLabel || (testFlightUrl ? 'Email me the link' : 'Request invite')
+  const finePrint = microcopy || 'Email only. One note about TestFlight beta access. No spam.'
+  const successDetail = successCopy || 'We’ll email you about TestFlight beta access.'
 
   useEffect(() => {
     if (success) successRef.current?.focus()
@@ -127,7 +133,7 @@ export default function WaitlistForm({
     return (
       <div className="success-panel" role="status" tabIndex={-1} ref={successRef}>
         <h2>You’re on the list.</h2>
-        <p>We’ll email you about TestFlight beta access.</p>
+        <p>{successDetail}</p>
       </div>
     )
   }
@@ -135,7 +141,18 @@ export default function WaitlistForm({
   const hero = formLocation === 'hero'
 
   return (
-    <form id={formId} className={hero ? 'waitlist-form waitlist-form--hero' : 'waitlist-form'} onSubmit={onSubmit} noValidate>
+    <form
+      id={formId}
+      className={[
+        'waitlist-form',
+        hero ? 'waitlist-form--hero' : '',
+        compact ? 'waitlist-form--compact' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      onSubmit={onSubmit}
+      noValidate
+    >
       <div className="form">
         <label className="sr-only" htmlFor={emailId}>
           Email
@@ -163,28 +180,30 @@ export default function WaitlistForm({
         </p>
       ) : null}
 
-      <div className="chips">
-        <label className={usesWatch ? 'chip on' : 'chip'}>
-          <input
-            type="checkbox"
-            name="uses_watch"
-            value="yes"
-            checked={usesWatch}
-            onChange={(event) => onChip('watch', event.target.checked)}
-          />
-          Apple Watch when you lift?
-        </label>
-        <label className={usesMotra ? 'chip on' : 'chip'}>
-          <input
-            type="checkbox"
-            name="motra_status"
-            value="current"
-            checked={usesMotra}
-            onChange={(event) => onChip('motra', event.target.checked)}
-          />
-          Using Motra?
-        </label>
-      </div>
+      {compact ? null : (
+        <div className="chips">
+          <label className={usesWatch ? 'chip on' : 'chip'}>
+            <input
+              type="checkbox"
+              name="uses_watch"
+              value="yes"
+              checked={usesWatch}
+              onChange={(event) => onChip('watch', event.target.checked)}
+            />
+            Apple Watch when you lift?
+          </label>
+          <label className={usesMotra ? 'chip on' : 'chip'}>
+            <input
+              type="checkbox"
+              name="motra_status"
+              value="current"
+              checked={usesMotra}
+              onChange={(event) => onChip('motra', event.target.checked)}
+            />
+            Using Motra?
+          </label>
+        </div>
+      )}
 
       {showPriority ? (
         <fieldset className="priority">
@@ -214,8 +233,8 @@ export default function WaitlistForm({
         </fieldset>
       ) : null}
 
-      <p className="fine">Email only. One note about TestFlight beta access. No spam.</p>
-      {hero ? (
+      <p className="fine">{finePrint}</p>
+      {compact ? null : hero ? (
         <>
           <p className="fine only-m">Not affiliated with Motra, WHOOP, or Apple.</p>
           <p className="fine long">
