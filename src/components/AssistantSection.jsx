@@ -112,11 +112,14 @@ function MockExchange() {
 }
 
 function InlineCode({ children, block = false }) {
-  return (
-    <code className={block ? 'assist-code assist-code--block' : 'assist-code assist-code--inline'}>
-      {children}
-    </code>
-  )
+  if (block) {
+    return (
+      <span className="assist-code-wrap">
+        <code className="assist-code assist-code--block">{children}</code>
+      </span>
+    )
+  }
+  return <code className="assist-code assist-code--inline">{children}</code>
 }
 
 function fallbackCopy(value) {
@@ -173,9 +176,11 @@ function CopyField({ label, value, id }) {
         {label}
       </p>
       <div className="assist-copy-box">
-        <code className="assist-code" aria-labelledby={id}>
-          {value}
-        </code>
+        <span className="assist-code-wrap">
+          <code className="assist-code" aria-labelledby={id}>
+            {value}
+          </code>
+        </span>
         <button type="button" className="assist-copy-btn" onClick={onCopy} aria-live="polite">
           {copied ? 'Copied' : 'Copy'}
         </button>

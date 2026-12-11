@@ -195,3 +195,29 @@ test('landing page has no horizontal overflow on desktop and mobile', async ({ p
   const bannerBox = await page.locator('.mcp-banner').boundingBox()
   expect(bannerBox.width).toBeLessThanOrEqual(390)
 })
+
+test('assistant setup card and tabs fit inside the 390px viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const report = await page.locator('#assistant').evaluate((section) => {
+    const width = window.innerWidth
+    const card = section.querySelector('.assist-setup')
+    const cardBox = card.getBoundingClientRect()
+    const overflowX = getComputedStyle(card).overflowX
+    const fits = (el) => {
+      const box = el.getBoundingClientRect()
+      return box.left >= -0.5 && box.right <= width + 0.5
+    }
+    return {
+      width,
+      cardRight: cardBox.right,
+      overflowX,
+      tabsFit: [...section.querySelectorAll('.assist-tabs [role="tab"]')].every(fits),
+      stepsFit: [...card.querySelectorAll('.assist-steps li')].every(fits),
+    }
+  })
+  expect(report.cardRight).toBeLessThanOrEqual(report.width)
+  expect(report.overflowX).not.toBe('hidden')
+  expect(report.tabsFit).toBe(true)
+  expect(report.stepsFit).toBe(true)
+})
