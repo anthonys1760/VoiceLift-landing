@@ -296,7 +296,7 @@ export default function AssistantSection() {
             <p className="lede">
               Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
               client, then ask about your training in plain words. It reads your real logged sets and answers from them.
-              Logging sets and building templates from your AI is on the roadmap.
+              MCP is read only today. Creating workout templates from your AI is on the roadmap.
             </p>
             <div className="assist-supported">
               <p className="assist-supported-label" id="assist-supported-label">
@@ -320,7 +320,10 @@ export default function AssistantSection() {
           </li>
           <li>
             <EyeIcon />
-            <span>Read only for now: it answers questions today over OAuth 2.1. Write access is on the roadmap.</span>
+            <span>
+              Read only for now: it answers questions today over OAuth 2.1. Creating workout templates from your AI is
+              on the roadmap.
+            </span>
           </li>
           <li>
             <CheckIcon />
