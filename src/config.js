@@ -1,4 +1,6 @@
 /** Public TestFlight join URL. Null until a public testflight.apple.com/join link exists. */
 export const TESTFLIGHT_URL = null
 
-export const TESTFLIGHT_BANNER_STORAGE_KEY = 'vl_tf_banner_dismissed'
+export const MCP_SERVER_URL = 'https://bucklibqqypatjhvwcjr.supabase.co/functions/v1/mcp'
+
+export const MCP_CLAUDE_CODE_COMMAND = `claude mcp add --transport http voicelift ${MCP_SERVER_URL}`

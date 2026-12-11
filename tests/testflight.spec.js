@@ -12,33 +12,17 @@ test.beforeEach(async ({ page }) => {
   await stubAnalytics(page)
 })
 
-test('announcement banner renders, dismisses, and stays dismissed', async ({ page }) => {
+test('MCP announcement banner is on home and privacy', async ({ page }) => {
   await page.goto('/')
   const banner = page.locator('.tf-banner')
   await expect(banner).toBeVisible()
   await expect(banner).toHaveAttribute('role', 'region')
-  await expect(banner).toHaveAttribute('aria-labelledby', 'tf-banner-msg')
-  await expect(banner).toContainText('VoiceLift is now on TestFlight for iPhone and Apple Watch.')
-  await expect(banner.getByRole('link', { name: 'Request an invite' })).toHaveAttribute('href', /#waitlist$/)
+  await expect(banner).toHaveAttribute('aria-labelledby', 'mcp-banner-msg')
+  await expect(banner).toContainText('VoiceLift MCP is live.')
+  await expect(banner.getByRole('link', { name: 'Connect now' })).toHaveAttribute('href', /#assistant$/)
 
   await page.goto('/privacy')
   await expect(page.locator('.tf-banner')).toBeVisible()
-
-  await page.goto('/')
-  await page.locator('.tf-banner-dismiss').click()
-  await expect(banner).toBeHidden()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('vl_tf_banner_dismissed'))).toBe('1')
-  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('tf-banner-off'))).toBe(true)
-
-  await page.reload()
-  await expect(page.locator('.tf-banner')).toBeHidden()
-})
-
-test('announcement banner dismisses with Escape', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.locator('.tf-banner')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.tf-banner')).toBeHidden()
 })
 
 test('without TESTFLIGHT_URL, primary CTAs go to the join form', async ({ page }) => {
@@ -61,11 +45,6 @@ test('with TESTFLIGHT_URL set, banner and primary CTAs open it in a new tab', as
   await expect(navCta).toHaveAttribute('href', JOIN_URL)
   await expect(navCta).toHaveAttribute('target', '_blank')
   await expect(navCta).toHaveAttribute('rel', 'noopener noreferrer')
-
-  const bannerLink = page.locator('.tf-banner a')
-  await expect(bannerLink).toHaveText('Get TestFlight')
-  await expect(bannerLink).toHaveAttribute('href', JOIN_URL)
-  await expect(bannerLink).toHaveAttribute('target', '_blank')
 
   const heroCta = page.locator('.tf-hero-cta a.btn')
   await expect(heroCta).toHaveAttribute('href', JOIN_URL)

@@ -29,7 +29,7 @@ export default function SiteHeader() {
   const close = () => setOpen(false)
 
   return (
-    <>
+    <div className="site-chrome">
       <AnnouncementBanner />
       <header className={open ? 'nav nav-open' : 'nav'}>
         <div className="wrap">
@@ -59,6 +59,6 @@ export default function SiteHeader() {
           hidden={!open}
         />
       </header>
-    </>
+    </div>
   )
 }
