@@ -135,8 +135,6 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <header className="hero" id="top">
-          <div className="glow" aria-hidden="true" />
-          <div className="floor" aria-hidden="true" />
           <div className="hero-l">
             <p className="hero-eyebrow">
               <i aria-hidden="true" />
@@ -160,6 +158,13 @@ export default function Home() {
             <WaitlistForm variant={variant} formLocation="hero" location="hero" formId="hero-form" />
           </div>
           <div className="hero-r">
+            <div className="hero-aura" aria-hidden="true">
+              <span className="hero-aura__halo" />
+              <span className="hero-aura__bloom" />
+              <span className="hero-aura__drift" />
+              <span className="hero-aura__rim" />
+              <span className="hero-aura__floor" />
+            </div>
             <div className="tele">
               <b>YOU SAY</b>
               <span>225 for 5</span>
