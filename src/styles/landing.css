@@ -235,29 +235,13 @@ a { color: inherit; }
 
 /* hero */
 .hero { position: relative; padding: 0; height: 744px; overflow: hidden; }
-.hero .glow {
-  position: absolute;
-  right: -60px;
-  top: 20px;
-  width: 820px;
-  height: 820px;
-  background: var(--glow);
-  pointer-events: none;
-}
-.hero .floor {
-  position: absolute;
-  right: 80px;
-  bottom: 26px;
-  width: 480px;
-  height: 50px;
-  background: radial-gradient(ellipse, rgba(232, 255, 71, 0.22), transparent 70%);
-}
 .hero-l {
   position: absolute;
   /* Same left edge as .nav .wrap / .wrap’s 1200px box — 120px at 1440, centered on 1920. */
   left: max(0px, calc((100vw - var(--container)) / 2));
   top: 84px;
   width: 660px;
+  z-index: 2;
 }
 .hero-eyebrow {
   display: inline-flex;
@@ -290,6 +274,134 @@ a { color: inherit; }
   top: 88px;
   width: 300px;
   height: 560px;
+  z-index: 1;
+}
+/* Layered volt-green aura behind the hero Watch — opacity/transform only for 60fps. */
+.hero-aura {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 760px;
+  height: 760px;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-aura > span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: opacity, transform;
+}
+.hero-aura__halo {
+  inset: 2%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 255, 71, 0.48) 0%,
+      rgba(232, 255, 71, 0.24) 28%,
+      rgba(232, 255, 71, 0.1) 48%,
+      transparent 70%
+    );
+  opacity: 0.82;
+  transform: scale(0.96);
+  animation: hero-aura-breathe 5.2s ease-in-out infinite;
+}
+.hero-aura__bloom {
+  inset: 18%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 255, 71, 0.62) 0%,
+      rgba(232, 255, 71, 0.22) 34%,
+      transparent 66%
+    );
+  opacity: 0.7;
+  transform: scale(1);
+  animation: hero-aura-pulse 4.4s ease-in-out infinite;
+}
+.hero-aura__drift {
+  width: 48%;
+  height: 48%;
+  top: 14%;
+  left: 28%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 255, 71, 0.42) 0%,
+      rgba(232, 255, 71, 0.14) 40%,
+      transparent 72%
+    );
+  opacity: 0.58;
+  animation: hero-aura-drift 6s ease-in-out infinite;
+}
+.hero-aura__rim {
+  inset: 24% 28%;
+  border-radius: 42% / 48%;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 38%,
+      rgba(232, 255, 71, 0.38) 54%,
+      rgba(232, 255, 71, 0.14) 64%,
+      transparent 76%
+    );
+  opacity: 0.74;
+  animation: hero-aura-rim 5.2s ease-in-out infinite;
+}
+.hero-aura__floor {
+  left: 50%;
+  top: auto;
+  bottom: 10%;
+  width: 58%;
+  height: 18%;
+  border-radius: 50%;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(232, 255, 71, 0.48) 0%,
+      rgba(232, 255, 71, 0.16) 40%,
+      transparent 72%
+    );
+  opacity: 0.78;
+  animation: hero-aura-floor 5.2s ease-in-out infinite;
+}
+@keyframes hero-aura-breathe {
+  0%,
+  100% { opacity: 0.58; transform: scale(0.93); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes hero-aura-pulse {
+  0%,
+  100% { opacity: 0.45; transform: scale(0.88); }
+  50% { opacity: 0.95; transform: scale(1.12); }
+}
+@keyframes hero-aura-drift {
+  0%,
+  100% { opacity: 0.38; transform: translate3d(-8%, 6%, 0) scale(0.94); }
+  50% { opacity: 0.82; transform: translate3d(10%, -8%, 0) scale(1.08); }
+}
+@keyframes hero-aura-rim {
+  0%,
+  100% { opacity: 0.5; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes hero-aura-floor {
+  0%,
+  100% { opacity: 0.48; transform: translate3d(-50%, 0, 0) scale(0.88); }
+  50% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1.14); }
+}
+.hero-r .watch {
+  position: relative;
+  z-index: 2;
+}
+.hero-r .watch .case {
+  box-shadow:
+    0 0 0 1px rgba(232, 255, 71, 0.45),
+    0 0 28px rgba(232, 255, 71, 0.24),
+    0 28px 70px rgba(0, 0, 0, 0.85),
+    -16px -6px 70px rgba(232, 255, 71, 0.24);
 }
 .tele {
   position: absolute;
@@ -301,6 +413,7 @@ a { color: inherit; }
   padding: 12px 16px;
   min-width: 190px;
   z-index: 4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 .tele b { display: block; color: var(--volt); font-size: 11px; letter-spacing: 0.14em; margin-bottom: 4px; }
 .tele span { font-size: 19px; font-weight: 700; }
@@ -313,6 +426,7 @@ a { color: inherit; }
   text-align: center;
   font-size: 12px;
   color: var(--faint);
+  z-index: 2;
 }
 
 /* quotes + founder */
@@ -1416,8 +1530,11 @@ a { color: inherit; }
     display: flex;
     justify-content: center;
   }
-  .tele,
-  .hero .floor { display: none; }
+  .tele { display: none; }
+  .hero-aura {
+    width: 640px;
+    height: 640px;
+  }
   .hero-r .cap { position: static; left: auto; right: auto; top: auto; margin: 8px auto 0; }
 }
 
@@ -1476,10 +1593,23 @@ a { color: inherit; }
   .opt { display: none; }
   .only-m { display: block; }
   .hero { padding-bottom: 24px; }
-  .hero-r { height: 350px; margin-top: 8px; overflow: hidden; }
+  .hero-r { height: 350px; margin-top: 8px; overflow: visible; }
   .hero-r .watch { --z: 0.64; }
   .hero-r .cap { display: none; }
-  .hero .glow { right: -200px; top: 300px; width: 600px; height: 600px; }
+  .hero-aura {
+    width: 420px;
+    height: 420px;
+    top: 48%;
+  }
+  .hero-aura__halo {
+    inset: 0;
+  }
+  .hero-aura__bloom {
+    inset: 12%;
+  }
+  .hero-aura__rim {
+    inset: 18% 22%;
+  }
   .wrap { padding: 0 var(--gutter-m); }
   .cmp { display: block; border: 0; background: none; }
   .cmp thead { display: none; }
@@ -1579,5 +1709,26 @@ a { color: inherit; }
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  /* Keep a clean static volt glow when motion is reduced. */
+  .hero-aura__halo {
+    opacity: 0.86;
+    transform: scale(1);
+  }
+  .hero-aura__bloom {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  .hero-aura__drift {
+    opacity: 0.5;
+    transform: none;
+  }
+  .hero-aura__rim {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  .hero-aura__floor {
+    opacity: 0.8;
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
 }

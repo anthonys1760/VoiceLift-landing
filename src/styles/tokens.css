@@ -34,7 +34,7 @@
   --watch-case: #101010;
   --watch-screen: #000;
   --watch-card: #1c1c1e;
-  --glow: radial-gradient(circle, rgba(232, 255, 71, 0.17), rgba(232, 255, 71, 0.05) 40%, transparent 68%);
+  --glow: radial-gradient(circle, rgba(232, 255, 71, 0.2), rgba(232, 255, 71, 0.07) 40%, transparent 68%);
 
   /* Names already used by the blog styles and older landing rules */
   --border: var(--line);
