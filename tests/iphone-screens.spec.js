@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-const PHONE_SCREENS = ['iphone-trends', 'iphone-workout', 'iphone-library', 'iphone-feed']
+const PHONE_SCREENS = [
+  'iphone-trends',
+  'iphone-workout',
+  'iphone-library',
+  'iphone-feed',
+  'iphone-spotter',
+  'iphone-spotter-assist',
+]
 
 async function stubAnalytics(page) {
   await page.route('https://www.googletagmanager.com/**', (route) =>
@@ -20,6 +27,9 @@ test('iPhone screenshots load and paint a visible box', async ({ page }) => {
   await page.locator('#iphone').scrollIntoViewIfNeeded()
 
   for (const name of PHONE_SCREENS) {
+    if (name === 'iphone-spotter-assist') {
+      await page.locator('#assistant').scrollIntoViewIfNeeded()
+    }
     const img = page.locator(`img[data-screen="${name}"]`)
     await expect(img).toBeVisible()
     await img.evaluate((el) => {
