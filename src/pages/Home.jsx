@@ -7,7 +7,7 @@ import TestFlightCta from '../components/TestFlightCta'
 import WaitlistForm from '../components/WaitlistForm'
 import AssistantSection from '../components/AssistantSection'
 import PhoneShot from '../components/PhoneShot'
-import WatchConcept, { WatchShot } from '../components/WatchConcept'
+import { WatchShot } from '../components/WatchConcept'
 import { screens } from '../data/appScreens'
 import { useTestFlightUrl } from '../lib/testflight'
 import { getFeaturedPosts } from '../data/blogPosts'
@@ -164,7 +164,11 @@ export default function Home() {
               <b>YOU SAY</b>
               <span>225 for 5</span>
             </div>
-            <WatchConcept screen="say" />
+            <WatchShot
+              src={screens.watchHome}
+              videoSrc={screens.watchVoiceDemo}
+              alt="VoiceLift Apple Watch voice logging demo"
+            />
             <p className="cap">Say the set on Apple Watch. Check it, then log it.</p>
           </div>
         </header>
