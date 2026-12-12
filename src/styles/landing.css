@@ -45,33 +45,43 @@ a { color: inherit; }
   background: #0a0a0a;
   border-bottom: 1px solid var(--volt);
   color: var(--text);
+  /* Keep vertical padding here: .wrap's padding shorthand would zero it. */
+  padding-block: 14px;
 }
-.tf-banner-inner {
+.tf-banner .tf-banner-inner {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 0;
+}
+.mcp-banner-body {
+  display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  min-height: 44px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  gap: 8px 16px;
+  min-width: 0;
 }
 .tf-banner p {
   margin: 0;
-  flex: 1 1 220px;
+  flex: 1 1 240px;
   min-width: 0;
   font-size: 13px;
-  line-height: 1.35;
+  line-height: 1.45;
   color: var(--muted);
 }
 .tf-banner a {
   color: var(--volt);
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 .mcp-banner-cta {
   flex: none;
   white-space: nowrap;
+  line-height: 1.45;
+  padding-block: 1px;
 }
 .tf-banner .wrap {
   padding-left: 0;
@@ -1572,7 +1582,24 @@ a { color: inherit; }
     margin: 8px 16px 4px;
     color: var(--volt-ink);
   }
-  .tf-banner p { font-size: 12px; }
+  .tf-banner {
+    padding-block: 14px;
+  }
+  .tf-banner .tf-banner-inner {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .mcp-banner-body {
+    gap: 10px 12px;
+  }
+  .tf-banner p {
+    flex-basis: 100%;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .pill.pill-live {
+    margin-top: 1px;
+  }
   .hero-l { padding: 24px 20px 0; }
   .hero-eyebrow {
     font-size: 10px;
