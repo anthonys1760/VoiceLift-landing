@@ -5,12 +5,14 @@ export default function AnnouncementBanner() {
     <div className="tf-banner mcp-banner" role="region" aria-labelledby="mcp-banner-msg">
       <div className="wrap tf-banner-inner">
         <span className="pill pill-live">Live</span>
-        <p id="mcp-banner-msg">
-          VoiceLift MCP is live. Connect your training history to Claude, Grok Bot, or any OAuth 2.1 MCP client.
-        </p>
-        <HashLink className="mcp-banner-cta" hash="#assistant" data-cta="nav">
-          Connect now
-        </HashLink>
+        <div className="mcp-banner-body">
+          <p id="mcp-banner-msg">
+            VoiceLift MCP is live. Connect your training history to Claude, Grok Bot, or any OAuth 2.1 MCP client.
+          </p>
+          <HashLink className="mcp-banner-cta" hash="#assistant" data-cta="nav">
+            Connect now
+          </HashLink>
+        </div>
       </div>
     </div>
   )
