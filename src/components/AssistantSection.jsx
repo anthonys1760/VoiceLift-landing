@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { MCP_CLAUDE_CODE_COMMAND, MCP_SERVER_URL } from '../config'
+import PhoneShot from './PhoneShot'
+import { screens } from '../data/appScreens'
 
 const CARD_LABEL =
   'Example data. VoiceLift connected. User asks: Summarize my workout today. Answer: Upper Body: Machine High Row 300, Row 225. Duration 1 hour 9 minutes. Volume 26,505 pounds. Sets 22. Suggested questions: What did I bench last time? How did my curls trend this month?'
@@ -289,10 +291,31 @@ export default function AssistantSection() {
   return (
     <section id="assistant" data-section="assistant" aria-labelledby="h-assistant">
       <div className="wrap assist">
+        <div className="assist-intro">
+          <span className="pill">Live now</span>
+          <h2 id="h-assistant">Ask your AI about your lifts.</h2>
+        </div>
+        <div className="assist-spotter">
+          <div className="assist-spotter-copy">
+            <p className="k">Spotter</p>
+            <h3>Built into VoiceLift. Zero setup.</h3>
+            <p className="lede">
+              Spotter is your AI training partner inside the app. Ask about form tips, what to work on next based on
+              recent workouts, progress, or breaking through a plateau. Open it on iPhone and start asking. No connector
+              to add.
+            </p>
+          </div>
+          <PhoneShot
+            className="iphone--assist"
+            screen="iphone-spotter-assist"
+            src={screens.spotter}
+            alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app."
+          />
+        </div>
         <div className="assist-main">
           <div className="assist-copy">
-            <span className="pill">Live now</span>
-            <h2 id="h-assistant">Ask your AI about your lifts.</h2>
+            <p className="k">VoiceLift MCP</p>
+            <h3>Connect Claude, Grok Bot, or any MCP client.</h3>
             <p className="lede">
               Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
               client, then ask about your training in plain words. It reads your real logged sets and answers from them.

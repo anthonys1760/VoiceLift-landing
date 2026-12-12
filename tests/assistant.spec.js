@@ -57,15 +57,21 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   expect(order.indexOf('motra')).toBe(order.indexOf('assistant') + 1)
 
   const section = page.locator('#assistant')
-  await expect(section.locator('.pill')).toHaveText('Live now')
+  await expect(section.locator('.assist-intro .pill')).toHaveText('Live now')
   await expect(section).not.toContainText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
-  await expect(section.locator('.lede')).toContainText('VoiceLift MCP')
-  await expect(section.locator('.lede .assist-brand')).toHaveText('VoiceLift MCP')
-  await expect(section.locator('.lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
-  await expect(section.locator('.lede .assist-brand')).toHaveCSS('font-weight', '700')
-  await expect(section.locator('.lede')).toContainText('MCP is read only today.')
-  await expect(section.locator('.lede')).toContainText(
+  await expect(section.locator('.assist-spotter')).toContainText('Built into VoiceLift. Zero setup.')
+  await expect(section.locator('.assist-spotter .lede')).toContainText('form tips')
+  await expect(section.locator('.assist-spotter .lede')).toContainText('what to work on next based on')
+  await expect(section.locator('.assist-spotter .lede')).toContainText('breaking through a plateau')
+  await expect(section.locator('.assist-spotter .lede')).toContainText('No connector to add.')
+  await expect(section.locator('img[data-screen="iphone-spotter-assist"]')).toBeVisible()
+  await expect(section.locator('.assist-copy .lede')).toContainText('VoiceLift MCP')
+  await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveText('VoiceLift MCP')
+  await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
+  await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('font-weight', '700')
+  await expect(section.locator('.assist-copy .lede')).toContainText('MCP is read only today.')
+  await expect(section.locator('.assist-copy .lede')).toContainText(
     'Creating workout templates from your AI is on the roadmap.',
   )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
@@ -151,8 +157,19 @@ test('assistant section is two columns on desktop and stacked in spec order on m
     const proof = section.querySelector('.assist-proof').getBoundingClientRect()
     const items = [...section.querySelectorAll('.assist-proof li')].map((el) => el.getBoundingClientRect())
     const setup = section.querySelector('.assist-setup').getBoundingClientRect()
+    const intro = section.querySelector('.assist-intro').getBoundingClientRect()
+    const spotterCopy = section.querySelector('.assist-spotter-copy').getBoundingClientRect()
+    const spotterPhone = section.querySelector('.assist-spotter .iphone').getBoundingClientRect()
     return {
+      introBottom: intro.bottom,
+      spotterCopyX: spotterCopy.x,
+      spotterCopyTop: spotterCopy.top,
+      spotterPhoneX: spotterPhone.x,
+      spotterCopyMidY: (spotterCopy.top + spotterCopy.bottom) / 2,
+      spotterPhoneMidY: (spotterPhone.top + spotterPhone.bottom) / 2,
+      spotterBottom: Math.max(spotterCopy.bottom, spotterPhone.bottom),
       copyX: copy.x,
+      copyTop: copy.top,
       mockX: mock.x,
       copyMidY: (copy.top + copy.bottom) / 2,
       mockMidY: (mock.top + mock.bottom) / 2,
@@ -167,10 +184,15 @@ test('assistant section is two columns on desktop and stacked in spec order on m
       copyLeft: copy.x,
     }
   })
+  expect(desktop.spotterCopyTop).toBeGreaterThan(desktop.introBottom)
+  expect(desktop.spotterPhoneX).toBeGreaterThan(desktop.spotterCopyX)
+  expect(Math.abs(desktop.spotterCopyMidY - desktop.spotterPhoneMidY)).toBeLessThan(8)
   expect(desktop.mockX).toBeGreaterThan(desktop.copyX)
   expect(Math.abs(desktop.copyMidY - desktop.mockMidY)).toBeLessThan(8)
+  expect(desktop.copyTop).toBeGreaterThan(desktop.spotterBottom - 1)
   expect(desktop.proofTop).toBeGreaterThan(desktop.copyBottom)
   expect(desktop.proofTop).toBeGreaterThan(desktop.mockBottom)
+  expect(desktop.proofTop).toBeGreaterThan(desktop.spotterBottom)
   expect(desktop.itemXs[1]).toBeGreaterThan(desktop.itemXs[0])
   expect(desktop.itemXs[2]).toBeGreaterThan(desktop.itemXs[1])
   expect(Math.abs(desktop.itemYs[0] - desktop.itemYs[1])).toBeLessThan(8)
@@ -182,9 +204,13 @@ test('assistant section is two columns on desktop and stacked in spec order on m
   const tops = await page.locator('#assistant').evaluate((el) => {
     const pick = (sel) => el.querySelector(sel).getBoundingClientRect().top
     return {
-      pill: pick('.pill'),
-      h2: pick('h2'),
-      body: pick('.lede'),
+      pill: pick('.assist-intro .pill'),
+      h2: pick('#h-assistant'),
+      spotter: pick('.assist-spotter'),
+      spotterBody: pick('.assist-spotter .lede'),
+      phone: pick('.assist-spotter .iphone'),
+      mcp: pick('.assist-copy h3'),
+      body: pick('.assist-copy .lede'),
       supported: pick('.assist-supported'),
       mock: pick('.assist-mock'),
       proof: pick('.assist-proof'),
@@ -192,13 +218,16 @@ test('assistant section is two columns on desktop and stacked in spec order on m
     }
   })
   expect(tops.pill).toBeLessThan(tops.h2)
-  expect(tops.h2).toBeLessThan(tops.body)
+  expect(tops.h2).toBeLessThan(tops.spotter)
+  expect(tops.spotterBody).toBeLessThan(tops.phone)
+  expect(tops.phone).toBeLessThan(tops.mcp)
+  expect(tops.mcp).toBeLessThan(tops.body)
   expect(tops.body).toBeLessThan(tops.supported)
   expect(tops.supported).toBeLessThan(tops.mock)
   expect(tops.mock).toBeLessThan(tops.proof)
   expect(tops.proof).toBeLessThan(tops.cta)
 
-  const pillBox = await page.locator('#assistant .pill').boundingBox()
+  const pillBox = await page.locator('#assistant .assist-intro .pill').boundingBox()
   expect(pillBox.width).toBeLessThan(200)
 })
 

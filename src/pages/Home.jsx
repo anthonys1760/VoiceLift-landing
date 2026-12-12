@@ -381,8 +381,8 @@ export default function Home() {
                   sync to.
                 </h2>
                 <p className="lede">
-                  Workout home with Tap or Hold to Speak, the exercise library, then your feed. Watch sets sync when the
-                  iPhone is in range.
+                  Workout home with Tap or Hold to Speak, the exercise library, your feed, and Spotter. Watch sets sync
+                  when the iPhone is in range.
                 </p>
                 <div className="sync">
                   <span className="pill">Watch sync in TestFlight</span>
@@ -435,6 +435,17 @@ export default function Home() {
                 <figcaption>
                   Feed
                   <span>Sessions, volume, and muscles worked.</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <PhoneShot
+                  screen="iphone-spotter"
+                  src={screens.spotter}
+                  alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app, ready for form tips, what to work on next, progress, or a plateau."
+                />
+                <figcaption>
+                  Spotter
+                  <span>AI training partner, built into the app.</span>
                 </figcaption>
               </figure>
             </div>
@@ -526,6 +537,14 @@ export default function Home() {
             <p className="k">FAQ</p>
             <h2 id="h-faq">Straight answers</h2>
             <dl className="faq">
+              <div>
+                <dt>What is Spotter?</dt>
+                <dd>
+                  Spotter is the AI training partner built into VoiceLift. Ask about form tips, what to work on next based
+                  on recent workouts, progress, or breaking through a plateau. No extra setup. VoiceLift MCP is separate:
+                  connect Claude, Grok Bot, or any OAuth 2.1 MCP client.
+                </dd>
+              </div>
               <div>
                 <dt>What if the AI gets it wrong?</dt>
                 <dd>You see the set before it’s saved and can edit weight or reps. Nothing is logged without your confirm.</dd>
