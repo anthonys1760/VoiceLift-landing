@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 function Bars() {
   const heights = [8, 16, 11, 18, 9]
   return (
@@ -84,6 +86,46 @@ const SCREENS = {
   },
 }
 
+function WatchScreenVideo({ src, poster, label }) {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => {
+      if (media.matches) {
+        video.pause()
+        video.currentTime = 0
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      width={416}
+      height={496}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      aria-label={label}
+      data-screen="watch-voice-demo"
+    />
+  )
+}
+
 function WatchChrome({ children, photo = false, 'aria-hidden': ariaHidden }) {
   return (
     <div className="watch-chrome" aria-hidden={ariaHidden || undefined}>
@@ -111,20 +153,24 @@ export default function WatchConcept({ screen = 'say', variant = '' }) {
   )
 }
 
-export function WatchShot({ src, alt, variant = '', loading }) {
+export function WatchShot({ src, alt, variant = '', loading, videoSrc }) {
   const className = variant === 'beat' ? 'watch watch--beat' : 'watch'
   return (
     <div className={className}>
       <div className="watch-fit">
         <WatchChrome photo>
-          <img
-            src={src}
-            width={416}
-            height={496}
-            alt={alt}
-            loading={loading}
-            decoding="async"
-          />
+          {videoSrc ? (
+            <WatchScreenVideo src={videoSrc} poster={src} label={alt} />
+          ) : (
+            <img
+              src={src}
+              width={416}
+              height={496}
+              alt={alt}
+              loading={loading}
+              decoding="async"
+            />
+          )}
         </WatchChrome>
       </div>
     </div>
