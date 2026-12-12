@@ -12,7 +12,7 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 10, 2026</p>
+          <p className="updated">Last updated: December 12, 2026</p>
 
           <h2>What we collect</h2>
           <p>On this TestFlight invite form we collect:</p>
@@ -23,8 +23,8 @@ export default function Privacy() {
               whether you use Motra
             </li>
             <li>
-              An optional “what matters most first” poll on the bottom invite form only (auto-rep detection, Watch
-              voice logging, or Motra history import)
+              An optional “what matters most first” poll on the bottom invite form only (Reliable Watch sync, Tap first
+              logging, Watch voice logging, Motra history import, or auto rep detection)
             </li>
             <li>
               First-touch link data: utm_source, utm_medium, utm_campaign, utm_content, and the host of the site that
@@ -57,6 +57,13 @@ export default function Privacy() {
           <p>
             Voice logging in the app is separate from this form. A voice clip is sent to OpenAI Whisper to transcribe,
             and the text goes through OpenRouter to a model that reads the set. This form does not collect voice.
+          </p>
+
+          <h2>VoiceLift MCP</h2>
+          <p>
+            Connecting an external AI client to VoiceLift MCP uses OAuth 2.1. Access is read only over your workout
+            history today, and write access is being built. You choose which client connects, and you can revoke access
+            anytime.
           </p>
 
           <h2>Retention</h2>

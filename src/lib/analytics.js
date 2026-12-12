@@ -27,10 +27,12 @@ const CLOSED = {
     'auto_rep_detection',
     'watch_voice_logging',
     'motra_history_import',
+    'reliable_watch_sync',
+    'tap_first_logging',
     'none',
   ]),
   form_location: new Set(['hero', 'motra', 'final', 'bottom', 'assistant']),
-  section: new Set(['watch', 'motra', 'faq', 'compare', 'iphone', 'assistant']),
+  section: new Set(['watch', 'motra', 'faq', 'compare', 'iphone', 'assistant', 'familiar', 'watch-first', 'founder']),
   chip: new Set(['watch', 'motra']),
   value: new Set(['on', 'off', 'yes', 'no']),
 }

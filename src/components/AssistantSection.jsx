@@ -295,23 +295,6 @@ export default function AssistantSection() {
           <span className="pill">Live now</span>
           <h2 id="h-assistant">Ask your AI about your lifts.</h2>
         </div>
-        <div className="assist-spotter">
-          <div className="assist-spotter-copy">
-            <p className="k">Spotter</p>
-            <h3>Built into VoiceLift. Zero setup.</h3>
-            <p className="lede">
-              Spotter is your AI training partner inside the app. Ask about form tips, what to work on next based on
-              recent workouts, progress, or breaking through a plateau. Open it on iPhone and start asking. No connector
-              to add.
-            </p>
-          </div>
-          <PhoneShot
-            className="iphone--assist"
-            screen="iphone-spotter-assist"
-            src={screens.spotter}
-            alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app."
-          />
-        </div>
         <div className="assist-main">
           <div className="assist-copy">
             <p className="k">VoiceLift MCP</p>
@@ -319,7 +302,7 @@ export default function AssistantSection() {
             <p className="lede">
               Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
               client, then ask about your training in plain words. It reads your real logged sets and answers from them.
-              MCP is read only today. Creating workout templates from your AI is on the roadmap.
+              Today your AI can read your sets. Next up: let your AI log and edit sets, not only create templates.
             </p>
             <div className="assist-supported">
               <p className="assist-supported-label" id="assist-supported-label">
@@ -336,6 +319,23 @@ export default function AssistantSection() {
           </div>
           <MockExchange />
         </div>
+        <div className="assist-spotter">
+          <div className="assist-spotter-copy">
+            <p className="k">Optional · Spotter</p>
+            <h3>Optional · Built into VoiceLift. Zero setup.</h3>
+            <p className="lede">
+              Spotter is your AI training partner inside the app. Ask about form tips, what to work on next based on
+              recent workouts, progress, or breaking through a plateau. Open it on iPhone and start asking. No connector
+              to add.
+            </p>
+          </div>
+          <PhoneShot
+            className="iphone--assist"
+            screen="iphone-spotter-assist"
+            src={screens.spotter}
+            alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app."
+          />
+        </div>
         <ul className="assist-proof">
           <li>
             <LockIcon />
@@ -344,8 +344,8 @@ export default function AssistantSection() {
           <li>
             <EyeIcon />
             <span>
-              Read only for now: it answers questions today over OAuth 2.1. Creating workout templates from your AI is
-              on the roadmap.
+              Read only for now: it answers questions today over OAuth 2.1. Write access is being built so your AI can
+              log and edit sets, not only create templates.
             </span>
           </li>
           <li>

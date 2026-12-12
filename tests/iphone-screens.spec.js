@@ -50,6 +50,7 @@ test('iPhone screenshots load and paint a visible box', async ({ page }) => {
 
 test('Watch screenshots keep 416 by 496 aspect and are not stretched', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' })
+  await page.locator('#watch').scrollIntoViewIfNeeded()
   const shots = page.locator('.scr--photo img')
   await expect(shots.first()).toBeVisible()
   const count = await shots.count()

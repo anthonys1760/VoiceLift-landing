@@ -83,7 +83,17 @@ export default function Home() {
       },
       { threshold: 0.5 },
     )
-    for (const name of ['familiar', 'founder', 'compare', 'watch', 'iphone', 'assistant', 'motra', 'faq']) {
+    for (const name of [
+      'familiar',
+      'watch-first',
+      'founder',
+      'compare',
+      'watch',
+      'iphone',
+      'assistant',
+      'motra',
+      'faq',
+    ]) {
       const el = document.getElementById(name)
       if (el) observer.observe(el)
     }
@@ -138,8 +148,8 @@ export default function Home() {
               <span>Skip the typing.</span>
             </h1>
             <p className="sub">
-              VoiceLift is in TestFlight beta for iPhone and Apple Watch. Speak the lift, the weight, and the reps. A
-              normal set should be one line out loud, and you only tap if something is wrong.
+              VoiceLift is in TestFlight beta for iPhone and Apple Watch. Say the set on your Apple Watch, or tap it if
+              the gym is loud. One tap fixes anything. Your phone can stay in the locker.
             </p>
             {testFlightUrl ? (
               <div className="tf-hero-cta">
@@ -186,7 +196,10 @@ export default function Home() {
               </li>
               <li>
                 <blockquote className="quote">
-                  <p>&ldquo;The rest timer is counting down on the phone but it won&apos;t always reflect on the watch.&rdquo;</p>
+                  <p>&ldquo;It&apos;ll be counting down on phone but it won&apos;t always reflect on the watch&rdquo;</p>
+                  <footer>
+                    <cite>u/syncmaster271</cite>
+                  </footer>
                 </blockquote>
               </li>
             </ul>
@@ -194,6 +207,39 @@ export default function Home() {
               VoiceLift is in TestFlight beta for that. You say the set. You confirm or fix with one tap. You should not
               need the phone in your hand between sets. The iPhone app and the Apple Watch app are both in the beta.
             </p>
+          </div>
+        </section>
+
+        <section id="watch-first" data-section="watch-first" aria-labelledby="h-watch-first">
+          <div className="wrap">
+            <p className="k">Watch first</p>
+            <h2 id="h-watch-first">Log on the Watch first. Sync when you are back in range.</h2>
+            <p className="lede">
+              Tap logging works with your phone in the locker. Sets save on the Watch and sync when you are back in
+              range. Voice needs your phone and a connection today.
+            </p>
+            <div className="pains">
+              <article className="pain">
+                <span className="k">01 · Reliable Watch sync</span>
+                <h3>Sets save on your wrist</h3>
+                <p>
+                  Sets save locally on your Apple Watch first and sync cleanly when your iPhone is back in range.
+                </p>
+              </article>
+              <article className="pain">
+                <span className="k">02 · Phone in the locker</span>
+                <h3>Keep training on the Watch</h3>
+                <p>
+                  Tap to log sets and run your rest timer straight from your wrist without carrying your phone across
+                  the gym.
+                </p>
+              </article>
+              <article className="pain">
+                <span className="k">03 · Tap fallback for loud gyms</span>
+                <h3>Say it, or tap it</h3>
+                <p>Say the set when you want, or tap it whenever the gym is loud or crowded.</p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -250,12 +296,16 @@ export default function Home() {
                     <span className="sm">“Bench, 225 for 5”</span>
                   </td>
                   <td data-l="Motra">Motion detection of reps</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Some offer voice logging (Splyt)</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">
+                    Several apps offer voice logging, few pair exact weights with Watch first tap fallback and bring
+                    your own AI
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">No phone out between sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Yes, on Apple Watch
+                    Tap to log on your Watch with your phone in the locker. Sets save on the Watch and sync when you
+                    are back in range. Voice needs your phone and a connection today.
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
@@ -279,7 +329,7 @@ export default function Home() {
                 <tr>
                   <th scope="row">Motra CSV history import</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    <span className="pill plan">Planned · Coming in beta</span>
+                    <span className="pill plan">Planned, not built yet</span>
                   </td>
                   <td data-l="Motra">Export CSV: You → Settings → Export Workout Data</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
@@ -293,12 +343,20 @@ export default function Home() {
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
                 </tr>
                 <tr>
-                  <th scope="row">Create workout templates from your AI</th>
+                  <th scope="row">AI reads your sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    <span className="pill plan">Planned · On the roadmap</span>
+                    <span className="pill">Yes, live today</span>
                   </td>
                   <td data-l="Motra">No</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Hevy and Fitbod offer AI connectors</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI logs or edits sets</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    <span className="pill plan">Building now</span>
+                  </td>
+                  <td data-l="Motra">No</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Hevy supports routine edits; most do not</td>
                 </tr>
               </tbody>
             </table>
@@ -315,11 +373,12 @@ export default function Home() {
           <div className="wrap">
             <p className="k">The Watch app</p>
             <h2 id="h-watch">
-              Say &ldquo;225 for 5.&rdquo; One tap to fix.
+              Log on the Watch first. Sync when you are back in range.
             </h2>
             <p className="lede">
-              The Apple Watch app is in the TestFlight beta with the iPhone app. Sets save on the Watch and sync when
-              your phone is back in range.
+              Say &ldquo;225 for 5.&rdquo; One tap to fix. The Apple Watch app is in the TestFlight beta with the
+              iPhone app. Tap logging works with your phone in the locker. Sets save on the Watch and sync when you are
+              back in range. Voice needs your phone and a connection today.
             </p>
             <div className="beats">
               <article className="beat">
@@ -560,16 +619,23 @@ export default function Home() {
               <div>
                 <dt>Is the Apple Watch app out yet?</dt>
                 <dd>
-                  Yes. The Apple Watch app is in the TestFlight beta with the iPhone app. Sets save on the Watch and sync
-                  when your phone is back in range. Turning speech into a set still needs your phone and an internet
-                  connection. We will publish which Watches and iPhones we support. There is no App Store date.
+                  Yes. The Apple Watch app is in the TestFlight beta with the iPhone app. Tap to log on your Watch with
+                  your phone in the locker. Sets save on the Watch and sync when you are back in range. Voice needs your
+                  phone and a connection today. We will publish which Watches and iPhones we support. There is no App
+                  Store date.
+                </dd>
+              </div>
+              <div>
+                <dt>Can I keep my phone in the locker?</dt>
+                <dd>
+                  Tap to log on your Watch with your phone in the locker. Sets save on the Watch and sync when you are
+                  back in range. Voice needs your phone and a connection today.
                 </dd>
               </div>
               <div>
                 <dt>Can I bring my Motra history?</dt>
                 <dd>
-                  Import is planned, not built yet. Export your workout data from Motra before it shuts down so you have it
-                  ready.
+                  Planned, not built yet. Export your workout data from Motra before it shuts down so you have it ready.
                 </dd>
               </div>
               <div>
@@ -598,8 +664,8 @@ export default function Home() {
               <div>
                 <dt>Can my AI create workout templates?</dt>
                 <dd>
-                  Not in the current beta. VoiceLift MCP is read only today, and creating workout templates from your AI
-                  is on the roadmap.
+                  Today your AI can read your sets. Next up: let your AI log and edit sets, not only create templates.
+                  VoiceLift MCP is read only today. Write access is being built.
                 </dd>
               </div>
               <div>

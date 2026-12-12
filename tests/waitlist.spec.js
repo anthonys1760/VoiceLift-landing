@@ -166,6 +166,9 @@ test('bottom waitlist form posts watch_priority, succeeds, and fires GA4 waitlis
   const form = page.locator('#waitlist form')
   await form.locator('input[name="email"]').fill('bottom@example.com')
   await form.locator('input[name="uses_watch"]').uncheck()
+  await expect(form.locator('input[name="watch_priority"][value="reliable_watch_sync"]')).toBeVisible()
+  await expect(form.getByText('Reliable Watch sync', { exact: true })).toBeVisible()
+  await expect(form.getByText('Tap first logging', { exact: true })).toBeVisible()
   await form.locator('input[name="watch_priority"][value="watch_voice_logging"]').check()
   await form.locator('button[type="submit"]').click()
 

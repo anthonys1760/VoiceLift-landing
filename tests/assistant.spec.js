@@ -60,7 +60,7 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('.assist-intro .pill')).toHaveText('Live now')
   await expect(section).not.toContainText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
-  await expect(section.locator('.assist-spotter')).toContainText('Built into VoiceLift. Zero setup.')
+  await expect(section.locator('.assist-spotter')).toContainText('Optional · Built into VoiceLift. Zero setup.')
   await expect(section.locator('.assist-spotter .lede')).toContainText('form tips')
   await expect(section.locator('.assist-spotter .lede')).toContainText('what to work on next based on')
   await expect(section.locator('.assist-spotter .lede')).toContainText('breaking through a plateau')
@@ -70,12 +70,12 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveText('VoiceLift MCP')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('font-weight', '700')
-  await expect(section.locator('.assist-copy .lede')).toContainText('MCP is read only today.')
+  await expect(section.locator('.assist-copy .lede')).toContainText('Today your AI can read your sets.')
   await expect(section.locator('.assist-copy .lede')).toContainText(
-    'Creating workout templates from your AI is on the roadmap.',
+    'Next up: let your AI log and edit sets, not only create templates.',
   )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
-    'Read only for now: it answers questions today over OAuth 2.1. Creating workout templates from your AI is on the roadmap.',
+    'Read only for now: it answers questions today over OAuth 2.1. Write access is being built so your AI can log and edit sets, not only create templates.',
   )
   await expect(section.locator('#assistant-form')).toHaveCount(0)
   await expect(section.locator('.assist-code').first()).toHaveText(MCP_URL)
@@ -184,12 +184,13 @@ test('assistant section is two columns on desktop and stacked in spec order on m
       copyLeft: copy.x,
     }
   })
+  expect(desktop.copyTop).toBeGreaterThan(desktop.introBottom)
   expect(desktop.spotterCopyTop).toBeGreaterThan(desktop.introBottom)
   expect(desktop.spotterPhoneX).toBeGreaterThan(desktop.spotterCopyX)
   expect(Math.abs(desktop.spotterCopyMidY - desktop.spotterPhoneMidY)).toBeLessThan(8)
   expect(desktop.mockX).toBeGreaterThan(desktop.copyX)
   expect(Math.abs(desktop.copyMidY - desktop.mockMidY)).toBeLessThan(8)
-  expect(desktop.copyTop).toBeGreaterThan(desktop.spotterBottom - 1)
+  expect(desktop.spotterCopyTop).toBeGreaterThan(Math.max(desktop.copyBottom, desktop.mockBottom) - 1)
   expect(desktop.proofTop).toBeGreaterThan(desktop.copyBottom)
   expect(desktop.proofTop).toBeGreaterThan(desktop.mockBottom)
   expect(desktop.proofTop).toBeGreaterThan(desktop.spotterBottom)
@@ -218,13 +219,13 @@ test('assistant section is two columns on desktop and stacked in spec order on m
     }
   })
   expect(tops.pill).toBeLessThan(tops.h2)
-  expect(tops.h2).toBeLessThan(tops.spotter)
-  expect(tops.spotterBody).toBeLessThan(tops.phone)
-  expect(tops.phone).toBeLessThan(tops.mcp)
+  expect(tops.h2).toBeLessThan(tops.mcp)
   expect(tops.mcp).toBeLessThan(tops.body)
   expect(tops.body).toBeLessThan(tops.supported)
   expect(tops.supported).toBeLessThan(tops.mock)
-  expect(tops.mock).toBeLessThan(tops.proof)
+  expect(tops.mock).toBeLessThan(tops.spotter)
+  expect(tops.spotterBody).toBeLessThan(tops.phone)
+  expect(tops.phone).toBeLessThan(tops.proof)
   expect(tops.proof).toBeLessThan(tops.cta)
 
   const pillBox = await page.locator('#assistant .assist-intro .pill').boundingBox()
