@@ -85,10 +85,9 @@ export default function Home() {
     )
     for (const name of [
       'familiar',
-      'watch-first',
+      'watch',
       'founder',
       'compare',
-      'watch',
       'iphone',
       'assistant',
       'motra',
@@ -219,34 +218,52 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="watch-first" data-section="watch-first" aria-labelledby="h-watch-first">
+        <section id="watch" data-section="watch" aria-labelledby="h-watch">
           <div className="wrap">
             <p className="k">Watch first</p>
-            <h2 id="h-watch-first">Log on the Watch first. Sync when you are back in range.</h2>
+            <h2 id="h-watch">Log on the Watch first. Sync when you are back in range.</h2>
             <p className="lede">
-              Tap logging works with your phone in the locker. Sets save on the Watch and sync when you are back in
-              range. Voice needs your phone and a connection today.
+              Tap logging works from your wrist even when your iPhone is in the locker.
             </p>
-            <div className="pains">
-              <article className="pain">
-                <span className="k">01 · Reliable Watch sync</span>
-                <h3>Sets save on your wrist</h3>
-                <p>
-                  Sets save locally on your Apple Watch first and sync cleanly when your iPhone is back in range.
-                </p>
+            <div className="beats">
+              <article className="beat">
+                <span className="k">01 · Confirm or fix</span>
+                <div className="wz">
+                  <WatchShot
+                    src={screens.watchConfirm}
+                    alt="VoiceLift Apple Watch confirm screen showing Bench Press, 225 lb highlighted, 5 reps, 1 sets, and Log 225 × 5."
+                    variant="beat"
+                    loading="lazy"
+                  />
+                </div>
+                <h3>Check it, then log</h3>
+                <p>Review weight, reps, and sets. Dial the Digital Crown if needed, then tap to log.</p>
               </article>
-              <article className="pain">
-                <span className="k">02 · Phone in the locker</span>
-                <h3>Keep training on the Watch</h3>
-                <p>
-                  Tap to log sets and run your rest timer straight from your wrist without carrying your phone across
-                  the gym.
-                </p>
+              <article className="beat">
+                <span className="k">02 · Tap offline</span>
+                <div className="wz">
+                  <WatchShot
+                    src={screens.watchTapLog}
+                    alt="VoiceLift Apple Watch library showing search, filter, My Lifts, Bench Press 225 lb × 5, and Shoulder Press."
+                    variant="beat"
+                    loading="lazy"
+                  />
+                </div>
+                <h3>Pick a lift and tap</h3>
+                <p>In a loud gym or with no signal, pick a lift from your library and tap through sets.</p>
               </article>
-              <article className="pain">
-                <span className="k">03 · Tap fallback for loud gyms</span>
-                <h3>Say it, or tap it</h3>
-                <p>Say the set when you want, or tap it whenever the gym is loud or crowded.</p>
+              <article className="beat">
+                <span className="k">03 · Saved on your wrist</span>
+                <div className="wz">
+                  <WatchShot
+                    src={screens.watchLoggedSets}
+                    alt="VoiceLift Apple Watch logged sets showing Bench Press, Add Set, and set 1 as 5 × 225 lb with a check."
+                    variant="beat"
+                    loading="lazy"
+                  />
+                </div>
+                <h3>Syncs when you are back</h3>
+                <p>Every set saves on Apple Watch and syncs once your iPhone is back in range.</p>
               </article>
             </div>
           </div>
@@ -375,66 +392,6 @@ export default function Home() {
               voice logging and Auto Reps on Apple Watch with Splyt Pro (
               <a href="https://splyt.fit/help/voice-logging">splyt.fit/help/voice-logging</a>).
             </p>
-          </div>
-        </section>
-
-        <section id="watch" data-section="watch" aria-labelledby="h-watch">
-          <div className="wrap">
-            <p className="k">The Watch app</p>
-            <h2 id="h-watch">
-              Log on the Watch first. Sync when you are back in range.
-            </h2>
-            <p className="lede">
-              Say &ldquo;225 for 5.&rdquo; One tap to fix. The Apple Watch app is in the TestFlight beta with the
-              iPhone app. Tap logging works with your phone in the locker. Sets save on the Watch and sync when you are
-              back in range. Voice needs your phone and a connection today.
-            </p>
-            <div className="beats">
-              <article className="beat">
-                <span className="k">01 · Start</span>
-                <div className="wz">
-                  <WatchShot
-                    src={screens.watchHome}
-                    alt="VoiceLift Apple Watch home from the TestFlight beta: weekly workout bars, Start, and a mic control."
-                    variant="beat"
-                    loading="lazy"
-                  />
-                </div>
-                <h3>Start on the wrist</h3>
-                <p>
-                  Start a session from the watch. You say the set, then confirm or fix with one tap.
-                </p>
-              </article>
-              <article className="beat">
-                <span className="k">02 · Rest timer</span>
-                <div className="wz">
-                  <WatchShot
-                    src={screens.watchRestTimer}
-                    alt="VoiceLift Apple Watch rest timer from the TestFlight beta: countdown from 0:30 with 15 second adjust, Skip and Done."
-                    variant="beat"
-                    loading="lazy"
-                  />
-                </div>
-                <h3>Countdown after each set</h3>
-                <p>
-                  After a set, a countdown starts from your rest length. Adjust by 15 seconds either way, or tap Skip
-                  or Done.
-                </p>
-              </article>
-              <article className="beat">
-                <span className="k">03 · Recovery</span>
-                <div className="wz">
-                  <WatchShot
-                    src={screens.watchRecovery}
-                    alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle groups with freshness percentages."
-                    variant="beat"
-                    loading="lazy"
-                  />
-                </div>
-                <h3>Recovery on the wrist</h3>
-                <p>See which muscle groups are still fresh.</p>
-              </article>
-            </div>
           </div>
         </section>
 

@@ -814,9 +814,18 @@ a { color: inherit; }
 .cmp .sm { display: block; color: var(--faint); font-weight: 500; font-size: 13px; margin-top: 2px; }
 
 /* beats */
-.vl-home #watch { padding-top: 0; }
-.beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+.beats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  gap: 24px;
+  margin-top: 44px;
+  align-items: stretch;
+}
 .beat {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
@@ -826,7 +835,12 @@ a { color: inherit; }
 .beat .wz { height: 500px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
 .beat .k { display: block; margin-bottom: 12px; }
 .beat h3 { font-size: 20px; margin-top: 10px; }
-.beat p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+.beat p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
 
 /* iphone */
 .vl-home #iphone { background: #0d0d0e; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -1660,7 +1674,11 @@ a { color: inherit; }
   .three,
   .tl,
   .steps,
-  .faq { grid-template-columns: 1fr; gap: 16px; }
+  .faq { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  .beat {
+    display: block;
+    grid-row: auto;
+  }
   .beat .wz { height: 490px; }
   .ip-lock,
   .priv { grid-template-columns: 1fr; gap: 24px; }
