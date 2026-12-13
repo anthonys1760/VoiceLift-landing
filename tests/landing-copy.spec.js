@@ -29,28 +29,26 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
     const sections = [...document.querySelectorAll('main > section, main > header')]
     return sections.map((el) => el.id)
   })
-  expect(order.indexOf('watch-first')).toBe(order.indexOf('familiar') + 1)
+  expect(order.indexOf('watch')).toBe(order.indexOf('familiar') + 1)
+  expect(order.filter((id) => id === 'watch-first')).toHaveLength(0)
 
-  const tiles = page.locator('#watch-first')
-  await expect(tiles.locator('#h-watch-first')).toHaveText(
+  const watch = page.locator('#watch')
+  await expect(watch.locator('#h-watch')).toHaveText(
     'Log on the Watch first. Sync when you are back in range.',
   )
-  await expect(tiles.locator('.pain')).toHaveCount(3)
-  await expect(tiles.locator('.pain').nth(0)).toContainText('Reliable Watch sync')
-  await expect(tiles.locator('.pain').nth(0)).toContainText(
-    'Sets save locally on your Apple Watch first and sync cleanly when your iPhone is back in range.',
+  await expect(page.getByRole('heading', { name: 'Log on the Watch first. Sync when you are back in range.' })).toHaveCount(1)
+  await expect(watch.locator('.beat')).toHaveCount(3)
+  await expect(watch.locator('.beat').nth(0)).toContainText('Confirm or fix')
+  await expect(watch.locator('.beat').nth(0)).toContainText(
+    'Review weight, reps, and sets. Dial the Digital Crown if needed, then tap to log.',
   )
-  await expect(tiles.locator('.pain').nth(1)).toContainText('Phone in the locker')
-  await expect(tiles.locator('.pain').nth(1)).toContainText(
-    'Tap to log sets and run your rest timer straight from your wrist without carrying your phone across the gym.',
+  await expect(watch.locator('.beat').nth(1)).toContainText('Tap offline')
+  await expect(watch.locator('.beat').nth(1)).toContainText(
+    'In a loud gym or with no signal, pick a lift from your library and tap through sets.',
   )
-  await expect(tiles.locator('.pain').nth(2)).toContainText('Tap fallback for loud gyms')
-  await expect(tiles.locator('.pain').nth(2)).toContainText(
-    'Say the set when you want, or tap it whenever the gym is loud or crowded.',
-  )
-
-  await expect(page.locator('#h-watch')).toHaveText(
-    'Log on the Watch first. Sync when you are back in range.',
+  await expect(watch.locator('.beat').nth(2)).toContainText('Saved on your wrist')
+  await expect(watch.locator('.beat').nth(2)).toContainText(
+    'Every set saves on Apple Watch and syncs once your iPhone is back in range.',
   )
 
   const lockerCopy =
@@ -85,11 +83,11 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
   await expect(page.locator('.legal')).toContainText('Tap first logging')
 })
 
-test('watch first tiles are three columns on desktop and one column on mobile', async ({ page }) => {
+test('watch cards are three columns on desktop and one column on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
-  const desktop = await page.locator('#watch-first .pains').evaluate((grid) => {
-    const items = [...grid.querySelectorAll('.pain')].map((el) => el.getBoundingClientRect())
+  const desktop = await page.locator('#watch .beats').evaluate((grid) => {
+    const items = [...grid.querySelectorAll('.beat')].map((el) => el.getBoundingClientRect())
     return {
       xs: items.map((box) => box.x),
       ys: items.map((box) => box.y),
@@ -101,8 +99,8 @@ test('watch first tiles are three columns on desktop and one column on mobile', 
   expect(Math.abs(desktop.ys[1] - desktop.ys[2])).toBeLessThan(8)
 
   await page.setViewportSize({ width: 390, height: 844 })
-  const mobile = await page.locator('#watch-first .pains').evaluate((grid) => {
-    const items = [...grid.querySelectorAll('.pain')].map((el) => el.getBoundingClientRect())
+  const mobile = await page.locator('#watch .beats').evaluate((grid) => {
+    const items = [...grid.querySelectorAll('.beat')].map((el) => el.getBoundingClientRect())
     return {
       xs: items.map((box) => box.x),
       ys: items.map((box) => box.y),
