@@ -18,7 +18,7 @@ test('MCP announcement banner is on home and privacy', async ({ page }) => {
   await expect(banner).toBeVisible()
   await expect(banner).toHaveAttribute('role', 'region')
   await expect(banner).toHaveAttribute('aria-labelledby', 'mcp-banner-msg')
-  await expect(banner).toContainText('VoiceLift MCP is live.')
+  await expect(banner).toContainText('VoiceLift MCP write is now live.')
   await expect(banner.getByRole('link', { name: 'Connect now' })).toHaveAttribute('href', /#assistant$/)
 
   await page.goto('/privacy')
