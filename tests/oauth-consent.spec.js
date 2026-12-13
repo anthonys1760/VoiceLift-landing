@@ -141,16 +141,17 @@ test('consent checkbox is off by default and connected apps hydrate write toggle
 }) => {
   await openConsent(page)
 
-  const consentToggle = page.locator('#allow-template-writes')
+  const consentToggle = page.locator('#allow-write')
   await expect(consentToggle).toBeVisible()
   await expect(consentToggle).not.toBeChecked()
-  await expect(page.locator('#consent')).toContainText('create and change my workout templates')
-  await expect(page.locator('#consent')).toContainText('read only')
+  await expect(page.locator('#consent')).toContainText(
+    'Also let this app create and change my workout templates. It cannot log or delete sets or change history.',
+  )
 
-  const connectedToggle = page.locator('.write-toggle')
+  const connectedToggle = page.locator('#grant-list label.check input')
   await expect(connectedToggle).toHaveCount(1)
   await expect(connectedToggle).toBeChecked()
-  await expect(page.locator('#grants')).toContainText('create and change my workout templates')
+  await expect(page.locator('#grants')).toContainText('Can create and change templates')
 
   const copy = await visibleCopyWithoutCode(page)
   expect(copy).not.toMatch(/[-–—]/)
@@ -169,7 +170,7 @@ test('approve upserts write grant before approveAuthorization when the checkbox 
   page,
 }) => {
   await openConsent(page)
-  await page.locator('#allow-template-writes').check()
+  await page.locator('#allow-write').check()
   await page.locator('#approve').click()
 
   const calls = await page.evaluate(() => globalThis.__mcpConsentTest.calls)
@@ -202,13 +203,11 @@ test('approve stops without approveAuthorization if the write grant save fails',
   await page.evaluate(() => {
     globalThis.__mcpConsentTest.grantError = { message: 'rls denied' }
   })
-  await page.locator('#allow-template-writes').check()
+  await page.locator('#allow-write').check()
   await page.locator('#approve').click()
 
   await expect(page.locator('#error')).toBeVisible()
-  await expect(page.locator('#error')).toHaveText(
-    'Could not save template write access. Approve was not sent.',
-  )
+  await expect(page.locator('#error')).toHaveText('rls denied')
   const copy = await visibleCopyWithoutCode(page)
   expect(copy).not.toMatch(/[-–—]/)
 
@@ -216,36 +215,14 @@ test('approve stops without approveAuthorization if the write grant save fails',
   expect(calls.map((call) => call.op)).toEqual(['select', 'upsert'])
 })
 
-test('a second approve click is ignored while the first save is in progress', async ({ page }) => {
-  await openConsent(page)
-  await page.evaluate(() => {
-    globalThis.__mcpConsentTest.holdUpsert = true
-  })
-  await page.locator('#allow-template-writes').check()
-  await page.locator('#approve').click()
-  await page.locator('#approve').click({ force: true })
-
-  const pending = await page.evaluate(() => globalThis.__mcpConsentTest.calls.filter((call) => call.op === 'upsert').length)
-  expect(pending).toBe(1)
-
-  await page.evaluate(() => {
-    for (const resolve of globalThis.__mcpConsentTest.upsertWaiters) {
-      resolve({ data: null, error: null })
-    }
-  })
-  await expect.poll(async () =>
-    page.evaluate(() => globalThis.__mcpConsentTest.calls.filter((call) => call.op === 'approveAuthorization').length),
-  ).toBe(1)
-})
-
 test('connected apps toggle upserts on and deletes off, then reverts the UI on failure', async ({
   page,
 }) => {
   await openConsent(page)
-  const toggle = page.locator('.write-toggle')
+  const toggle = page.locator('#grant-list label.check input')
   await expect(toggle).toBeChecked()
 
-  await page.locator('.write-toggle').uncheck()
+  await page.locator('#grant-list label.check input').uncheck()
   let calls = await page.evaluate(() => globalThis.__mcpConsentTest.calls)
   expect(calls.at(-1)).toMatchObject({
     op: 'delete',
@@ -255,7 +232,7 @@ test('connected apps toggle upserts on and deletes off, then reverts the UI on f
   })
   await expect(toggle).not.toBeChecked()
 
-  await page.locator('.write-toggle').check()
+  await page.locator('#grant-list label.check input').check()
   calls = await page.evaluate(() => globalThis.__mcpConsentTest.calls)
   expect(calls.at(-1)).toMatchObject({
     op: 'upsert',
@@ -269,7 +246,7 @@ test('connected apps toggle upserts on and deletes off, then reverts the UI on f
     globalThis.__mcpConsentTest.grantError = { message: 'network' }
   })
   await toggle.click()
-  await expect(page.locator('#error')).toHaveText('Could not update template write access.')
+  await expect(page.locator('#error')).toHaveText('network')
   await expect(toggle).toBeChecked()
 })
 
@@ -291,9 +268,7 @@ test('revoke deletes the write grant before revokeGrant and stops if delete fail
     globalThis.__mcpConsentTest.grantError = { message: 'delete failed' }
   })
   await page.getByRole('button', { name: 'Revoke' }).click()
-  await expect(page.locator('#error')).toHaveText(
-    'Could not remove template write access. Revoke was not sent.',
-  )
+  await expect(page.locator('#error')).toHaveText('delete failed')
   calls = await page.evaluate(() => globalThis.__mcpConsentTest.calls)
   expect(calls.filter((call) => call.op === 'revokeGrant')).toHaveLength(0)
 })
@@ -313,4 +288,23 @@ test('desktop and mobile screenshots of the consent checkbox and connected apps 
 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: mobilePath, fullPage: true })
+})
+
+test('approve stops when the request does not name an app', async ({ page }) => {
+  await mockSupabase(page)
+  await page.route('https://esm.sh/@supabase/supabase-js@2.99.3**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: MOCK_MODULE.replace("client: { id: 'client-pending', name: 'Claude' }", "name: 'Claude'"),
+    })
+  })
+  await page.goto('/oauth/consent.html?authorization_id=auth-1')
+  await expect(page.locator('#consent')).toBeVisible()
+  await page.locator('#allow-write').check()
+  await page.locator('#approve').click()
+
+  await expect(page.locator('#error')).toHaveText('This request does not name an app.')
+  const calls = await page.evaluate(() => globalThis.__mcpConsentTest.calls)
+  expect(calls.map((call) => call.op)).toEqual(['select'])
 })

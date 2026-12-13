@@ -112,6 +112,29 @@
       flex: none;
       accent-color: var(--volt);
     }
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin: 1rem 0 0.25rem;
+      padding: 0.85rem 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .check input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0.15rem 0 0;
+      flex: none;
+      accent-color: var(--volt);
+    }
+    #grant-list li { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); }
+    #grant-list li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
     .grant-item {
       list-style: none;
       margin: 0 0 1rem;
@@ -120,7 +143,7 @@
     }
     .grant-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
     .grant-meta { color: var(--text); margin: 0 0 0.5rem; }
-    #grant-list { margin: 0; padding: 0; }
+    #grant-list { margin: 0; padding: 0; list-style: none; }
     button {
       font: inherit;
       font-weight: 700;
@@ -160,13 +183,10 @@
     <p id="status">Checking this request.</p>
     <section id="consent" hidden>
       <p><strong id="client-name">This app</strong> is asking to read your VoiceLift workouts.</p>
-      <p>If you approve, this app can read your logged sets, exercise names, notes, and templates. VoiceLift cannot control what that app does with them after you connect it. Access stays read only unless you also allow template writes below.</p>
+      <p>If you approve, this app can read your logged sets, exercise names, notes, and templates. VoiceLift cannot control what that app does with them after you connect it.</p>
+      <label class="check"><input type="checkbox" id="allow-write" /> Also let this app create and change my workout templates. It cannot log or delete sets or change history.</label>
       <p>Redirect: <code id="redirect-uri"></code></p>
       <p>Scopes: <code id="scopes"></code></p>
-      <label class="choice" for="allow-template-writes">
-        <input type="checkbox" id="allow-template-writes" />
-        <span>Allow this app to create and change my workout templates. Leave this off to keep access read only.</span>
-      </label>
       <button type="button" id="approve">Approve</button>
       <button type="button" class="secondary" id="deny">Deny</button>
     </section>
@@ -191,31 +211,12 @@
     const consent = document.querySelector('#consent');
     const signIn = document.querySelector('#sign-in');
     const grants = document.querySelector('#grants');
-    const approveButton = document.querySelector('#approve');
-    const writeCheckbox = document.querySelector('#allow-template-writes');
     const params = new URLSearchParams(location.search);
     const authorizationId = params.get('authorization_id');
-
-    let busy = false;
-    let pendingClientId = null;
 
     function fail(message) {
       errorBox.hidden = false;
       errorBox.textContent = message;
-    }
-
-    function clearError() {
-      errorBox.hidden = true;
-      errorBox.textContent = '';
-    }
-
-    function setBusy(next) {
-      busy = next;
-      approveButton.disabled = next;
-      writeCheckbox.disabled = next;
-      document.querySelectorAll('.write-toggle, .revoke').forEach((el) => {
-        el.disabled = next;
-      });
     }
 
     if (!SUPABASE_PUBLISHABLE_KEY) {
@@ -226,99 +227,54 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
       });
 
-      async function listWriteClientIds() {
-        const { data, error } = await supabase.from('mcp_write_grants').select('client_id');
-        if (error) {
-          fail('Could not load template write access for connected apps.');
-          return new Set();
-        }
-        return new Set((data || []).map((row) => row.client_id).filter(Boolean));
-      }
-
-      async function allowWrite(clientId) {
-        const { error } = await supabase
-          .from('mcp_write_grants')
-          .upsert({ client_id: clientId }, { onConflict: 'user_id,client_id', ignoreDuplicates: true });
-        return error;
-      }
-
-      async function disallowWrite(clientId) {
-        const { error } = await supabase.from('mcp_write_grants').delete().eq('client_id', clientId);
-        return error;
+      // Read-only unless a row is here. Written with the user's own session, never the app's.
+      async function setWrite(clientId, on) {
+        const table = supabase.from('mcp_write_grants');
+        const { error } = on
+          ? await table.upsert({ client_id: clientId }, { onConflict: 'user_id,client_id', ignoreDuplicates: true })
+          : await table.delete().eq('client_id', clientId);
+        if (error) fail(error.message);
+        return !error;
       }
 
       async function showGrants() {
         if (!supabase.auth.oauth?.listGrants) return;
         const listed = await supabase.auth.oauth.listGrants();
         if (listed.error || !Array.isArray(listed.data)) return;
-        const writeIds = listed.data.length ? await listWriteClientIds() : new Set();
         const list = document.querySelector('#grant-list');
+        const allowed = await supabase.from('mcp_write_grants').select('client_id');
+        if (allowed.error) fail(allowed.error.message);
+        const writers = new Set((allowed.data || []).map((row) => row.client_id));
         list.replaceChildren();
         for (const grant of listed.data) {
-          const clientId = grant.client?.id;
           const item = document.createElement('li');
-          item.className = 'grant-item';
-          const meta = document.createElement('p');
-          meta.className = 'grant-meta';
-          meta.textContent = `${grant.client?.name || 'App'} · ${(grant.scopes || []).join(' ') || 'no scopes listed'}`;
-          item.append(meta);
-          if (clientId) {
-            const toggleLabel = document.createElement('label');
-            toggleLabel.className = 'choice';
-            const toggle = document.createElement('input');
-            toggle.type = 'checkbox';
-            toggle.className = 'write-toggle';
-            toggle.dataset.clientId = clientId;
-            toggle.checked = writeIds.has(clientId);
-            const copy = document.createElement('span');
-            copy.textContent = 'Allow this app to create and change my workout templates';
-            toggle.addEventListener('change', async () => {
-              if (busy) {
-                toggle.checked = !toggle.checked;
-                return;
-              }
-              clearError();
-              setBusy(true);
-              const wanted = toggle.checked;
-              const error = wanted ? await allowWrite(clientId) : await disallowWrite(clientId);
-              if (error) {
-                toggle.checked = !wanted;
-                fail('Could not update template write access.');
-              }
-              setBusy(false);
-            });
-            toggleLabel.append(toggle, copy);
-            item.append(toggleLabel);
-          }
+          item.textContent = `${grant.client?.name || 'App'} · ${(grant.scopes || []).join(' ') || 'no scopes listed'}`;
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = 'secondary revoke';
+          button.className = 'secondary';
           button.textContent = 'Revoke';
-          button.addEventListener('click', async () => {
-            if (busy) return;
-            if (!clientId) {
-              fail('This connected app is missing a client id, so it cannot be revoked.');
-              return;
-            }
-            clearError();
-            setBusy(true);
-            const grantError = await disallowWrite(clientId);
-            if (grantError) {
-              fail('Could not remove template write access. Revoke was not sent.');
-              setBusy(false);
-              return;
-            }
-            const revoked = await supabase.auth.oauth.revokeGrant({ clientId });
-            if (revoked.error) fail(revoked.error.message);
-            setBusy(false);
-            if (!revoked.error) await showGrants();
+          const write = document.createElement('label');
+          write.className = 'check';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.checked = writers.has(grant.client.id);
+          box.addEventListener('change', async () => {
+            if (!(await setWrite(grant.client.id, box.checked))) box.checked = !box.checked;
           });
-          item.append(button);
+          write.append(box, 'Can create and change templates');
+          button.addEventListener('click', async () => {
+            if (!(await setWrite(grant.client.id, false))) return;
+            const revoked = await supabase.auth.oauth.revokeGrant({ clientId: grant.client.id });
+            if (revoked.error) fail(revoked.error.message);
+            else showGrants();
+          });
+          item.append(write, button);
           list.append(item);
         }
         grants.hidden = listed.data.length === 0;
-        if (busy) setBusy(true);
       }
+
+      let requestClientId = null;
 
       async function showRequest() {
         if (!authorizationId) {
@@ -335,9 +291,8 @@
           location.href = details.data.redirect_url;
           return;
         }
-        pendingClientId = details.data.client?.id || null;
-        writeCheckbox.checked = false;
         status.textContent = 'Review this app before you connect it.';
+        requestClientId = details.data.client?.id ?? null;
         document.querySelector('#client-name').textContent = details.data.client?.name || 'This app';
         document.querySelector('#redirect-uri').textContent = details.data.redirect_uri || '';
         document.querySelector('#scopes').textContent = details.data.scope || 'openid';
@@ -353,7 +308,7 @@
         }
         signIn.hidden = true;
         await showRequest();
-        if (authorizationId) await showGrants();
+        await showGrants();
       }
 
       signIn.addEventListener('submit', async (event) => {
@@ -365,44 +320,22 @@
         else signedIn();
       });
 
-      approveButton.addEventListener('click', async () => {
-        if (busy) return;
-        if (!pendingClientId) {
-          fail('This request is missing a client id, so approve was not sent.');
-          return;
-        }
-        clearError();
-        setBusy(true);
-        const grantError = writeCheckbox.checked
-          ? await allowWrite(pendingClientId)
-          : await disallowWrite(pendingClientId);
-        if (grantError) {
-          fail('Could not save template write access. Approve was not sent.');
-          setBusy(false);
+      document.querySelector('#approve').addEventListener('click', async () => {
+        const allow = document.querySelector('#allow-write').checked;
+        // Settled before the redirect. An unticked box also clears an earlier permission.
+        if (!requestClientId || !(await setWrite(requestClientId, allow))) {
+          if (!requestClientId) fail('This request does not name an app.');
           return;
         }
         const result = await supabase.auth.oauth.approveAuthorization(authorizationId);
-        if (result.error) {
-          fail(result.error.message);
-          setBusy(false);
-          return;
-        }
-        if (result.data?.redirect_url) location.href = result.data.redirect_url;
-        else setBusy(false);
+        if (result.error) fail(result.error.message);
+        else if (result.data?.redirect_url) location.href = result.data.redirect_url;
       });
 
       document.querySelector('#deny').addEventListener('click', async () => {
-        if (busy) return;
-        clearError();
-        setBusy(true);
         const result = await supabase.auth.oauth.denyAuthorization(authorizationId);
-        if (result.error) {
-          fail(result.error.message);
-          setBusy(false);
-          return;
-        }
-        if (result.data?.redirect_url) location.href = result.data.redirect_url;
-        else setBusy(false);
+        if (result.error) fail(result.error.message);
+        else if (result.data?.redirect_url) location.href = result.data.redirect_url;
       });
 
       signedIn();
