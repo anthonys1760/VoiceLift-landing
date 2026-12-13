@@ -6,27 +6,185 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Connect an app to VoiceLift</title>
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f6f7f2; color: #14210b; }
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --surface: #141416;
+      --surface-2: #1c1c1f;
+      --line: #242428;
+      --line-strong: #33333a;
+      --volt: #e8ff47;
+      --volt-ink: #0a0a0a;
+      --text: #ffffff;
+      --muted: #a3a3ab;
+      --faint: #8e8e96;
+      --error: #f3a6a6;
+      --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
     main { max-width: 32rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
-    p, li { line-height: 1.45; }
-    form, section { background: #fff; border: 1px solid #d9decb; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
-    label { display: block; font-size: 0.9rem; margin-top: 0.75rem; }
-    input { width: 100%; box-sizing: border-box; margin-top: 0.25rem; padding: 0.6rem; font: inherit; border: 1px solid #b7c09a; border-radius: 8px; }
-    button { font: inherit; margin-top: 0.75rem; margin-right: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #14210b; background: #d6f25c; color: #14210b; }
-    button.secondary { background: #fff; }
-    .error { color: #8a1c1c; }
-    code { font-family: ui-monospace, monospace; font-size: 0.85em; }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo-word {
+      white-space: nowrap;
+      letter-spacing: 0.12em;
+    }
+    .logo-word b {
+      color: var(--volt);
+      font-style: normal;
+      font-weight: inherit;
+      letter-spacing: 0.12em;
+      margin-left: -0.12em;
+    }
+    .logo-mark {
+      display: block;
+      width: 58px;
+      height: 26px;
+      flex: none;
+      background: var(--volt);
+      -webkit-mask-image: url(/voicelift-mark.png);
+      mask-image: url(/voicelift-mark.png);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-mode: alpha;
+      mask-mode: alpha;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; font-weight: 800; }
+    h2 { font-size: 1.1rem; margin: 0 0 0.75rem; font-weight: 700; }
+    p, li { line-height: 1.5; color: var(--muted); }
+    strong { color: var(--text); }
+    form, section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.1rem 1.15rem 1.2rem;
+      margin: 1rem 0;
+    }
+    label { display: block; font-size: 0.9rem; margin-top: 0.75rem; color: var(--text); }
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.7rem 0.75rem;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+    }
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin: 1rem 0 0.25rem;
+      padding: 0.85rem 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .choice input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0.15rem 0 0;
+      flex: none;
+      accent-color: var(--volt);
+    }
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin: 1rem 0 0.25rem;
+      padding: 0.85rem 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .check input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0.15rem 0 0;
+      flex: none;
+      accent-color: var(--volt);
+    }
+    #grant-list li { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); }
+    #grant-list li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .grant-item {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0 0 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .grant-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .grant-meta { color: var(--text); margin: 0 0 0.5rem; }
+    #grant-list { margin: 0; padding: 0; list-style: none; }
+    button {
+      font: inherit;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      margin-right: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 0;
+      background: var(--volt);
+      color: var(--volt-ink);
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.55; cursor: progress; }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+    .error { color: var(--error); }
+    code {
+      font-family: ui-monospace, monospace;
+      font-size: 0.85em;
+      color: var(--faint);
+      word-break: break-all;
+    }
+    :focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
   </style>
 </head>
 <body>
   <main>
+    <div class="logo" aria-label="VoiceLift">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-word">VOICE<b>LIFT</b></span>
+    </div>
     <h1>Connect an app to VoiceLift</h1>
     <p id="status">Checking this request.</p>
     <section id="consent" hidden>
       <p><strong id="client-name">This app</strong> is asking to read your VoiceLift workouts.</p>
       <p>If you approve, this app can read your logged sets, exercise names, notes, and templates. VoiceLift cannot control what that app does with them after you connect it.</p>
+      <label class="check"><input type="checkbox" id="allow-write" /> Also let this app create and change my workout templates. It cannot log or delete sets or change history.</label>
       <p>Redirect: <code id="redirect-uri"></code></p>
       <p>Scopes: <code id="scopes"></code></p>
       <button type="button" id="approve">Approve</button>
@@ -69,11 +227,24 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
       });
 
+      // Read-only unless a row is here. Written with the user's own session, never the app's.
+      async function setWrite(clientId, on) {
+        const table = supabase.from('mcp_write_grants');
+        const { error } = on
+          ? await table.upsert({ client_id: clientId }, { onConflict: 'user_id,client_id', ignoreDuplicates: true })
+          : await table.delete().eq('client_id', clientId);
+        if (error) fail(error.message);
+        return !error;
+      }
+
       async function showGrants() {
         if (!supabase.auth.oauth?.listGrants) return;
         const listed = await supabase.auth.oauth.listGrants();
         if (listed.error || !Array.isArray(listed.data)) return;
         const list = document.querySelector('#grant-list');
+        const allowed = await supabase.from('mcp_write_grants').select('client_id');
+        if (allowed.error) fail(allowed.error.message);
+        const writers = new Set((allowed.data || []).map((row) => row.client_id));
         list.replaceChildren();
         for (const grant of listed.data) {
           const item = document.createElement('li');
@@ -82,16 +253,28 @@
           button.type = 'button';
           button.className = 'secondary';
           button.textContent = 'Revoke';
+          const write = document.createElement('label');
+          write.className = 'check';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.checked = writers.has(grant.client.id);
+          box.addEventListener('change', async () => {
+            if (!(await setWrite(grant.client.id, box.checked))) box.checked = !box.checked;
+          });
+          write.append(box, 'Can create and change templates');
           button.addEventListener('click', async () => {
+            if (!(await setWrite(grant.client.id, false))) return;
             const revoked = await supabase.auth.oauth.revokeGrant({ clientId: grant.client.id });
             if (revoked.error) fail(revoked.error.message);
             else showGrants();
           });
-          item.append(button);
+          item.append(write, button);
           list.append(item);
         }
         grants.hidden = listed.data.length === 0;
       }
+
+      let requestClientId = null;
 
       async function showRequest() {
         if (!authorizationId) {
@@ -109,6 +292,7 @@
           return;
         }
         status.textContent = 'Review this app before you connect it.';
+        requestClientId = details.data.client?.id ?? null;
         document.querySelector('#client-name').textContent = details.data.client?.name || 'This app';
         document.querySelector('#redirect-uri').textContent = details.data.redirect_uri || '';
         document.querySelector('#scopes').textContent = details.data.scope || 'openid';
@@ -137,6 +321,12 @@
       });
 
       document.querySelector('#approve').addEventListener('click', async () => {
+        const allow = document.querySelector('#allow-write').checked;
+        // Settled before the redirect. An unticked box also clears an earlier permission.
+        if (!requestClientId || !(await setWrite(requestClientId, allow))) {
+          if (!requestClientId) fail('This request does not name an app.');
+          return;
+        }
         const result = await supabase.auth.oauth.approveAuthorization(authorizationId);
         if (result.error) fail(result.error.message);
         else if (result.data?.redirect_url) location.href = result.data.redirect_url;
