@@ -154,6 +154,15 @@ test('consent checkbox is off by default and connected apps hydrate write toggle
 
   const copy = await visibleCopyWithoutCode(page)
   expect(copy).not.toMatch(/[-–—]/)
+
+  const word = page.locator('.logo-word')
+  await expect(word).toHaveText('VOICELIFT')
+  expect(await word.innerText()).not.toMatch(/\s/)
+  const markImage = await page.locator('.logo-mark').evaluate((el) => {
+    const styles = getComputedStyle(el)
+    return styles.webkitMaskImage || styles.maskImage
+  })
+  expect(markImage).toMatch(/voicelift-mark\.png/)
 })
 
 test('approve upserts write grant before approveAuthorization when the checkbox is ticked', async ({
