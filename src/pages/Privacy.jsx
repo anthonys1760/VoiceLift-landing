@@ -12,7 +12,7 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 12, 2026</p>
+          <p className="updated">Last updated: December 13, 2026</p>
 
           <h2>What we collect</h2>
           <p>On this TestFlight invite form we collect:</p>
@@ -61,9 +61,12 @@ export default function Privacy() {
 
           <h2>VoiceLift MCP</h2>
           <p>
-            Connecting an external AI client to VoiceLift MCP uses OAuth 2.1. Access is read only over your workout
-            history today, and write access is being built. You choose which client connects, and you can revoke access
-            anytime.
+            Connecting an external AI client to VoiceLift MCP uses OAuth 2.1. Reads stay on for a connected client.
+            Writing is off for each app until you turn it on at{' '}
+            <a href="https://voicelift.app/oauth/consent">voicelift.app/oauth/consent</a>. A connected AI assistant can
+            draft, create, update and undo workout templates. Undo works for 7 days, unless the template was edited
+            since. It can&apos;t log or delete sets or change your history. You choose which client connects, and you
+            can revoke access anytime.
           </p>
 
           <h2>Retention</h2>

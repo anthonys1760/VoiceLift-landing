@@ -23,7 +23,7 @@ test('top announcement banner is visible and links to the assistant section', as
   await expect(banner).toBeVisible()
   await expect(banner.locator('.pill')).toHaveText('Live')
   await expect(banner).toContainText(
-    'VoiceLift MCP is live. Connect your training history to Claude, Grok Bot, or any OAuth 2.1 MCP client.',
+    'VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout templates.',
   )
   const cta = banner.getByRole('link', { name: 'Connect now' })
   await expect(cta).toHaveAttribute('href', /#assistant$/)
@@ -57,7 +57,7 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   expect(order.indexOf('motra')).toBe(order.indexOf('assistant') + 1)
 
   const section = page.locator('#assistant')
-  await expect(section.locator('.assist-intro .pill')).toHaveText('Live now')
+  await expect(section.locator('.assist-intro .pill')).toHaveText('Write is live')
   await expect(section).not.toContainText('Coming soon')
   await expect(section.locator('#h-assistant')).toHaveText('Ask your AI about your lifts.')
   await expect(section.locator('.assist-spotter')).toContainText('Optional · Built into VoiceLift. Zero setup.')
@@ -70,13 +70,22 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveText('VoiceLift MCP')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('font-weight', '700')
-  await expect(section.locator('.assist-copy .lede')).toContainText('Today your AI can read your sets.')
+  await expect(section.locator('.assist-copy .lede')).toContainText('VoiceLift MCP write is now live.')
   await expect(section.locator('.assist-copy .lede')).toContainText(
-    'Next up: let your AI log and edit sets, not only create templates.',
+    'A connected AI assistant can draft, create, update and undo workout templates.',
   )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
-    'Read only for now: it answers questions today over OAuth 2.1. Write access is being built so your AI can log and edit sets, not only create templates.',
+    'Writing is off for each app until you turn it on at voicelift.app/oauth/consent. It can\'t log or delete sets or change your history.',
   )
+  await expect(section.locator('.assist-proof li').nth(1).getByRole('link', { name: 'voicelift.app/oauth/consent' })).toHaveAttribute(
+    'href',
+    'https://voicelift.app/oauth/consent',
+  )
+  await expect(section.locator('.assist-proof li').nth(2)).toContainText(
+    'Tested: a template an assistant saved showed up in the app. Undo works for 7 days, unless the template was edited since.',
+  )
+  await expect(section).not.toContainText('read only')
+  await expect(section).not.toContainText('Write access is being built')
   await expect(section.locator('#assistant-form')).toHaveCount(0)
   await expect(section.locator('.assist-code').first()).toHaveText(MCP_URL)
   await expect(section.locator('.src')).toHaveText('VoiceLift is not affiliated with Anthropic or xAI.')
@@ -119,6 +128,11 @@ test('assistant setup tabs switch Claude, Grok Bot, and other MCP client steps',
   await expect(desktop).toBeVisible()
   await expect(desktop).toContainText('Open Settings and go to Connectors.')
   await expect(desktop).toContainText('Paste the server URL from above as the remote MCP server URL.')
+  await expect(desktop).toContainText('Writing is off for each app until you turn it on at voicelift.app/oauth/consent.')
+  await expect(section.locator('.assist-setup-note').getByRole('link', { name: 'voicelift.app/oauth/consent' })).toHaveAttribute(
+    'href',
+    'https://voicelift.app/oauth/consent',
+  )
   await expect(desktop.locator('code')).toHaveText(['VoiceLift', 'voicelift.app'])
   await expect(code).toBeHidden()
   await expect(grok).toBeHidden()
@@ -299,6 +313,62 @@ test('assistant setup card and tabs fit inside the 390px viewport', async ({ pag
   expect(report.volumeWraps).toBe(false)
   expect(report.tabsFit).toBe(true)
   expect(report.stepsFit).toBe(true)
+})
+
+test('FAQ JSON-LD includes VoiceLift MCP write copy', async ({ page }) => {
+  await page.goto('/')
+  const faqLd = await page.evaluate(() => {
+    const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')]
+    return scripts
+      .map((el) => {
+        try {
+          return JSON.parse(el.textContent)
+        } catch {
+          return null
+        }
+      })
+      .find((data) => data?.['@type'] === 'FAQPage')
+  })
+  expect(faqLd).toBeTruthy()
+  const templates = faqLd.mainEntity.find((item) => item.name === 'Can my AI create workout templates?')
+  expect(templates.acceptedAnswer.text).toContain('VoiceLift MCP write is now live.')
+  expect(templates.acceptedAnswer.text).toContain('https://voicelift.app/oauth/consent')
+  expect(templates.acceptedAnswer.text).not.toMatch(/\bread only\b/)
+})
+
+test('desktop and mobile screenshots of MCP write copy sections', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'artifact screenshots are captured once in Chromium')
+  const { mkdirSync } = await import('node:fs')
+  mkdirSync('/opt/cursor/artifacts', { recursive: true })
+
+  const shots = [
+    ['.mcp-banner', 'mcp-write-banner'],
+    ['#assistant', 'mcp-write-assistant'],
+    ['#compare', 'mcp-write-compare'],
+    ['#faq', 'mcp-write-faq'],
+  ]
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  for (const [selector, name] of shots) {
+    const el = page.locator(selector)
+    await el.scrollIntoViewIfNeeded()
+    await el.screenshot({ path: `/opt/cursor/artifacts/${name}-desktop.png` })
+  }
+  await page.goto('/privacy')
+  await page.locator('.legal').scrollIntoViewIfNeeded()
+  await page.locator('.legal').screenshot({ path: '/opt/cursor/artifacts/mcp-write-privacy-desktop.png' })
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  for (const [selector, name] of shots) {
+    const el = page.locator(selector)
+    await el.scrollIntoViewIfNeeded()
+    await el.screenshot({ path: `/opt/cursor/artifacts/${name}-mobile.png` })
+  }
+  await page.goto('/privacy')
+  await page.locator('.legal').scrollIntoViewIfNeeded()
+  await page.locator('.legal').screenshot({ path: '/opt/cursor/artifacts/mcp-write-privacy-mobile.png' })
 })
 
 test('server URL control has no native scrollbar on desktop', async ({ page }) => {

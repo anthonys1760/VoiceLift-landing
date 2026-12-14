@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { MCP_CLAUDE_CODE_COMMAND, MCP_SERVER_URL } from '../config'
+import {
+  MCP_CLAUDE_CODE_COMMAND,
+  MCP_SERVER_URL,
+  MCP_WRITE_CONSENT_LABEL,
+  MCP_WRITE_CONSENT_URL,
+} from '../config'
 import PhoneShot from './PhoneShot'
 import { screens } from '../data/appScreens'
 
@@ -113,6 +118,10 @@ function MockExchange() {
   )
 }
 
+function ConsentLink() {
+  return <a href={MCP_WRITE_CONSENT_URL}>{MCP_WRITE_CONSENT_LABEL}</a>
+}
+
 function InlineCode({ children, block = false }) {
   if (block) {
     return <code className="assist-code assist-code--block">{children}</code>
@@ -203,7 +212,8 @@ function SetupPanel({ tab }) {
         <li>Paste the server URL from above as the remote MCP server URL.</li>
         <li>Leave OAuth Client ID and Secret blank, click Add, then click Connect.</li>
         <li>
-          Sign in with your VoiceLift account and approve read only access on <InlineCode>voicelift.app</InlineCode>.
+          Sign in with your VoiceLift account on <InlineCode>voicelift.app</InlineCode>. Writing is off for each app
+          until you turn it on at <ConsentLink />.
         </li>
       </ol>
     )
@@ -250,6 +260,9 @@ function ClaudeSetup() {
     <div className="assist-setup">
       <div className="assist-setup-lead">
         <h3 className="assist-setup-title">Connect to Claude, Grok Bot, or any MCP client</h3>
+        <p className="assist-setup-note">
+          Writing is off for each app until you turn it on at <ConsentLink />.
+        </p>
         <CopyField id="mcp-server-url-label" label="Server URL" value={MCP_SERVER_URL} />
       </div>
       <div className="assist-setup-guide">
@@ -292,7 +305,7 @@ export default function AssistantSection() {
     <section id="assistant" data-section="assistant" aria-labelledby="h-assistant">
       <div className="wrap assist">
         <div className="assist-intro">
-          <span className="pill">Live now</span>
+          <span className="pill">Write is live</span>
           <h2 id="h-assistant">Ask your AI about your lifts.</h2>
         </div>
         <div className="assist-main">
@@ -302,7 +315,8 @@ export default function AssistantSection() {
             <p className="lede">
               Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
               client, then ask about your training in plain words. It reads your real logged sets and answers from them.
-              Today your AI can read your sets. Next up: let your AI log and edit sets, not only create templates.
+              VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout
+              templates.
             </p>
             <div className="assist-supported">
               <p className="assist-supported-label" id="assist-supported-label">
@@ -344,13 +358,16 @@ export default function AssistantSection() {
           <li>
             <EyeIcon />
             <span>
-              Read only for now: it answers questions today over OAuth 2.1. Write access is being built so your AI can
-              log and edit sets, not only create templates.
+              Writing is off for each app until you turn it on at <ConsentLink />. It can&apos;t log or delete sets or
+              change your history.
             </span>
           </li>
           <li>
             <CheckIcon />
-            <span>Live now: connect Claude, Grok Bot, or another OAuth 2.1 MCP client in a few steps.</span>
+            <span>
+              Tested: a template an assistant saved showed up in the app. Undo works for 7 days, unless the template was
+              edited since.
+            </span>
           </li>
         </ul>
         <div className="assist-cta">

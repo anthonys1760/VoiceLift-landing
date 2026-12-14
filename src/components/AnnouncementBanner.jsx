@@ -7,7 +7,8 @@ export default function AnnouncementBanner() {
         <span className="pill pill-live">Live</span>
         <div className="mcp-banner-body">
           <p id="mcp-banner-msg">
-            VoiceLift MCP is live. Connect your training history to Claude, Grok Bot, or any OAuth 2.1 MCP client.
+            VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout
+            templates.
           </p>
           <HashLink className="mcp-banner-cta" hash="#assistant" data-cta="nav">
             Connect now

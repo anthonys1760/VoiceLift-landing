@@ -377,6 +377,15 @@ export default function Home() {
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Hevy and Fitbod offer AI connectors</td>
                 </tr>
                 <tr>
+                  <th scope="row">AI drafts, creates, updates and undoes templates</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    <span className="pill">Yes, live today</span>
+                    <span className="sm">Writing is off until you turn it on per app</span>
+                  </td>
+                  <td data-l="Motra">No</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
+                </tr>
+                <tr>
                   <th scope="row">AI logs or edits sets</th>
                   <td className="vl" data-l="VoiceLift on Watch">
                     <span className="pill plan">Building now</span>
@@ -630,8 +639,11 @@ export default function Home() {
               <div>
                 <dt>Can my AI create workout templates?</dt>
                 <dd>
-                  Today your AI can read your sets. Next up: let your AI log and edit sets, not only create templates.
-                  VoiceLift MCP is read only today. Write access is being built.
+                  Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo
+                  workout templates. Undo works for 7 days, unless the template was edited since. It can&apos;t log or
+                  delete sets or change your history. Writing is off for each app until you turn it on at{' '}
+                  <a href="https://voicelift.app/oauth/consent">voicelift.app/oauth/consent</a>. It&apos;s tested: a
+                  template an assistant saved showed up in the app.
                 </dd>
               </div>
               <div>

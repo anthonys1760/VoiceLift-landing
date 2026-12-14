@@ -59,26 +59,45 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
     'Several apps offer voice logging, few pair exact weights with Watch first tap fallback and bring your own AI',
   )
   await expect(compare.getByRole('rowheader', { name: 'AI reads your sets' })).toBeVisible()
+  await expect(compare.getByRole('rowheader', { name: 'AI drafts, creates, updates and undoes templates' })).toBeVisible()
   await expect(compare.getByRole('rowheader', { name: 'AI logs or edits sets' })).toBeVisible()
   await expect(compare).toContainText('Yes, live today')
+  await expect(compare).toContainText('Writing is off until you turn it on per app')
   await expect(compare).toContainText('Building now')
   await expect(compare).toContainText('Hevy and Fitbod offer AI connectors')
   await expect(compare).toContainText('Hevy supports routine edits; most do not')
   await expect(compare).toContainText('Planned, not built yet')
   await expect(compare).not.toContainText('Coming in beta')
   await expect(compare).not.toContainText('Create workout templates from your AI')
+  await expect(compare).not.toContainText('read only')
 
   const faq = page.locator('#faq')
   await expect(faq).toContainText(lockerCopy)
   await expect(faq).toContainText('Planned, not built yet.')
   await expect(faq).toContainText(
-    'Today your AI can read your sets. Next up: let your AI log and edit sets, not only create templates.',
+    'Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout templates.',
   )
+  await expect(faq).toContainText('Undo works for 7 days, unless the template was edited since.')
+  await expect(faq).toContainText("It can't log or delete sets or change your history.")
+  await expect(faq).toContainText('Writing is off for each app until you turn it on at voicelift.app/oauth/consent.')
+  await expect(faq).toContainText("It's tested: a template an assistant saved showed up in the app.")
+  await expect(faq.getByRole('link', { name: 'voicelift.app/oauth/consent' })).toHaveAttribute(
+    'href',
+    'https://voicelift.app/oauth/consent',
+  )
+  await expect(faq).not.toContainText('read only')
+  await expect(faq).not.toContainText('Write access is being built')
 
   await page.goto('/privacy')
   await expect(page.locator('.legal')).toContainText(
-    'Connecting an external AI client to VoiceLift MCP uses OAuth 2.1. Access is read only over your workout history today, and write access is being built. You choose which client connects, and you can revoke access anytime.',
+    'Connecting an external AI client to VoiceLift MCP uses OAuth 2.1. Reads stay on for a connected client. Writing is off for each app until you turn it on at voicelift.app/oauth/consent. A connected AI assistant can draft, create, update and undo workout templates. Undo works for 7 days, unless the template was edited since. It can\'t log or delete sets or change your history. You choose which client connects, and you can revoke access anytime.',
   )
+  await expect(page.locator('.legal').getByRole('link', { name: 'voicelift.app/oauth/consent' })).toHaveAttribute(
+    'href',
+    'https://voicelift.app/oauth/consent',
+  )
+  await expect(page.locator('.legal')).not.toContainText('read only')
+  await expect(page.locator('.legal')).not.toContainText('write access is being built')
   await expect(page.locator('.legal')).toContainText('Reliable Watch sync')
   await expect(page.locator('.legal')).toContainText('Tap first logging')
 })
