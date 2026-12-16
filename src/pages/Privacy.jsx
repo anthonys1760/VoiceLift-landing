@@ -12,7 +12,7 @@ export default function Privacy() {
         <article className="wrap legal">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>
-          <p className="updated">Last updated: December 13, 2026</p>
+          <p className="updated">Last updated: December 16, 2026</p>
 
           <h2>What we collect</h2>
           <p>On this TestFlight invite form we collect:</p>
@@ -57,6 +57,11 @@ export default function Privacy() {
           <p>
             Voice logging in the app is separate from this form. A voice clip is sent to OpenAI Whisper to transcribe,
             and the text goes through OpenRouter to a model that reads the set. This form does not collect voice.
+          </p>
+          <p>
+            On your iPhone, if you tap Connect Apple Health under a workout, VoiceLift reads your heart rate for the
+            time of that workout and your date of birth, to draw its heart rate chart and training zones. These are
+            read each time the workout is shown; they are not saved by VoiceLift or sent anywhere.
           </p>
 
           <h2>VoiceLift MCP</h2>
