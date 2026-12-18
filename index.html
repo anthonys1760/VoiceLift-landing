@@ -134,10 +134,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Do I have to talk out loud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Voice is optional. You can log every set by tap on your Apple Watch from your library. Use voice whenever it suits you. Voice needs your phone nearby and a connection today."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What if the AI gets it wrong?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You see the set before it's saved and can edit weight or reps. Nothing is logged without your confirm."
+            "text": "You see the parsed set on your wrist before it saves, so a misheard number like 2:25 for 225 never lands in your log. Change weight or reps with one tap or the Digital Crown, or skip voice and tap the set in."
           }
         },
         {
@@ -145,7 +153,7 @@
           "name": "Will it work in a loud gym?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voice can miss when the room is loud or your fingers are chalked up. The idea is a short phrase like \"225 for 5,\" then one tap to confirm or fix. A tap fallback is part of the design because voice will not be perfect."
+            "text": "Voice can miss when the room is loud or your fingers are chalked up. Say a short phrase like \"225 for 5,\" then one tap to confirm or fix. Tap logging is in the TestFlight beta because voice will not be perfect."
           }
         },
         {
@@ -193,7 +201,7 @@
           "name": "Can my AI create workout templates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout templates. Undo works for 7 days, unless the template was edited since. It can't log or delete sets or change your history. Writing is off for each app until you turn it on at https://voicelift.app/oauth/consent. It's tested: a template an assistant saved showed up in the app."
+            "text": "Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout templates. Ask it to draft a Push Day template, then open the app and review it. Undo works for 7 days, unless the template was edited since. It can't log or delete sets or change your history. Writing is off for each app until you turn it on at https://voicelift.app/oauth/consent. It's tested: a template an assistant saved showed up in the app."
           }
         },
         {
@@ -201,7 +209,7 @@
           "name": "When does it ship, and what will it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VoiceLift is in beta on TestFlight for iPhone and Apple Watch. There is no App Store date. The Watch app is a native SwiftUI companion to the iPhone app. Request an invite by email. Joining is a vote, not a purchase. The free beta includes up to 500 voice logs a month. Longer-term pricing is undecided, with no lifetime or founding-member offers."
+            "text": "VoiceLift is in beta on TestFlight for iPhone and Apple Watch. There is no App Store date. The Watch app is a native SwiftUI companion to the iPhone app. Request an invite by email. Joining is a vote, not a purchase. Free during the TestFlight beta. The free beta includes up to 500 voice logs a month. Longer term pricing is undecided, with no lifetime or founding member offers."
           }
         }
       ]

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-const WATCH_HEADING = 'Log on the Watch first. Sync when you are back in range.'
-const WATCH_SHOTS = ['watch-confirm.webp', 'watch-tap-log.webp', 'watch-logged-sets.webp']
+const WATCH_HEADING = 'Leave your phone in the locker.'
+const WATCH_SHOTS = ['watch-confirm.webp', 'watch-tap-log.webp', 'watch-logged-sets.webp', 'watch-rest-timer.webp']
 const DASH_RE = /[-–—]/
 
 async function stubAnalytics(page) {
@@ -44,6 +44,7 @@ test('new Watch screenshots load with a painted width', async ({ page }) => {
 
   for (const file of WATCH_SHOTS) {
     const img = page.locator(`#watch img[src$="${file}"]`)
+    await img.scrollIntoViewIfNeeded()
     await expect(img).toBeVisible()
     await img.evaluate((el) => {
       if ('loading' in el) el.loading = 'eager'

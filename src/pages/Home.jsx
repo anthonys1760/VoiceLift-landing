@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { hashToSectionId } from '../components/HashLink'
+import { HashLink, hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import TestFlightCta from '../components/TestFlightCta'
@@ -145,9 +145,20 @@ export default function Home() {
               <span>Skip the typing.</span>
             </h1>
             <p className="sub">
-              VoiceLift is in TestFlight beta for iPhone and Apple Watch. Say the set on your Apple Watch, or tap it if
-              the gym is loud. One tap fixes anything. Your phone can stay in the locker.
+              VoiceLift is in TestFlight beta for iPhone and Apple Watch. Tap to log on your Apple Watch with your phone
+              in the locker. Voice is optional: say the set, check it, and fix anything with one tap or the Digital Crown.
+              Voice needs your phone nearby and a connection today.
             </p>
+            <ul className="hero-cues">
+              <li>
+                <span className="pill">Voice is optional</span>
+              </li>
+              <li>
+                <HashLink className="pill" hash="#assistant">
+                  Works with your AI
+                </HashLink>
+              </li>
+            </ul>
             {testFlightUrl ? (
               <div className="tf-hero-cta">
                 <TestFlightCta className="btn" data-cta="hero" />
@@ -205,23 +216,21 @@ export default function Home() {
               <li>
                 <blockquote className="quote">
                   <p>&ldquo;It&apos;ll be counting down on phone but it won&apos;t always reflect on the watch&rdquo;</p>
-                  <footer>
-                    <cite>u/syncmaster271</cite>
-                  </footer>
                 </blockquote>
               </li>
             </ul>
             <p className="lede close">
-              VoiceLift is in TestFlight beta for that. You say the set. You confirm or fix with one tap. You should not
-              need the phone in your hand between sets. The iPhone app and the Apple Watch app are both in the beta.
+              VoiceLift is in TestFlight beta for that. Tap to log on your Watch with your phone in the locker. Sets save
+              on the Watch and sync when you are back in range. Voice is optional when your phone is nearby. The iPhone
+              app and the Apple Watch app are both in the beta.
             </p>
           </div>
         </section>
 
         <section id="watch" data-section="watch" aria-labelledby="h-watch">
           <div className="wrap">
-            <p className="k">Watch first</p>
-            <h2 id="h-watch">Log on the Watch first. Sync when you are back in range.</h2>
+            <p className="k">On your wrist</p>
+            <h2 id="h-watch">Leave your phone in the locker.</h2>
             <p className="lede">
               Tap logging works from your wrist even when your iPhone is in the locker.
             </p>
@@ -266,6 +275,14 @@ export default function Home() {
                 <p>Every set saves on Apple Watch and syncs once your iPhone is back in range.</p>
               </article>
             </div>
+            <div className="watch-extra">
+              <WatchShot
+                src={screens.watchRestTimer}
+                alt="VoiceLift Apple Watch rest timer from the TestFlight beta: Bench Press rest at 3:56, Add Set, and set 1 as 8 x 185 lb."
+                loading="lazy"
+              />
+              <p>After you log a set, rest counts down on the exercise page. Tap to adjust, or add another set.</p>
+            </div>
           </div>
         </section>
 
@@ -284,7 +301,7 @@ export default function Home() {
 
         <section id="compare" data-section="compare" aria-labelledby="h-compare">
           <div className="wrap">
-            <p className="k">The trade-off</p>
+            <p className="k">Plain comparison</p>
             <h2 id="h-compare">
               A watch can count motion.
               <br />
@@ -316,6 +333,15 @@ export default function Home() {
               </thead>
               <tbody>
                 <tr>
+                  <th scope="row">No phone out between sets</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    Tap to log on your Watch with your phone in the locker. Sets save on the Watch and sync when you
+                    are back in range. Voice needs your phone and a connection today.
+                  </td>
+                  <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
+                </tr>
+                <tr>
                   <th scope="row">Captures exact weight and exercise name by voice</th>
                   <td className="vl" data-l="VoiceLift on Watch">
                     Yes: weight and lift name
@@ -328,10 +354,17 @@ export default function Home() {
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">No phone out between sets</th>
+                  <th scope="row">Rest timer on Watch</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    Tap to log on your Watch with your phone in the locker. Sets save on the Watch and sync when you
-                    are back in range. Voice needs your phone and a connection today.
+                    Yes, in TestFlight
+                  </td>
+                  <td data-l="Motra">Rest notifications</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Watch to iPhone sync</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    Sets save on Apple Watch and sync once your iPhone is back in range.
                   </td>
                   <td data-l="Motra">Yes, on Apple Watch (until Mar 2027)</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
@@ -343,14 +376,6 @@ export default function Home() {
                   </td>
                   <td data-l="Motra">No: Motra tech moves into WHOOP, not Apple Watch</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Have Apple Watch apps</td>
-                </tr>
-                <tr>
-                  <th scope="row">Rest timer on Watch</th>
-                  <td className="vl" data-l="VoiceLift on Watch">
-                    Yes, in TestFlight
-                  </td>
-                  <td data-l="Motra">Rest notifications</td>
-                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
                 </tr>
                 <tr>
                   <th scope="row">Motra CSV history import</th>
@@ -432,7 +457,7 @@ export default function Home() {
                 />
                 <WatchShot
                   src={screens.watchRecovery}
-                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: muscle group bars."
+                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: nine fresh muscle groups with percentage bars."
                   loading="lazy"
                 />
               </div>
@@ -580,15 +605,25 @@ export default function Home() {
                 </dd>
               </div>
               <div>
+                <dt>Do I have to talk out loud?</dt>
+                <dd>
+                  No. Voice is optional. You can log every set by tap on your Apple Watch from your library. Use voice
+                  whenever it suits you. Voice needs your phone nearby and a connection today.
+                </dd>
+              </div>
+              <div>
                 <dt>What if the AI gets it wrong?</dt>
-                <dd>You see the set before it’s saved and can edit weight or reps. Nothing is logged without your confirm.</dd>
+                <dd>
+                  You see the parsed set on your wrist before it saves, so a misheard number like 2:25 for 225 never lands
+                  in your log. Change weight or reps with one tap or the Digital Crown, or skip voice and tap the set in.
+                </dd>
               </div>
               <div>
                 <dt>Will it work in a loud gym?</dt>
                 <dd>
-                  Voice can miss when the room is loud or your fingers are chalked up. The idea is a short phrase like
-                  &ldquo;225 for 5,&rdquo; then one tap to confirm or fix. A tap fallback is part of the design because voice
-                  will not be perfect.
+                  Voice can miss when the room is loud or your fingers are chalked up. Say a short phrase like
+                  &ldquo;225 for 5,&rdquo; then one tap to confirm or fix. Tap logging is in the TestFlight beta because
+                  voice will not be perfect.
                 </dd>
               </div>
               <div>
@@ -640,8 +675,9 @@ export default function Home() {
                 <dt>Can my AI create workout templates?</dt>
                 <dd>
                   Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo
-                  workout templates. Undo works for 7 days, unless the template was edited since. It can&apos;t log or
-                  delete sets or change your history. Writing is off for each app until you turn it on at{' '}
+                  workout templates. Ask it to draft a Push Day template, then open the app and review it. Undo works for
+                  7 days, unless the template was edited since. It can&apos;t log or delete sets or change your history.
+                  Writing is off for each app until you turn it on at{' '}
                   <a href="https://voicelift.app/oauth/consent">voicelift.app/oauth/consent</a>. It&apos;s tested: a
                   template an assistant saved showed up in the app.
                 </dd>
@@ -651,8 +687,8 @@ export default function Home() {
                 <dd>
                   VoiceLift is in beta on TestFlight for iPhone and Apple Watch. There is no App Store date. The Watch app
                   is a native SwiftUI companion to the iPhone app. Request an invite by email. Joining is a vote, not a
-                  purchase. The free beta includes up to 500 voice logs a month. Longer-term pricing is undecided, with no
-                  lifetime or founding-member offers.
+                  purchase. Free during the TestFlight beta. The free beta includes up to 500 voice logs a month.
+                  Longer term pricing is undecided, with no lifetime or founding member offers.
                 </dd>
               </div>
             </dl>
@@ -689,6 +725,7 @@ export default function Home() {
                   ? 'Open TestFlight for the iPhone app and the Apple Watch app, or leave your email and we will send the link.'
                   : 'Leave your email and we will send a TestFlight invite for the iPhone app and the Apple Watch app.'}
               </p>
+              <p className="fine">Free during the TestFlight beta.</p>
               {testFlightUrl ? (
                 <div className="tf-final-cta">
                   <TestFlightCta className="btn" data-cta="bottom" />
