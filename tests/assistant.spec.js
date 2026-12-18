@@ -74,6 +74,9 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('.assist-copy .lede')).toContainText(
     'A connected AI assistant can draft, create, update and undo workout templates.',
   )
+  await expect(section.locator('.assist-copy .lede')).toContainText(
+    'Ask it to draft a Push Day template, then open the app and review it.',
+  )
   await expect(section.locator('.assist-proof li').nth(1)).toContainText(
     'Writing is off for each app until you turn it on at voicelift.app/oauth/consent. It can\'t log or delete sets or change your history.',
   )

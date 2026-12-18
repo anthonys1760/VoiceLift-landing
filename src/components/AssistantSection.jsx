@@ -316,7 +316,7 @@ export default function AssistantSection() {
               Connect <span className="assist-brand">VoiceLift MCP</span> to Claude, Grok Bot, or any OAuth 2.1 MCP
               client, then ask about your training in plain words. It reads your real logged sets and answers from them.
               VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout
-              templates.
+              templates. Ask it to draft a Push Day template, then open the app and review it.
             </p>
             <div className="assist-supported">
               <p className="assist-supported-label" id="assist-supported-label">
