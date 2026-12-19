@@ -6,7 +6,25 @@ export default function PhoneShot({
   screen,
   className = '',
   loading = 'lazy',
+  frameless = false,
 }) {
+  const img = (
+    <img
+      data-screen={screen}
+      src={src}
+      width={PHONE_W}
+      height={PHONE_H}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+    />
+  )
+
+  if (frameless) {
+    const cls = className ? `shot ${className}` : 'shot'
+    return <div className={cls}>{img}</div>
+  }
+
   const cls = className ? `iphone ${className}` : 'iphone'
   return (
     <div className={cls}>
@@ -17,17 +35,7 @@ export default function PhoneShot({
         <span className="iphone-power" aria-hidden="true" />
         <div className="iphone-case">
           <div className="iphone-bezel" aria-hidden="true" />
-          <div className="iphone-screen">
-            <img
-              data-screen={screen}
-              src={src}
-              width={PHONE_W}
-              height={PHONE_H}
-              alt={alt}
-              loading={loading}
-              decoding="async"
-            />
-          </div>
+          <div className="iphone-screen">{img}</div>
         </div>
       </div>
     </div>
