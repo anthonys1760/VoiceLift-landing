@@ -440,8 +440,11 @@ export default function Home() {
                   sync to.
                 </h2>
                 <p className="lede">
-                  Workout home with Tap or Hold to Speak, the exercise library, your feed, and Spotter. Watch sets sync
-                  when the iPhone is in range.
+                  Workout home has Start Workout and Generate. Generate asks for equipment, duration, intensity, and
+                  muscles, or Let Spotter choose your most recovered muscles. Saved Templates hold reusable routines you
+                  build in the app or save from Spotter or a connected AI assistant. Trends Progress and Trends Stats
+                  cover weekly time, volume, sets, reps, and total volume lifted. Watch sets sync when the iPhone is in
+                  range.
                 </p>
                 <div className="sync">
                   <span className="pill">Watch sync in TestFlight</span>
@@ -450,67 +453,57 @@ export default function Home() {
               <div className="lockup">
                 <div className="glow" aria-hidden="true" />
                 <PhoneShot
-                  className="iphone--lockup"
-                  screen="iphone-trends"
-                  src={screens.trendsMuscleGroups}
-                  alt="VoiceLift iPhone TestFlight beta, Trends: muscle group radar for the last 7 days."
+                  className="iphone--lockup iphone--lockup-primary"
+                  screen="iphone-workout"
+                  src={screens.workoutHome}
+                  alt="VoiceLift iPhone TestFlight beta, Workout home: Muscle Recovery ring with Hamstrings 6% Recovering, Start Workout and Generate, and My Week streak."
                 />
-                <WatchShot
-                  src={screens.watchRecovery}
-                  alt="VoiceLift Apple Watch Recovery from the TestFlight beta: nine fresh muscle groups with percentage bars."
-                  loading="lazy"
+                <PhoneShot
+                  className="iphone--lockup iphone--lockup-secondary"
+                  screen="iphone-trends"
+                  src={screens.trendsProgress}
+                  alt="VoiceLift iPhone TestFlight beta, Trends Progress: weekly bar chart with Time, Volume, Sets, and Reps toggles, plus Exercise Library."
                 />
               </div>
             </div>
             <div className="three">
               <figure>
                 <PhoneShot
-                  screen="iphone-workout"
-                  src={screens.workoutHome}
-                  alt="VoiceLift iPhone TestFlight beta, Workout home: recovery ring and Tap or Hold to Speak."
+                  screen="iphone-templates"
+                  src={screens.savedTemplates}
+                  alt="VoiceLift iPhone TestFlight beta, Saved Templates: search, Filter by Tag, All Muscle Groups, exercise illustrations, and duration pills."
                 />
                 <figcaption>
-                  Workout
-                  <span>Tap or Hold to Speak, plus recovery.</span>
+                  Saved Templates
+                  <span>Reusable routines you build in the app or save from Spotter or a connected AI assistant.</span>
                 </figcaption>
               </figure>
               <figure>
                 <PhoneShot
-                  screen="iphone-library"
-                  src={screens.exerciseLibrary}
-                  alt="VoiceLift iPhone TestFlight beta, Exercise Library: search and filter by muscle or equipment."
+                  screen="iphone-template-detail"
+                  src={screens.templateDetail}
+                  alt="VoiceLift iPhone TestFlight beta, Push Day Builder template: collapsed exercise rows, exercise art, Edit, and Start workout."
                 />
                 <figcaption>
-                  Exercise library
-                  <span>Search lifts by muscle or equipment.</span>
+                  Template
+                  <span>Exercise list, set and rep targets, Edit, and one tap to start.</span>
                 </figcaption>
               </figure>
               <figure>
                 <PhoneShot
-                  screen="iphone-feed"
-                  src={screens.feed}
-                  alt="VoiceLift iPhone TestFlight beta, Feed: logged walk and upper body session with muscle maps."
+                  screen="iphone-stats"
+                  src={screens.trendsStats}
+                  alt="VoiceLift iPhone TestFlight beta, Trends Stats: Workouts, Time Logged, Sets, Reps, and Volume Lifted."
                 />
                 <figcaption>
-                  Feed
-                  <span>Sessions, volume, and muscles worked.</span>
-                </figcaption>
-              </figure>
-              <figure>
-                <PhoneShot
-                  screen="iphone-spotter"
-                  src={screens.spotter}
-                  alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app, ready for form tips, what to work on next, progress, or a plateau."
-                />
-                <figcaption>
-                  Spotter
-                  <span>AI training partner, built into the app.</span>
+                  Trends Stats
+                  <span>Workouts, time logged, sets, reps, and volume lifted.</span>
                 </figcaption>
               </figure>
             </div>
             <p className="src center">
-              iPhone and Apple Watch shots from the TestFlight beta. Muscle diagram geometry:
-              react-native-body-highlighter (MIT).
+              iPhone and Apple Watch shots from the TestFlight beta. Muscle diagram geometry from the MIT licensed
+              react native body highlighter package.
             </p>
           </div>
         </section>

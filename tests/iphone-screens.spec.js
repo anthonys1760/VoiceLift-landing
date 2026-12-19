@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
 
 const PHONE_SCREENS = [
-  'iphone-trends',
   'iphone-workout',
-  'iphone-library',
-  'iphone-feed',
-  'iphone-spotter',
+  'iphone-trends',
+  'iphone-templates',
+  'iphone-template-detail',
+  'iphone-stats',
   'iphone-spotter-assist',
 ]
 
@@ -46,6 +46,52 @@ test('iPhone screenshots load and paint a visible box', async ({ page }) => {
     const inFrame = await img.evaluate((el) => Boolean(el.closest('.iphone-screen')))
     expect(inFrame, `${name} sits in the iPhone frame`).toBe(true)
   }
+})
+
+test('iPhone section uses the five current screens and three captions', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' })
+  const section = page.locator('#iphone')
+  await section.scrollIntoViewIfNeeded()
+
+  await expect(section.locator('.lockup img[data-screen="iphone-workout"]')).toHaveAttribute(
+    'src',
+    /workout-home\.webp$/,
+  )
+  await expect(section.locator('.lockup img[data-screen="iphone-trends"]')).toHaveAttribute(
+    'src',
+    /trends-progress\.webp$/,
+  )
+  await expect(section.locator('.three img[data-screen="iphone-templates"]')).toHaveAttribute(
+    'src',
+    /saved-templates\.webp$/,
+  )
+  await expect(section.locator('.three img[data-screen="iphone-template-detail"]')).toHaveAttribute(
+    'src',
+    /template-detail\.webp$/,
+  )
+  await expect(section.locator('.three img[data-screen="iphone-stats"]')).toHaveAttribute(
+    'src',
+    /trends-stats\.webp$/,
+  )
+  await expect(section.locator('.three figure')).toHaveCount(3)
+  await expect(section).toContainText('Start Workout')
+  await expect(section).toContainText('Generate')
+  await expect(section).toContainText('Let Spotter choose')
+  await expect(section).toContainText('Saved Templates')
+  await expect(section).toContainText('Trends Progress')
+  await expect(section).toContainText('Trends Stats')
+  await expect(section).not.toContainText('Tap or Hold to Speak')
+  await expect(section).not.toContainText('Plan Today')
+  await expect(section.locator('img[src*="trends-muscle-groups"]')).toHaveCount(0)
+  await expect(section.locator('img[src*="feed.webp"]')).toHaveCount(0)
+  await expect(section.locator('img[src*="exercise-library"]')).toHaveCount(0)
+  await expect(section.locator('img[src*="spotter.webp"]')).toHaveCount(0)
+})
+
+test('iPhone section copy has no hyphen, en dash, or em dash', async ({ page }) => {
+  await page.goto('/')
+  const text = await page.locator('#iphone').innerText()
+  expect(text).not.toMatch(/[-–—]/)
 })
 
 test('Watch screenshots keep 416 by 496 aspect and are not stretched', async ({ page }) => {
