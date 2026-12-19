@@ -347,7 +347,7 @@ export default function AssistantSection() {
             className="iphone--assist"
             screen="iphone-spotter-assist"
             src={screens.spotter}
-            alt="VoiceLift iPhone TestFlight beta, Spotter: AI training partner built into the app."
+            alt="VoiceLift iPhone TestFlight beta, Spotter: Heavy Upper Body Compound Day workout card with exercise illustrations, Start Workout, Save as Template, and refinement chips."
           />
         </div>
         <ul className="assist-proof">
