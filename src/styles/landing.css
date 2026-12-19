@@ -866,38 +866,159 @@ a { color: inherit; }
   margin: 0;
 }
 
-/* iphone */
-.vl-home #iphone { background: #0d0d0e; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ip-lock { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.lockup { position: relative; height: 680px; }
-.lockup .watch {
-  position: absolute;
-  --z: 0.58;
-  /* CSS zoom used to scale `right`/`bottom` with --z; keep that overlap (~40px). */
-  right: calc(476px * var(--z));
-  bottom: calc(28px * var(--z));
-  z-index: 2;
-  filter: drop-shadow(14px 18px 28px rgba(0, 0, 0, 0.78));
-  left: auto;
-  top: auto;
+/* iphone: Direction A tabbed spotlight */
+.vl-home #iphone {
+  background: #0d0d0e;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 88px 0 72px;
+  overflow: hidden;
 }
-.lockup .glow {
+.vl-home #iphone .src {
+  color: var(--muted);
+  margin-top: 40px;
+}
+.ip-spot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 80px;
+  align-items: center;
+}
+.ip-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ip-copy .lede {
+  max-width: 620px;
+}
+.ip-rail {
+  display: grid;
+  gap: 4px;
+  margin-top: 40px;
+}
+.ip-rail button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ip-rail button.is-on {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.ip-rail button.is-on::before {
+  content: "";
   position: absolute;
-  right: 0;
-  bottom: 40px;
-  width: 520px;
-  height: 520px;
-  background: var(--glow);
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  background: var(--volt);
+  border-radius: 0 2px 2px 0;
+}
+.ip-num {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.ip-rail button.is-on .ip-num {
+  color: var(--volt);
+}
+.ip-rail-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ip-title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #d4d4d8;
+}
+.ip-rail button.is-on .ip-title {
+  color: #fff;
+}
+.ip-desc {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.ip-tabs,
+.ip-caption,
+.ip-dots {
+  display: none;
+}
+.ip-art {
+  position: relative;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ip-glow {
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(232, 255, 71, 0.18), rgba(232, 255, 71, 0.06) 40%, transparent 68%);
   pointer-events: none;
 }
-.lockup .badge { display: none; }
-.sync { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
-.three figure { text-align: center; }
-.three .iphone {
+.ip-stage {
+  position: relative;
+  z-index: 1;
+  width: 380px;
+}
+.shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 800 / 1739;
+  border-radius: 13.5% / 6.2%;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 30px 80px rgba(0, 0, 0, 0.70),
+    0 8px 24px rgba(0, 0, 0, 0.50);
+}
+.shot img {
+  display: block;
   width: 100%;
-  max-width: 260px;
-  margin: 0 auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.ip-stage .shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.ip-stage .shot.is-on {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 /* iPhone 16 Pro frame: dark titanium, thin bezel, no extra Dynamic Island */
@@ -983,26 +1104,6 @@ a { color: inherit; }
   height: 56px;
   border-radius: 0 2px 2px 0;
 }
-.lockup .iphone--lockup {
-  --ip-bezel: 6px;
-  --ip-radius: 44px;
-  --ip-screen-radius: 38px;
-  position: absolute;
-}
-.lockup .iphone--lockup-primary {
-  left: 0;
-  bottom: 8px;
-  width: 292px;
-  z-index: 2;
-}
-.lockup .iphone--lockup-secondary {
-  right: 4px;
-  bottom: 56px;
-  width: 248px;
-  z-index: 1;
-}
-.three figcaption { margin-top: 14px; font-weight: 700; font-size: 17px; }
-.three figcaption span { display: block; color: var(--muted); font-weight: 500; font-size: 14px; margin-top: 3px; }
 
 /* AI assistant */
 #assistant,
@@ -1581,8 +1682,88 @@ a { color: inherit; }
 
 .sticky { display: none; }
 
-@media (max-width: 1100px) {
-  .three .iphone { max-width: 280px; }
+@media (max-width: 1023px) {
+  .ip-spot {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .ip-rail { display: none; }
+  .ip-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+  }
+  .ip-tabs button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    padding: 8px 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .ip-tabs button.is-on {
+    color: var(--volt-ink);
+    background: var(--volt);
+    border-color: var(--volt);
+  }
+  .ip-art {
+    width: 100%;
+  }
+  .ip-glow {
+    width: 520px;
+    height: 520px;
+  }
+  .ip-stage {
+    width: 300px;
+    margin: 0 auto;
+  }
+  .ip-caption {
+    display: block;
+    text-align: center;
+    margin: 20px auto 0;
+    max-width: 340px;
+  }
+  .ip-caption strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ip-caption span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .ip-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .ip-dots button {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--line-strong);
+    cursor: pointer;
+  }
+  .ip-dots button[aria-current="true"] {
+    width: 18px;
+    height: 6px;
+    background: var(--volt);
+  }
 }
 
 @media (max-width: 1180px) {
@@ -1717,7 +1898,6 @@ a { color: inherit; }
   }
   .beats,
   .pains,
-  .three,
   .tl,
   .steps,
   .faq { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
@@ -1726,32 +1906,9 @@ a { color: inherit; }
     grid-row: auto;
   }
   .beat .wz { height: 490px; }
-  .ip-lock,
   .priv { grid-template-columns: 1fr; gap: 24px; }
-  .vl-home #iphone { padding-bottom: 96px; }
-  .lockup { height: 520px; }
-  .lockup .iphone--lockup {
-    --ip-bezel: 5px;
-    --ip-radius: 32px;
-    --ip-screen-radius: 26px;
-  }
-  .lockup .iphone--lockup-primary {
-    width: 200px;
-    left: 0;
-    bottom: 0;
-  }
-  .lockup .iphone--lockup-secondary {
-    width: 172px;
-    right: 0;
-    bottom: 36px;
-  }
-  .lockup .watch {
-    --z: 0.42;
-    right: calc(452px * var(--z));
-    bottom: 0;
-  }
-  .lockup .glow { width: 340px; height: 340px; right: 0; left: auto; bottom: 20px; }
-  .three .iphone { max-width: 260px; }
+  .vl-home #iphone { padding: 56px 0 96px; }
+  .ip-stage { width: 300px; }
   .wl { padding: 32px 20px; border-radius: 20px; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; }
   .footer-col { align-items: flex-start; }
