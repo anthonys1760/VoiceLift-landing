@@ -148,6 +148,7 @@ test('updated hero, watch, FAQ, and waitlist copy has no hyphen, en dash, or em 
       faq: pick('#faq'),
       waitlist: pick('#waitlist .wl'),
       assistant: pick('#assistant .assist-copy .lede'),
+      iphone: pick('#iphone'),
       rows: [...document.querySelectorAll('#compare tbody th')].map((el) => el.innerText).join('\n'),
     }
   })
