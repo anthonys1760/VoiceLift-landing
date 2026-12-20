@@ -25,6 +25,6 @@ export function testFlightAnchorProps(url) {
   }
 }
 
-export function testFlightCtaLabel(url) {
-  return url ? 'Get TestFlight' : 'Request an invite'
+export function testFlightCtaLabel(_url) {
+  return 'Join TestFlight'
 }

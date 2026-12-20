@@ -130,8 +130,10 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
   )
   await expect(page.locator('.legal')).not.toContainText('read only')
   await expect(page.locator('.legal')).not.toContainText('write access is being built')
-  await expect(page.locator('.legal')).toContainText('Reliable Watch sync')
-  await expect(page.locator('.legal')).toContainText('Tap first logging')
+  await expect(page.locator('.legal')).toContainText('Formspree receives the footer App Store updates form submission')
+  await expect(page.locator('.legal')).toContainText('No invite wait required.')
+  await expect(page.locator('.legal')).not.toContainText('Reliable Watch sync')
+  await expect(page.locator('.legal')).not.toContainText('Tap first logging')
 })
 
 test('updated hero, watch, FAQ, and waitlist copy has no hyphen, en dash, or em dash', async ({
@@ -147,6 +149,7 @@ test('updated hero, watch, FAQ, and waitlist copy has no hyphen, en dash, or em 
       watch: pick('#watch'),
       faq: pick('#faq'),
       waitlist: pick('#waitlist .wl'),
+      footer: pick('.site-footer'),
       assistant: pick('#assistant .assist-copy .lede'),
       iphone: pick('#iphone'),
       rows: [...document.querySelectorAll('#compare tbody th')].map((el) => el.innerText).join('\n'),

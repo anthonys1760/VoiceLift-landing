@@ -1,29 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { HashLink, hashToSectionId } from '../components/HashLink'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import TestFlightCta from '../components/TestFlightCta'
-import WaitlistForm from '../components/WaitlistForm'
 import AssistantSection from '../components/AssistantSection'
 import IphoneSpotlight from '../components/IphoneSpotlight'
 import { WatchShot } from '../components/WatchConcept'
 import { screens } from '../data/appScreens'
-import { useTestFlightUrl } from '../lib/testflight'
 import { getFeaturedPosts } from '../data/blogPosts'
 import { track, trackLandingView } from '../lib/analytics'
 import { deviceClass, landingVariant, readFirstTouch } from '../lib/attribution'
 
 export default function Home() {
   const location = useLocation()
-  const [variant, setVariant] = useState(landingVariant)
-  const testFlightUrl = useTestFlightUrl()
-
-  useEffect(() => {
-    const sync = () => setVariant(landingVariant())
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
 
   useEffect(() => {
     const id = hashToSectionId(location.hash)
@@ -100,15 +90,15 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    const heroForm = document.getElementById('hero-form')
+    const heroCta = document.getElementById('hero-cta')
     const waitlist = document.getElementById('waitlist')
-    if (!heroForm || !waitlist) return undefined
+    if (!heroCta || !waitlist) return undefined
     const visible = new Map([
-      [heroForm, true],
+      [heroCta, true],
       [waitlist, false],
     ])
     const sync = () => {
-      const show = visible.get(heroForm) === false && visible.get(waitlist) === false
+      const show = visible.get(heroCta) === false && visible.get(waitlist) === false
       document.body.classList.toggle('bar', show)
     }
     const observer = new IntersectionObserver(
@@ -118,7 +108,7 @@ export default function Home() {
       },
       { threshold: 0 },
     )
-    observer.observe(heroForm)
+    observer.observe(heroCta)
     observer.observe(waitlist)
     return () => {
       observer.disconnect()
@@ -129,7 +119,7 @@ export default function Home() {
   return (
     <div className="vl-page vl-home">
       <a className="skip" href="#waitlist">
-        Skip to join form
+        Skip to join TestFlight
       </a>
       <SiteHeader />
       <main id="main">
@@ -159,13 +149,10 @@ export default function Home() {
                 </HashLink>
               </li>
             </ul>
-            {testFlightUrl ? (
-              <div className="tf-hero-cta">
-                <TestFlightCta className="btn" data-cta="hero" />
-                <p className="fine tf-hero-or">Or email yourself the link.</p>
-              </div>
-            ) : null}
-            <WaitlistForm variant={variant} formLocation="hero" location="hero" formId="hero-form" />
+            <div className="tf-hero-cta" id="hero-cta">
+              <TestFlightCta className="btn" data-cta="hero" />
+              <p className="fine tf-hero-or">Public beta on iPhone and Apple Watch. No invite wait.</p>
+            </div>
           </div>
           <div className="hero-r">
             <div className="hero-aura" aria-hidden="true">
@@ -567,8 +554,8 @@ export default function Home() {
               <div>
                 <dt>What happens to my voice and my data?</dt>
                 <dd>
-                  Voice logging in the app is separate from this form. A voice clip is sent to OpenAI Whisper to transcribe,
-                  and the text goes through OpenRouter to a model that reads the set. This form does not collect voice. We
+                  Voice logging in the app is separate from this website. A voice clip is sent to OpenAI Whisper to transcribe,
+                  and the text goes through OpenRouter to a model that reads the set. This website does not collect voice. We
                   don’t sell your data.{' '}
                   <Link to="/privacy">Read the privacy policy</Link>
                 </dd>
@@ -602,8 +589,8 @@ export default function Home() {
                 <dt>When does it ship, and what will it cost?</dt>
                 <dd>
                   VoiceLift is in beta on TestFlight for iPhone and Apple Watch. There is no App Store date. The Watch app
-                  is a native SwiftUI companion to the iPhone app. Request an invite by email. Joining is a vote, not a
-                  purchase. Free during the TestFlight beta. The free beta includes up to 500 voice logs a month.
+                  is a native SwiftUI companion to the iPhone app. The public beta is open now on Apple TestFlight. No
+                  invite wait required. Free during the TestFlight beta. The free beta includes up to 500 voice logs a month.
                   Longer term pricing is undecided, with no lifetime or founding member offers.
                 </dd>
               </div>
@@ -634,21 +621,15 @@ export default function Home() {
         <section id="waitlist" aria-labelledby="h-join">
           <div className="wrap">
             <div className="wl">
-              <p className="k">Early access</p>
-              <h2 id="h-join">Join the TestFlight beta.</h2>
+              <p className="k">Public beta</p>
+              <h2 id="h-join">Join TestFlight.</h2>
               <p className="lede">
-                {testFlightUrl
-                  ? 'Open TestFlight for the iPhone app and the Apple Watch app, or leave your email and we will send the link.'
-                  : 'Leave your email and we will send a TestFlight invite for the iPhone app and the Apple Watch app.'}
+                The public beta is open now on iPhone and Apple Watch via Apple TestFlight. No invite wait required.
               </p>
               <p className="fine">Free during the TestFlight beta.</p>
-              {testFlightUrl ? (
-                <div className="tf-final-cta">
-                  <TestFlightCta className="btn" data-cta="bottom" />
-                  <p className="fine">Or email yourself the link.</p>
-                </div>
-              ) : null}
-              <WaitlistForm variant={variant} formLocation="final" location="bottom" showPriority />
+              <div className="tf-final-cta">
+                <TestFlightCta className="btn" data-cta="bottom" />
+              </div>
             </div>
           </div>
         </section>
