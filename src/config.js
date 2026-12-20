@@ -1,5 +1,5 @@
-/** Public TestFlight join URL. Null until a public testflight.apple.com/join link exists. */
-export const TESTFLIGHT_URL = null
+/** Public TestFlight join URL. */
+export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/jyGqQSZB'
 
 export const MCP_SERVER_URL = 'https://bucklibqqypatjhvwcjr.supabase.co/functions/v1/mcp'
 

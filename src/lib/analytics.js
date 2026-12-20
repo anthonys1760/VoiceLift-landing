@@ -20,7 +20,7 @@ const ALLOWED_KEYS = new Set([
 const CLOSED = {
   variant: new Set(['default', 'motra']),
   device: new Set(['mobile', 'desktop']),
-  location: new Set(['nav', 'hero', 'sticky', 'compare', 'bottom', 'motra', 'watch', 'final', 'assistant']),
+  location: new Set(['nav', 'hero', 'sticky', 'compare', 'bottom', 'motra', 'watch', 'final', 'assistant', 'footer']),
   uses_watch: new Set(['yes', 'no', 'considering']),
   motra_status: new Set(['current', 'former', 'no']),
   watch_priority: new Set([
@@ -31,7 +31,7 @@ const CLOSED = {
     'tap_first_logging',
     'none',
   ]),
-  form_location: new Set(['hero', 'motra', 'final', 'bottom', 'assistant']),
+  form_location: new Set(['hero', 'motra', 'final', 'bottom', 'assistant', 'footer']),
   section: new Set(['watch', 'motra', 'faq', 'compare', 'iphone', 'assistant', 'familiar', 'watch-first', 'founder']),
   chip: new Set(['watch', 'motra']),
   value: new Set(['on', 'off', 'yes', 'no']),

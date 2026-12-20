@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 
 export function hashToSectionId(hash) {
   const id = String(hash || '').replace(/^#/, '')
-  if (id === 'join') return 'waitlist'
+  if (id === 'join' || id === 'invite') return 'waitlist'
   if (id === 'watch-first') return 'watch'
   return id
 }

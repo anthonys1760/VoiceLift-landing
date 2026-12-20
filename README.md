@@ -8,9 +8,17 @@ Voice-first AI workout logging landing page. Built with Vite + React, deployed t
 - Node.js 16+
 - GitHub repository with Pages enabled
 
-### 2. Formspree Waitlist
+### 2. TestFlight
 
-The waitlist posts to `https://formspree.io/f/mqpbzldn` by default, so GitHub Pages builds work without extra Actions secrets.
+Primary CTAs open the public TestFlight join link:
+
+`https://testflight.apple.com/join/jyGqQSZB`
+
+The URL lives in `src/config.js` as `TESTFLIGHT_URL`.
+
+### 3. Footer App Store updates form
+
+A compact secondary email form in the footer posts to `https://formspree.io/f/mqpbzldn` by default, for App Store launch notes and people who are not on iPhone yet.
 
 To point at a different form, set one of these in `.env`:
 ```
@@ -19,7 +27,7 @@ VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
 VITE_FORMSPREE_ID=your_form_id
 ```
 
-### 3. Local Development
+### 4. Local Development
 
 ```bash
 npm install
@@ -28,13 +36,11 @@ npm run dev
 
 Visit `http://localhost:5173`
 
-### 4. Deployment to GitHub Pages
+### 5. Deployment to GitHub Pages
 
 #### Step 1: Configure GitHub Repository
 1. Go to your repo → **Settings → Pages**
 2. Set **Source** to "GitHub Actions"
-3. Formspree is already defaulted in the client bundle. Optional overrides:
-   - `VITE_FORMSPREE_ENDPOINT` or `VITE_FORMSPREE_ID` if you need a different form
 
 #### Step 2: Push to Main
 The GitHub Actions workflow will automatically:
@@ -43,7 +49,7 @@ The GitHub Actions workflow will automatically:
 
 You can view the workflow in `.github/workflows/deploy.yml`
 
-### 5. View Your Site
+### 6. View Your Site
 
 Once deployed, your site will be available at:
 - `https://yourusername.github.io/voicelift` (if repo is named `voicelift`)
@@ -59,7 +65,8 @@ npm run preview    # Preview the built version locally
 ## Tech Stack
 
 - **Framework**: React 19 + Vite
-- **Waitlist**: Formspree (email form backend)
+- **Beta**: Apple TestFlight public join link
+- **Footer updates**: Formspree (App Store launch email form)
 - **Deployment**: GitHub Pages + GitHub Actions
 - **Fonts**: Bebas Neue + DM Sans (Google Fonts)
 
@@ -67,7 +74,7 @@ npm run preview    # Preview the built version locally
 
 ```
 src/
-  App.jsx          # Main landing page component (with Formspree integration)
+  App.jsx          # App routes
   main.jsx         # Entry point
 index.html         # HTML entry
 vite.config.js     # Vite configuration

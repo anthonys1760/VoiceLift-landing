@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import FooterSignup from './FooterSignup'
 import { HashLink, HOME_SECTION_LINKS } from './HashLink'
 import VoiceMark, { VoiceWord } from './VoiceMark'
 
@@ -21,6 +22,7 @@ export default function SiteFooter() {
             <Link to="/blog">Blog</Link>
             <Link to="/privacy">Privacy</Link>
           </nav>
+          <FooterSignup />
           <p>
             © 2026 VoiceLift · <Link to="/blog">Blog</Link> · <Link to="/privacy">Privacy</Link> · Not affiliated with
             Motra, WHOOP, or Apple. Apple Watch and Apple Health are trademarks of Apple Inc.

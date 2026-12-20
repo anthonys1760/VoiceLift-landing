@@ -68,7 +68,7 @@ Those three are the filter. Sleep scores, strain, and recovery charts can be use
 
 [VoiceLift](https://voicelift.app/) is in TestFlight beta for that filter.
 
-The iPhone app and the Apple Watch app are both in the TestFlight beta. You can [join the TestFlight beta](https://voicelift.app/#waitlist) to get an invite by email. That list is how invites go out. Joining is a request, not a purchase.
+The iPhone app and the Apple Watch app are both in the TestFlight beta. You can [join the TestFlight beta](https://testflight.apple.com/join/jyGqQSZB) on Apple TestFlight. The public beta is open now. No invite wait required.
 
 The idea is simple. You say the set, like "225 for 5". The lift, the weight, and the reps are in that line. If something comes back wrong, you fix it with one tap. You should not need the phone in your hand between sets. That is the goal on the [VoiceLift homepage](https://voicelift.app/).
 
@@ -84,7 +84,7 @@ If you want the longer version of why speaking the set beats thumbing it in, rea
 2. Save that file somewhere that is not the Motra app.
 3. Decide whether a WHOOP device and membership is actually what you want, using only what [Motra published](https://motra.com/whoop).
 4. If you want to keep logging on Apple Watch, test the next app you try against the three checks above: weight on the wrist, the right exercise name, and a fix that is actually quick.
-5. If you want a voice log on Apple Watch, [join the VoiceLift TestFlight beta](https://voicelift.app/#waitlist).
+5. If you want a voice log on Apple Watch, [join the VoiceLift TestFlight beta](https://testflight.apple.com/join/jyGqQSZB).
 
 The dates are public. Your training log does not have to disappear with the app icon.
 `,
