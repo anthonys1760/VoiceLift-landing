@@ -40,13 +40,13 @@ export const IPHONE_SHOTS = [
     alt: 'VoiceLift iPhone TestFlight beta, Push Day Builder template: collapsed exercise rows, exercise art, Edit, and Start workout.',
   },
   {
-    id: 'stats',
-    screen: 'iphone-stats',
-    img: screens.trendsStats,
-    tab: 'Stats',
-    title: 'Trends Stats',
-    desc: 'Workouts, time logged, sets, reps, and volume lifted.',
-    alt: 'VoiceLift iPhone TestFlight beta, Trends Stats: Workouts, Time Logged, Sets, Reps, and Volume Lifted.',
+    id: 'recovery',
+    screen: 'iphone-recovery',
+    img: screens.muscleRecovery,
+    tab: 'Recovery',
+    title: 'Muscle Recovery',
+    desc: 'Front and back mannequin shows fresh, recovering, and fatigued muscles so you know what to train next.',
+    alt: 'VoiceLift iPhone TestFlight beta, Muscle Recovery: front and back mannequin, Fresh Muscles 6, Recovering Muscles 8, and Fatigued Recovering Fresh status legend.',
   },
 ]
 
