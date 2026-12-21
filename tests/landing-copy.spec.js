@@ -85,7 +85,19 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
   await expect(compare).toContainText('Building now')
   await expect(compare).toContainText('Hevy and Fitbod offer AI connectors')
   await expect(compare).toContainText('Hevy supports routine edits; most do not')
-  await expect(compare).toContainText('Planned, not built yet')
+  await expect(compare.getByRole('rowheader', { name: 'Motra CSV history import' })).toBeVisible()
+  await expect(
+    compare.locator('tbody tr').filter({ has: page.getByRole('rowheader', { name: 'Motra CSV history import' }) }),
+  ).toContainText('Yes, live today')
+  await expect(compare.getByRole('rowheader', { name: 'Automatic rep counting' })).toBeVisible()
+  await expect(
+    compare.locator('tbody tr').filter({ has: page.getByRole('rowheader', { name: 'Automatic rep counting' }) }),
+  ).toContainText('Building now')
+  await expect(compare.getByRole('rowheader', { name: 'Automatic exercise detection' })).toBeVisible()
+  await expect(
+    compare.locator('tbody tr').filter({ has: page.getByRole('rowheader', { name: 'Automatic exercise detection' }) }),
+  ).toContainText('On the roadmap')
+  await expect(compare).not.toContainText('Planned, not built yet')
   await expect(compare).not.toContainText('Coming in beta')
   await expect(compare).not.toContainText('Create workout templates from your AI')
   await expect(compare).not.toContainText('read only')
@@ -102,7 +114,10 @@ test('hero, quotes, watch first tiles, comparison, FAQ, and privacy use the audi
   await expect(faq).toContainText('then one tap to confirm or fix. Tap logging is in the TestFlight beta because voice will not be perfect.')
   await expect(faq).not.toContainText('The idea is')
   await expect(faq).not.toContainText('part of the design')
-  await expect(faq).toContainText('Planned, not built yet.')
+  await expect(faq).toContainText('Yes. Motra CSV history import is live now.')
+  await expect(faq).toContainText('then import that CSV in VoiceLift.')
+  await expect(faq).toContainText('Not yet. You say or confirm the reps today. Automatic rep counting is being built now.')
+  await expect(faq).not.toContainText('Planned, not built yet.')
   await expect(faq).toContainText(
     'Yes. VoiceLift MCP write is now live. A connected AI assistant can draft, create, update and undo workout templates.',
   )
@@ -152,6 +167,7 @@ test('updated hero, watch, FAQ, and waitlist copy has no hyphen, en dash, or em 
       footer: pick('.site-footer'),
       assistant: pick('#assistant .assist-copy .lede'),
       iphone: pick('#iphone'),
+      motra: pick('#motra'),
       rows: [...document.querySelectorAll('#compare tbody th')].map((el) => el.innerText).join('\n'),
     }
   })
@@ -186,4 +202,70 @@ test('watch cards are three columns on desktop and one column on mobile', async 
   expect(Math.abs(mobile.xs[0] - mobile.xs[1])).toBeLessThan(8)
   expect(mobile.ys[1]).toBeGreaterThan(mobile.ys[0])
   expect(mobile.ys[2]).toBeGreaterThan(mobile.ys[1])
+})
+
+test('Motra switch section says CSV history import is live', async ({ page }) => {
+  await page.goto('/')
+  const motra = page.locator('#motra')
+  await expect(motra.locator('#h-motra')).toHaveText('Stay on Apple Watch when Motra leaves.')
+  await expect(motra).toContainText('Motra CSV history import is live in VoiceLift.')
+  await expect(motra).toContainText('Import in VoiceLift')
+  await expect(motra).toContainText('Motra CSV history import is live now.')
+  await expect(motra).toContainText('A CSV arrives by email in about 5 to 15 minutes.')
+  await expect(motra).not.toContainText('Planned, not built yet')
+  await expect(motra.locator('.pill')).toHaveText('Live')
+})
+
+test('FAQ JSON-LD matches live Motra import and building automatic rep counting', async ({ page }) => {
+  await page.goto('/')
+  const faqLd = await page.evaluate(() => {
+    const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')]
+    return scripts
+      .map((el) => {
+        try {
+          return JSON.parse(el.textContent)
+        } catch {
+          return null
+        }
+      })
+      .find((data) => data?.['@type'] === 'FAQPage')
+  })
+  expect(faqLd).toBeTruthy()
+  const motra = faqLd.mainEntity.find((item) => item.name === 'Can I bring my Motra history?')
+  expect(motra.acceptedAnswer.text).toContain('Motra CSV history import is live now.')
+  expect(motra.acceptedAnswer.text).not.toMatch(/planned/i)
+  const reps = faqLd.mainEntity.find((item) => item.name === 'Will it count my reps automatically?')
+  expect(reps.acceptedAnswer.text).toBe(
+    'Not yet. You say or confirm the reps today. Automatic rep counting is being built now.',
+  )
+  expect(reps.acceptedAnswer.text).not.toMatch(/live today|is live/i)
+})
+
+test('desktop and mobile screenshots of Motra, compare, and FAQ copy', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'artifact screenshots are captured once in Chromium')
+  const { mkdirSync } = await import('node:fs')
+  mkdirSync('/opt/cursor/artifacts', { recursive: true })
+
+  const shots = [
+    ['#motra', 'motra-switch'],
+    ['#compare', 'compare-table'],
+    ['#faq', 'faq'],
+    ['#watch', 'watch'],
+  ]
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  for (const [selector, name] of shots) {
+    const el = page.locator(selector)
+    await el.scrollIntoViewIfNeeded()
+    await el.screenshot({ path: `/opt/cursor/artifacts/${name}-desktop.png` })
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  for (const [selector, name] of shots) {
+    const el = page.locator(selector)
+    await el.scrollIntoViewIfNeeded()
+    await el.screenshot({ path: `/opt/cursor/artifacts/${name}-mobile.png` })
+  }
 })

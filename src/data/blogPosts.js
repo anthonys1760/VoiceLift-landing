@@ -7,8 +7,8 @@ export const blogPosts = [
     id: "motra-joining-whoop-apple-watch",
     slug: "motra-joining-whoop-apple-watch",
     title: "Motra is joining WHOOP: what it means if you lift with Apple Watch",
-    excerpt: "Motra subscriptions stop on January 1, 2027, and the Apple Watch app leaves the store on March 31. Here is what that means if you log your lifts on your wrist, and how to keep your history.",
-    metaDescription: "Motra leaves Apple Watch on March 31, 2027. See the timeline, how to export your history, and what to look for next.",
+    excerpt: "Motra subscriptions stop on January 1, 2027, and the Apple Watch app leaves the store on March 31. Export your history, import the CSV into VoiceLift, and keep logging on your wrist.",
+    metaDescription: "Motra leaves Apple Watch on March 31, 2027. Export your history, import the CSV into VoiceLift, and see the timeline.",
     content: `
 If you log your lifts on an Apple Watch, the headline is not the whole story. [Motra is joining WHOOP](https://motra.com/whoop). The dates that follow decide whether the app you use between sets is still there next spring.
 
@@ -72,16 +72,16 @@ The iPhone app and the Apple Watch app are both in the TestFlight beta. You can 
 
 The idea is simple. You say the set, like "225 for 5". The lift, the weight, and the reps are in that line. If something comes back wrong, you fix it with one tap. You should not need the phone in your hand between sets. That is the goal on the [VoiceLift homepage](https://voicelift.app/).
 
-Motra history import is planned for the beta. There is no date for the import. VoiceLift is in TestFlight beta. Export from Motra now so the file exists when an import exists. Do not wait on a blog post to tell you the file is ready. Nobody can export your account for you.
+Motra CSV history import is live in the TestFlight beta. Export from Motra now, then import that CSV in VoiceLift. Do not wait. Nobody can export your account for you.
 
-This post is not a promise that a watch will count reps for you, or that it will guess the exercise from the motion. You say what you did.
+Automatic rep counting is being built now. It is not in the app yet. You still say or confirm the reps. This post is not a promise that a watch will guess the exercise from the motion. You say what you did.
 
 If you want the longer version of why speaking the set beats thumbing it in, read about [voice logging](/blog/voice-logging-benefits). It is about friction during the session, which is the same problem this change creates for people who lift with an Apple Watch.
 
 ## What to do this week
 
 1. Open Motra and export. The path is Motra app, You, Settings, Export Workout data.
-2. Save that file somewhere that is not the Motra app.
+2. Save that file somewhere that is not the Motra app, then import that CSV in VoiceLift.
 3. Decide whether a WHOOP device and membership is actually what you want, using only what [Motra published](https://motra.com/whoop).
 4. If you want to keep logging on Apple Watch, test the next app you try against the three checks above: weight on the wrist, the right exercise name, and a fix that is actually quick.
 5. If you want a voice log on Apple Watch, [join the VoiceLift TestFlight beta](https://testflight.apple.com/join/jyGqQSZB).
@@ -90,7 +90,7 @@ The dates are public. Your training log does not have to disappear with the app 
 `,
     image: "/blog/motra_whoop_watch_1600x800.webp",
     imageAlt: "A man in a tank top wears a smartwatch on his wrist while holding a red shaker bottle",
-    date: "2026-12-06",
+    date: "2026-12-21",
     author: "VoiceLift Team",
     category: "Technology",
     readTime: "7 min read",
