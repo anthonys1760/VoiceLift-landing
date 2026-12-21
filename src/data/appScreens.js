@@ -8,7 +8,7 @@ export const screens = {
   trendsProgress: publicUrl('screens/trends-progress.webp'),
   savedTemplates: publicUrl('screens/saved-templates.webp'),
   templateDetail: publicUrl('screens/template-detail.webp'),
-  trendsStats: publicUrl('screens/trends-stats.webp'),
+  muscleRecovery: publicUrl('screens/muscle-recovery.webp'),
   spotter: publicUrl('screens/spotter.webp'),
   watchHome: publicUrl('screens/watch-home.webp'),
   watchConfirm: publicUrl('screens/watch-confirm.webp'),

@@ -5,7 +5,7 @@ const PHONE_SCREENS = [
   'iphone-trends',
   'iphone-templates',
   'iphone-template-detail',
-  'iphone-stats',
+  'iphone-recovery',
   'iphone-spotter-assist',
 ]
 
@@ -14,7 +14,7 @@ const SPOTLIGHT_FILES = [
   ['iphone-trends', /trends-progress\.webp$/],
   ['iphone-templates', /saved-templates\.webp$/],
   ['iphone-template-detail', /template-detail\.webp$/],
-  ['iphone-stats', /trends-stats\.webp$/],
+  ['iphone-recovery', /muscle-recovery\.webp$/],
 ]
 
 async function stubAnalytics(page) {
@@ -87,11 +87,13 @@ test('iPhone section uses the five current screens in a tabbed spotlight', async
   await expect(section).toContainText('Trends Progress')
   await expect(section).toContainText('Saved Templates')
   await expect(section).toContainText('Template builder')
-  await expect(section).toContainText('Trends Stats')
+  await expect(section).toContainText('Muscle Recovery')
   await expect(section).toContainText('Generate with Spotter')
+  await expect(section).not.toContainText('Trends Stats')
   await expect(section).not.toContainText('Let Spotter choose')
   await expect(section).not.toContainText('Tap or Hold to Speak')
   await expect(section).not.toContainText('Plan Today')
+  await expect(section.locator('img[src*="trends-stats"]')).toHaveCount(0)
   await expect(section.locator('img[src*="trends-muscle-groups"]')).toHaveCount(0)
   await expect(section.locator('img[src*="feed.webp"]')).toHaveCount(0)
   await expect(section.locator('img[src*="exercise-library"]')).toHaveCount(0)
@@ -121,7 +123,7 @@ test('desktop rail tabs switch the spotlight screen with keyboard', async ({ pag
 
   await page.keyboard.press('End')
   await expect(tabs.nth(4)).toHaveAttribute('aria-selected', 'true')
-  await expect(section.locator('.ip-stage .shot.is-on img')).toHaveAttribute('data-screen', 'iphone-stats')
+  await expect(section.locator('.ip-stage .shot.is-on img')).toHaveAttribute('data-screen', 'iphone-recovery')
 
   await page.keyboard.press('Home')
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
@@ -146,7 +148,7 @@ test('mobile pill tabs and dots switch the spotlight screen', async ({ page }) =
   await expect(tabs.nth(1)).toHaveText('Progress')
   await expect(tabs.nth(2)).toHaveText('Templates')
   await expect(tabs.nth(3)).toHaveText('Builder')
-  await expect(tabs.nth(4)).toHaveText('Stats')
+  await expect(tabs.nth(4)).toHaveText('Recovery')
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
   await expect(section.locator('.ip-caption strong')).toHaveText('Workout home')
   await expect(section.locator('.ip-stage .shot.is-on img')).toHaveAttribute('data-screen', 'iphone-workout')
@@ -162,8 +164,8 @@ test('mobile pill tabs and dots switch the spotlight screen', async ({ page }) =
 
   await section.locator('.ip-dots button').nth(4).click()
   await expect(tabs.nth(4)).toHaveAttribute('aria-selected', 'true')
-  await expect(section.locator('.ip-caption strong')).toHaveText('Trends Stats')
-  await expect(section.locator('.ip-stage .shot.is-on img')).toHaveAttribute('data-screen', 'iphone-stats')
+  await expect(section.locator('.ip-caption strong')).toHaveText('Muscle Recovery')
+  await expect(section.locator('.ip-stage .shot.is-on img')).toHaveAttribute('data-screen', 'iphone-recovery')
 
   await tabs.nth(4).focus()
   await page.keyboard.press('ArrowLeft')
