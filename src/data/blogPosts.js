@@ -4,6 +4,136 @@ export { isPublished };
 
 export const blogPosts = [
   {
+    id: "how-to-use-voicelift-on-apple-watch",
+    slug: "how-to-use-voicelift-on-apple-watch",
+    title: "How to use VoiceLift on Apple Watch",
+    excerpt: "A practical guide to logging lifts on your wrist: Home with Start, Mic, and Library, tap accurate weights, use rest length, then sync to iPhone and Apple Health.",
+    metaDescription: "Learn how to use VoiceLift on Apple Watch. Start from Home, log weight and reps, use rest length, Recovery, Feed, and sync to iPhone.",
+    content: `
+The point of a wrist log is simple. You finish a set. You record the lift, the weight, and the reps. You do not pull a phone out of a locker, or out of chalked hands, while rest is already counting down.
+
+VoiceLift is in TestFlight beta for iPhone and Apple Watch. Tap logging works from your wrist even when your iPhone is in the locker. Voice is optional. This guide follows the Watch screens in the order you actually train.
+
+If you currently log on Apple Watch with Motra, read [what the WHOOP move means for wrist logging](/blog/motra-joining-whoop-apple-watch) first. Motra leaves the App Store on March 31, 2027. VoiceLift is built to keep the log on the Watch.
+
+## Set up the Watch app
+
+1. On iPhone, [join the VoiceLift TestFlight beta](https://testflight.apple.com/join/jyGqQSZB). The public beta is open now. No invite wait required.
+2. Install VoiceLift from TestFlight. The Apple Watch app is in the same beta as the iPhone app. It is a native SwiftUI companion, not a phone screen shrunk onto the Watch.
+3. Open VoiceLift on iPhone once so the Watch app can install. Then open VoiceLift on Apple Watch.
+
+There is no App Store date. Free during the TestFlight beta. The free beta includes up to 500 voice logs a month. VoiceLift has not published a supported Watch and iPhone list yet.
+
+## Home: weekly bars, Start, Mic, Library
+
+Home is the first Watch screen. It shows how many workouts you have this week, with a bar for each day from M to S.
+
+Under that card you get three controls:
+
+* **Start** begins an active workout on the Watch.
+* **Mic** is the short path into voice.
+* **Library** opens My Lifts so you can tap a movement without talking.
+
+Swipe the Home pager for Controls, Recovery, Muscles, Feed, Music, and Settings. Put the phone in the locker after this. Tap to log on your Watch with your phone in the locker. Sets save on the Watch and sync when you are back in range.
+
+![VoiceLift Apple Watch Home with 3 workouts this week, day bars, Start, Mic, and Library](/screens/watch-home.webp)
+
+## Start a workout, then pick or say the lift
+
+Tap **Start**. The Watch opens an active workout with a live timer and heart rate. From here you choose how to log:
+
+* **Pick an exercise** opens Library.
+* **Say it** opens voice. The button reads **Tap to talk**. The hint on that screen is to say a lift, weight, and reps, like "Bench press, 135 pounds, 8 reps". **End workout** is on that same screen when you are done.
+
+Voice needs your phone nearby and a connection today. In a loud gym, voice can miss. Use Pick an exercise when the room is loud or your fingers are chalked up.
+
+If you want the longer case for speaking the set, read [why voice logging cuts friction](/blog/voice-logging-benefits). On Apple Watch the same rule holds: the log has to finish before rest is over.
+
+## Tap logging: weight, reps, sets, then Log
+
+Library is titled **Library**. Search and filter sit at the top. **My Lifts** lists the movements you actually use, with the last load on each row, such as Bench Press at 225 lb × 5.
+
+![VoiceLift Apple Watch Library with search, filter, My Lifts, Bench Press 225 lb × 5, and Shoulder Press](/screens/watch-tap-log.webp)
+
+Pick the lift. The log screen shows the name (with a chevron if you need a different one), then three tiles: **lb**, **reps**, and **sets**. Tap a tile to change it, or use the Digital Crown. The big button at the bottom is the save: **Log 225 × 5**, or whatever numbers you set.
+
+You see those numbers on your wrist before they save. A wrong weight should not land in the log.
+
+![VoiceLift Apple Watch log screen with Bench Press, 225 lb, 5 reps, 1 sets, and Log 225 × 5](/screens/watch-confirm.webp)
+
+After you log, the exercise page shows **+ Add Set** and the set you just saved, with a check. That is the page you live on between sets.
+
+![VoiceLift Apple Watch exercise page with Bench Press, Add Set, and set 1 as 5 × 225 lb with a check](/screens/watch-logged-sets.webp)
+
+This is also how you keep a [workout log that actually drives growth](/blog/how-to-log-workouts-for-muscle-growth). The Watch is the fastest place to write the number you need next session.
+
+## Rest length, rest after each set, Controls
+
+If **Rest after each set** is on in Settings, rest starts as soon as you log. The exercise page shows the countdown in large type, **Tap to adjust**, and **+ Add Set** still on screen so you can skip ahead.
+
+![VoiceLift Apple Watch rest countdown at 3:56 with Tap to adjust, Add Set, and set 1 as 8 x 185 lb](/screens/watch-rest-timer.webp)
+
+Tap to adjust and you get **Rest length**: plus or minus 15 seconds, plus presets at 1:00, 2:00, and 3:00. Settings also has Rest length, the Rest after each set toggle, and a 3, 2, 1 countdown toggle.
+
+**Controls** (one swipe from Home) is the hub during a session: **Add**, **Rest** with the current length, **Today**, and **Music**. **Today** shows sets from this session, or "No sets yet today" if you have not logged. Music shows Not Playing until you start something.
+
+## Recovery, Muscles, and Feed
+
+Swipe to **Recovery** for a fresh muscle count and percent bars for the groups that still need work. **Muscles** is the front and back map. Use those screens when you are choosing what to train, not while the bar is on your back.
+
+![VoiceLift Apple Watch Recovery with 9 fresh muscle groups and percent bars for Lats, Biceps, Calves, and Traps](/screens/watch-recovery.webp)
+
+**Feed** is the history list on the Watch: a session card with the lifts, time, volume, and set count, plus other work such as a jump rope bout with distance and heart rate. That is the wrist copy of the week you will also see on iPhone.
+
+## Sync back to iPhone and Apple Health
+
+Every set saves on Apple Watch and syncs once your iPhone is back in range. Walk back to the locker and those sets land on the phone. On iPhone, Workout home is where you start or generate a workout, keep templates, and read weekly trends.
+
+![VoiceLift iPhone Workout home with Muscle Recovery, Start Workout, and Generate](/screens/workout-home.webp)
+
+During an active Watch workout the timer can show live heart rate on the wrist. On iPhone, tap Connect Apple Health under a workout when you want the heart rate chart for that session. VoiceLift reads your heart rate for the time of that workout and your date of birth, to draw its heart rate chart and training zones. Those reads happen each time the workout is shown. They are not saved by VoiceLift or sent anywhere.
+
+Do not expect the Watch to invent plates from motion. You still enter the weight with Log, or you say it.
+
+## Bring Motra history with you
+
+Motra CSV history import is live today. Export from Motra first so you control the file: Motra app, You, Settings, Export Workout Data. A CSV arrives by email in about 5 to 15 minutes.
+
+Bring that file into VoiceLift. The weeks you already trained belong in the same log you keep on Apple Watch, not only inside an app that leaves the store on March 31, 2027.
+
+[Losing those sets](/blog/losing-data-hurts-progress) is not a small annoyance. It is a hole in the only record of what you actually lifted. You cannot progressive overload a number you no longer have.
+
+## What it does not do yet
+
+Be exact with the Watch, because a gym app that overclaims is worse than a notebook.
+
+* **Automatic rep counting is in development.** It is not in the current beta. You say the reps, or you set the reps tile, then tap Log.
+* **Automatic exercise detection is on the roadmap.** It is not in the current beta. You pick the lift from Library, or you say the name.
+* **Voice still needs your phone nearby and a connection.** Tap logging from Library is the locker path.
+* **AI assistants cannot log or edit sets.** A connected assistant can draft, create, update, and undo workout templates. Writing is off for each app until you turn it on. It cannot log or delete sets or change your history.
+
+You say what you did, or you tap what you did. That is the honest Watch product today.
+
+## Do this on your next session
+
+1. [Join the VoiceLift TestFlight beta](https://testflight.apple.com/join/jyGqQSZB) on iPhone and install the Watch app.
+2. On Home, check the weekly bars, then tap Start. Leave the phone in the locker.
+3. Pick an exercise from Library, or Say it and Tap to talk if the phone is nearby.
+4. Set lb, reps, and sets. Tap the big Log button.
+5. Let rest count down, or tap to adjust Rest length. Use Add Set for the next one.
+6. When the phone is back in range, check iPhone. Connect Apple Health under the workout if you want the heart rate chart.
+7. If you have Motra history, export the CSV and import it so Feed is not a blank page.
+
+The Watch is for the set in front of you. The phone is for the week behind you. Keep both, and keep the phone in the locker while you train.
+`,
+    image: "/blog/voicelift_apple_watch_guide_1600x800.webp",
+    imageAlt: "A person taps an Apple Watch on their wrist",
+    date: "2026-12-23",
+    author: "VoiceLift Team",
+    category: "Technology",
+    readTime: "9 min read",
+  },
+  {
     id: "motra-joining-whoop-apple-watch",
     slug: "motra-joining-whoop-apple-watch",
     title: "Motra is joining WHOOP: what it means if you lift with Apple Watch",

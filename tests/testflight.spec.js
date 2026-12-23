@@ -84,8 +84,8 @@ test('Formspree is not used on primary CTAs and TestFlight is wired', async ({ p
   )
 })
 
-test('TestFlight CTA clicks still fire GA4 waitlist_cta_click', async ({ page }) => {
-  await page.addInitScript(() => {
+function captureGa4(page) {
+  return page.addInitScript(() => {
     window.__ga4Events = []
     window.dataLayer = window.dataLayer || []
     const originalPush = window.dataLayer.push.bind(window.dataLayer)
@@ -97,9 +97,78 @@ test('TestFlight CTA clicks still fire GA4 waitlist_cta_click', async ({ page })
       window.dataLayer.push(arguments)
     }
   })
+}
 
+function testflightClickEvents(events) {
+  return events
+    .map((entry) => {
+      const first = entry[0]
+      if (first && typeof first === 'object' && first[0] === 'event' && first[1] === 'testflight_click') {
+        return first[2] || {}
+      }
+      if (first === 'event' && entry[1] === 'testflight_click') return entry[2] || {}
+      return null
+    })
+    .filter(Boolean)
+}
+
+test('TestFlight CTA clicks fire GA4 testflight_click with placement', async ({ page }) => {
+  await captureGa4(page)
   await page.goto('/')
-  await page.locator('#hero-cta a.btn').click({ modifiers: ['ControlOrMeta'] })
+
+  const cases = [
+    { selector: '.nl a.btn', placement: 'nav' },
+    { selector: '#hero-cta a.btn', placement: 'hero' },
+    { selector: '.tf-final-cta a.btn', placement: 'bottom' },
+    { selector: '#sticky a.btn', placement: 'sticky' },
+  ]
+
+  for (const { selector, placement } of cases) {
+    await page.evaluate(() => {
+      window.__ga4Events = []
+    })
+    // Dispatch a bubbling click so hidden placements (mobile sticky) still hit the
+    // document-level TestFlight tracker without opening a new tab.
+    await page.locator(selector).evaluate((el) => {
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+    })
+    const events = await page.evaluate(() => window.__ga4Events)
+    expect(ctaEventNames(events)).toContain('testflight_click')
+    expect(ctaEventNames(events)).not.toContain('waitlist_cta_click')
+    const payload = testflightClickEvents(events)[0]
+    expect(payload).toMatchObject({
+      placement,
+      link_url: JOIN_URL,
+      page_path: '/',
+      transport_type: 'beacon',
+    })
+  }
+})
+
+test('MCP Connect now does not fire testflight_click', async ({ page }) => {
+  await captureGa4(page)
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Connect now' }).click()
   const events = await page.evaluate(() => window.__ga4Events)
-  expect(ctaEventNames(events)).toContain('waitlist_cta_click')
+  expect(ctaEventNames(events)).not.toContain('testflight_click')
+  expect(ctaEventNames(events)).not.toContain('waitlist_cta_click')
+})
+
+test('blog inline TestFlight links fire testflight_click with blog_inline placement', async ({
+  page,
+}) => {
+  await captureGa4(page)
+  await page.goto('/blog/motra-joining-whoop-apple-watch')
+  const inline = page.locator('.blog-post-content a[href*="testflight.apple.com"]').first()
+  await expect(inline).toBeVisible()
+  await inline.click({ modifiers: ['ControlOrMeta'] })
+  const events = await page.evaluate(() => window.__ga4Events)
+  expect(ctaEventNames(events)).toContain('testflight_click')
+  const payload = testflightClickEvents(events)[0]
+  expect(payload).toMatchObject({
+    placement: 'blog_inline',
+    link_url: JOIN_URL,
+    page_path: '/blog/motra-joining-whoop-apple-watch',
+    transport_type: 'beacon',
+  })
 })
