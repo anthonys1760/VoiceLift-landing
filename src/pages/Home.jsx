@@ -367,18 +367,26 @@ export default function Home() {
                 <tr>
                   <th scope="row">Motra CSV history import</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    <span className="pill plan">Planned, not built yet</span>
+                    <span className="pill">Yes, live today</span>
                   </td>
                   <td data-l="Motra">Export CSV: You → Settings → Export Workout Data</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Not applicable</td>
                 </tr>
                 <tr>
-                  <th scope="row">Auto rep counting and exercise detection</th>
+                  <th scope="row">Automatic rep counting</th>
                   <td className="vl" data-l="VoiceLift on Watch">
-                    <span className="pill plan">Planned · On the roadmap</span>
+                    <span className="pill plan">Building now</span>
                   </td>
                   <td data-l="Motra">Yes, core feature</td>
                   <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app (Splyt Auto Reps)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Automatic exercise detection</th>
+                  <td className="vl" data-l="VoiceLift on Watch">
+                    <span className="pill plan">On the roadmap</span>
+                  </td>
+                  <td data-l="Motra">Yes, core feature</td>
+                  <td data-l="Other lifting apps (Hevy, Strong, etc.)">Varies by app</td>
                 </tr>
                 <tr>
                   <th scope="row">AI reads your sets</th>
@@ -426,8 +434,8 @@ export default function Home() {
             <h2 id="h-motra">Stay on Apple Watch when Motra leaves.</h2>
             <p className="lede">
               Motra stops selling and renewing subs on Jan 1, 2027, and leaves the App Store on Mar 31, 2027. The WHOOP
-              version needs a WHOOP band and a membership. It will not be on Apple Watch. Your workout history is still yours
-              to export.
+              version needs a WHOOP band and a membership. It will not be on Apple Watch. Motra CSV history import is live
+              in VoiceLift.
             </p>
             <div className="tl">
               <div className="st">
@@ -453,12 +461,18 @@ export default function Home() {
               <div className="c">
                 <span className="k">01</span>
                 <h3>Export from Motra</h3>
-                <p>You → Settings → Export Workout Data. A CSV arrives by email in about 5–15 minutes.</p>
+                <p>You → Settings → Export Workout Data. A CSV arrives by email in about 5 to 15 minutes.</p>
               </div>
               <div className="c">
                 <span className="k">02</span>
-                <h3>Keep it, decide later</h3>
+                <h3>Keep the file</h3>
                 <p>The file works with any app that can read it. Your history isn’t trapped.</p>
+              </div>
+              <div className="c">
+                <span className="k">03</span>
+                <span className="pill pill-live">Live</span>
+                <h3>Import in VoiceLift</h3>
+                <p>Motra CSV history import is live now. Bring that CSV into VoiceLift so your past sessions are in your log.</p>
               </div>
             </div>
             <p className="src">
@@ -548,7 +562,8 @@ export default function Home() {
               <div>
                 <dt>Can I bring my Motra history?</dt>
                 <dd>
-                  Planned, not built yet. Export your workout data from Motra before it shuts down so you have it ready.
+                  Yes. Motra CSV history import is live now. Export from Motra (You, Settings, Export Workout Data), then
+                  import that CSV in VoiceLift.
                 </dd>
               </div>
               <div>
@@ -563,8 +578,7 @@ export default function Home() {
               <div>
                 <dt>Will it count my reps automatically?</dt>
                 <dd>
-                  Not in the current beta. You say or confirm the reps today, and automatic rep counting is on the
-                  roadmap.
+                  Not yet. You say or confirm the reps today. Automatic rep counting is being built now.
                 </dd>
               </div>
               <div>
