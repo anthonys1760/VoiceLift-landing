@@ -61,15 +61,36 @@ function gtag(...args) {
   window.gtag(...args)
 }
 
+/** Prefer explicit data attributes; otherwise infer from surrounding markup. */
+export function resolveTestFlightPlacement(link) {
+  const explicit = link.dataset.cta || link.dataset.placement
+  if (explicit) return explicit
+  if (link.closest('.blog-post-content, .blog-post-container, article.blog-post-content')) {
+    return 'blog_inline'
+  }
+  if (link.closest('header, nav')) return 'nav'
+  if (link.closest('footer')) return 'footer'
+  return 'inline'
+}
+
+function onDocumentClick(event) {
+  const target = event.target instanceof Element ? event.target : null
+  if (!target) return
+  const link = target.closest('a[href*="testflight.apple.com"]')
+  if (!link || typeof window.gtag !== 'function') return
+
+  window.gtag('event', 'testflight_click', {
+    placement: resolveTestFlightPlacement(link),
+    link_url: link.href,
+    page_path: window.location.pathname,
+    transport_type: 'beacon',
+  })
+}
+
 export function initAnalytics() {
   if (ready) return
   ready = true
-  document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target.closest('[data-cta]') : null
-    if (!target) return
-    const location = target.getAttribute('data-cta')
-    track('waitlist_cta_click', { location })
-  })
+  document.addEventListener('click', onDocumentClick)
 }
 
 /** GA4 only. VoiceLift websites do not load PostHog. */
