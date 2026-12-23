@@ -23,7 +23,7 @@ test('Apple Watch how to post renders with unique hero, Watch shots, and no dash
   const title = page.locator('h1.blog-post-title')
   const missing = page.getByRole('heading', { name: 'Post not found' })
   if ((await missing.count()) || (await title.count()) === 0) {
-    test.skip(true, 'Post is dated 2026-12-28 and is unpublished in this build')
+    test.skip(true, 'Post is unpublished in this build')
   }
 
   await expect(page.locator('h1.blog-post-title')).toHaveText('How to use VoiceLift on Apple Watch')

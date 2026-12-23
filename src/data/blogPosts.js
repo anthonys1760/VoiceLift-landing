@@ -128,7 +128,7 @@ The Watch is for the set in front of you. The phone is for the week behind you. 
 `,
     image: "/blog/voicelift_apple_watch_guide_1600x800.webp",
     imageAlt: "A person taps an Apple Watch on their wrist",
-    date: "2026-12-28",
+    date: "2026-12-23",
     author: "VoiceLift Team",
     category: "Technology",
     readTime: "9 min read",
