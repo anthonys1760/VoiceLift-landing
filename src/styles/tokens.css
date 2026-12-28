@@ -1,4 +1,4 @@
-/* VoiceLift landing tokens — Volt Precision (P0 + P1 upgrade).
+/* VoiceLift landing tokens — Option C Deep Slate Teal (#3FAEA6).
    Legacy aliases keep the privacy page and blog variable names working. */
 @font-face {
   font-family: "Inter";
@@ -7,16 +7,25 @@
   font-display: swap;
 }
 :root {
-  --bg: #0a0a0a;
-  --surface: #141416;
-  --surface-2: #1c1c1f;
-  --line: #242428;
-  --line-strong: #33333a;
-  --volt: #e8ff47;
-  --volt-ink: #0a0a0a;
+  --bg: #080b0d;
+  --surface: #11161a;
+  --surface-2: #192026;
+  --line: #242e36;
+  --line-strong: #334049;
+  --volt: #3faea6;
+  --volt-rgb: 63, 174, 166;
+  --volt-ink: #071211;
+  --volt-pressed: #379e96;
+  --volt-soft: rgba(63, 174, 166, 0.14);
+  --volt-border: rgba(63, 174, 166, 0.34);
+  --tonal-fill: #193133;
+  --tonal-ink: #3faea6;
+  --tonal-fill-hover: #1c3a3c;
+  --tonal-ink-hover: #4bb8b1;
+  --tonal-fill-pressed: #152a2c;
   --teal: #5eead4;
   --text: #ffffff;
-  --muted: #a3a3ab; /* >= 5.5:1 on --bg and --surface */
+  --muted: #9ca3af; /* never #6B7280; AA on card and canvas */
   --faint: #8e8e96;
   --font: "Inter", "Helvetica Neue", Arial, sans-serif;
   --container: 1200px;
@@ -31,10 +40,10 @@
   --h1-m: 46px;
   --h2: 48px;
   --h2-m: 30px;
-  --watch-case: #101010;
+  --watch-case: #080b0d;
   --watch-screen: #000;
-  --watch-card: #1c1c1e;
-  --glow: radial-gradient(circle, rgba(232, 255, 71, 0.2), rgba(232, 255, 71, 0.07) 40%, transparent 68%);
+  --watch-card: #192026;
+  --glow: radial-gradient(circle, rgba(var(--volt-rgb), 0.2), rgba(var(--volt-rgb), 0.07) 40%, transparent 68%);
 
   /* Names already used by the blog styles and older landing rules */
   --border: var(--line);
@@ -54,7 +63,7 @@
   --vl-lime: var(--volt);
   --vl-lime-ink: var(--volt-ink);
   --vl-on-accent: var(--volt-ink);
-  --vl-lime-dim: rgba(232, 255, 71, 0.12);
+  --vl-lime-dim: var(--volt-soft);
   --vl-focus: var(--volt);
   --vl-font: var(--font);
   --vl-fs-body: 17px;

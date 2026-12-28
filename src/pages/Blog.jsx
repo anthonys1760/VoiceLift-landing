@@ -53,7 +53,7 @@ export default function Blog() {
           align-items: start;
         }
         .blog-card:hover {
-          border-color: rgba(232,255,71,0.3);
+          border-color: rgba(63,174,166,0.34);
           transform: translateY(-2px);
         }
         .blog-card-content h3 {
@@ -83,7 +83,7 @@ export default function Blog() {
         .blog-card-image {
           width: 200px;
           height: 160px;
-          background: linear-gradient(135deg, rgba(232,255,71,0.1) 0%, rgba(232,255,71,0.05) 100%);
+          background: linear-gradient(135deg, rgba(63,174,166,0.14) 0%, rgba(63,174,166,0.05) 100%);
           border-radius: 8px;
           display: flex;
           align-items: center;
