@@ -235,7 +235,7 @@ export default function BlogPost() {
           transition: all 0.3s;
         }
         .blog-post-nav a:hover {
-          border-color: rgba(232,255,71,0.3);
+          border-color: rgba(63,174,166,0.34);
           transform: translateY(-2px);
         }
         .blog-post-nav-label {

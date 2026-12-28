@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080B0D" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Connect an app to VoiceLift</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0a0a0a;
-      --surface: #141416;
-      --surface-2: #1c1c1f;
-      --line: #242428;
-      --line-strong: #33333a;
-      --volt: #e8ff47;
-      --volt-ink: #0a0a0a;
+      --bg: #080b0d;
+      --surface: #11161a;
+      --surface-2: #192026;
+      --line: #242e36;
+      --line-strong: #334049;
+      --volt: #3faea6;
+      --volt-ink: #071211;
+      --tonal-fill: #193133;
+      --tonal-ink: #3faea6;
       --text: #ffffff;
-      --muted: #a3a3ab;
+      --muted: #9ca3af;
       --faint: #8e8e96;
       --error: #f3a6a6;
       --font: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -151,18 +154,19 @@
       margin-right: 0.5rem;
       padding: 0.65rem 1rem;
       border-radius: 12px;
-      border: 0;
-      background: var(--volt);
-      color: var(--volt-ink);
+      border: 1.5px solid var(--volt);
+      background: var(--tonal-fill);
+      color: var(--tonal-ink);
       cursor: pointer;
     }
-    button:hover { opacity: 0.92; }
+    button:hover { background: #1c3a3c; color: #4bb8b1; }
     button:disabled { opacity: 0.55; cursor: progress; }
     button.secondary {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--line-strong);
     }
+    button.secondary:hover { background: transparent; color: var(--text); }
     .error { color: var(--error); }
     code {
       font-family: ui-monospace, monospace;

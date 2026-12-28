@@ -68,7 +68,7 @@ test('assistant section sits between phone and Motra and uses live copy', async 
   await expect(section.locator('img[data-screen="iphone-spotter-assist"]')).toBeVisible()
   await expect(section.locator('.assist-copy .lede')).toContainText('VoiceLift MCP')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveText('VoiceLift MCP')
-  await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('color', 'rgb(232, 255, 71)')
+  await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('color', 'rgb(63, 174, 166)')
   await expect(section.locator('.assist-copy .lede .assist-brand')).toHaveCSS('font-weight', '700')
   await expect(section.locator('.assist-copy .lede')).toContainText('VoiceLift MCP write is now live.')
   await expect(section.locator('.assist-copy .lede')).toContainText(
